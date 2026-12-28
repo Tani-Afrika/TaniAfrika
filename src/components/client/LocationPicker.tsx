@@ -22,7 +22,7 @@ type LocationPickerProps = {
 const markerIcon = L.divIcon({
   className: '',
   html: `
-    <div style="width:34px;height:34px;border-radius:9999px 9999px 9999px 0;transform:rotate(-45deg);background:#ff5a1f;border:3px solid white;box-shadow:0 8px 20px rgba(20,20,20,.22);display:grid;place-items:center">
+    <div style="width:34px;height:34px;border-radius:9999px 9999px 9999px 0;transform:rotate(-45deg);background:#006044;border:3px solid white;box-shadow:0 8px 20px rgba(1,77,54,.28);display:grid;place-items:center">
       <div style="width:10px;height:10px;border-radius:9999px;background:white"></div>
     </div>
   `,
@@ -60,18 +60,18 @@ export function LocationPicker({
   }, [defaultCenter, value]);
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-ink-400/15 bg-white shadow-sm">
-      <div className="flex items-start justify-between gap-4 border-b border-ink-200/60 px-4 py-3 sm:px-5">
+    <section className="overflow-hidden rounded-[22px] border border-[#BEC9C1] bg-white shadow-sm">
+      <div className="flex items-start justify-between gap-4 border-b border-[#BEC9C1]/60 px-4 py-3 sm:px-5">
         <div>
-          <h3 className="text-sm font-semibold text-ink-900">{label}</h3>
-          <p className="mt-0.5 text-xs text-ink-500">{helperText}</p>
+          <h3 className="text-sm font-semibold text-[#1F1B17]">{label}</h3>
+          <p className="mt-0.5 text-xs text-[#3F4943]">{helperText}</p>
         </div>
         {value ? (
-          <span className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-semibold text-orange-700">
+          <span className="rounded-full bg-[#D6F8DF] px-2.5 py-1 text-xs font-semibold text-[#006044]">
             Pin placed
           </span>
         ) : (
-          <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
+          <span className="rounded-full bg-[#D4A244]/20 px-2.5 py-1 text-xs font-semibold text-[#7A5410]">
             Required
           </span>
         )}

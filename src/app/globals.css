@@ -1,70 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  /* Reliable Neighbour Brand Primary: Trust Green */
+  /* TaniAfrika Figma 16:2 Brand Green ("Tani Green") */
   --color-trust-50: #F0FDF4;
-  --color-trust-100: #E8F5EE;
+  --color-trust-100: #D6F8DF; /* Active bottom-nav & mint pill fill */
   --color-trust-200: #C2E4D2;
   --color-trust-300: #88CDB0;
-  --color-trust-400: #3E9A70;
-  --color-trust-500: #297E54;
-  --color-trust-600: #1F5F3F; /* Primary Brand Green */
-  --color-trust-700: #164E33;
-  --color-trust-800: #14422B; /* Deep Forest Green */
+  --color-trust-400: #1A7A5A;
+  --color-trust-500: #1F5F3F;
+  --color-trust-600: #006044; /* Primary Figma Brand Green */
+  --color-trust-700: #014D36;
+  --color-trust-800: #012D1D; /* Deep Forest Green */
   --color-trust-900: #0B291A;
 
   /* Accent Amber */
   --color-amber-50: #FFFBEB;
   --color-amber-100: #FEF3C7;
   --color-amber-200: #FDE68A;
-  --color-amber-400: #E5B25D;
+  --color-amber-400: #FEC341;
   --color-amber-500: #D4A244;
   --color-amber-600: #B88628;
-  --color-amber-700: #92400E;
+  --color-amber-700: #705100;
 
   /* Accent Sage */
   --color-sage-100: #EDF1EE;
-  --color-sage-300: #B4C2B8;
-  --color-sage-500: #7A9080;
-  --color-sage-700: #4D6052;
+  --color-sage-300: #BEC9C1; /* Figma hairline border */
+  --color-sage-500: #7A9080; /* Figma secondary muted sage */
+  --color-sage-700: #3F4943; /* Figma muted helper text */
 
-  /* Fresh Meadow / Luminous Daylight Green (Daylight & Fresh Energy Balance) */
+  /* Fresh Meadow */
   --color-meadow-50: #F3FAF4;
-  --color-meadow-100: #E6F7E8;
-  --color-meadow-200: #CBEFD2;
-  --color-meadow-300: #A0E2A9;
-  --color-meadow-400: #74C67A; /* Direct match from brand reference graphic */
-  --color-meadow-500: #57B35E;
-  --color-meadow-600: #3E9745;
-  --color-meadow-700: #2D7433;
+  --color-meadow-100: #D6F8DF;
+  --color-meadow-200: #AEEECB;
+  --color-meadow-300: #84EBB4;
+  --color-meadow-400: #74C67A;
+  --color-meadow-500: #2D8659;
+  --color-meadow-600: #1A7A5A;
+  --color-meadow-700: #006044;
 
-  /* Legacy Maroon Aliases (Remapped directly to Trust Green to guarantee zero-red output) */
+  /* Legacy Maroon Aliases mapped to Figma Primary Green */
   --color-maroon-50: #F0FDF4;
-  --color-maroon-100: #E8F5EE;
-  --color-maroon-200: #C2E4D2;
-  --color-maroon-500: #297E54;
-  --color-maroon-600: #1F5F3F;
-  --color-maroon-700: #164E33;
-  --color-maroon-900: #0B291A;
+  --color-maroon-100: #D6F8DF;
+  --color-maroon-200: #BEC9C1;
+  --color-maroon-500: #1F5F3F;
+  --color-maroon-600: #006044;
+  --color-maroon-700: #014D36;
+  --color-maroon-900: #012D1D;
 
-  /* Neutral Inks */
-  --color-ink-900: #1C1D20;
+  /* Neutral Inks (from Figma 16:2 palette) */
+  --color-ink-900: #1F1B17;
   --color-ink-700: #2A2A28;
-  --color-ink-600: #52555C;
-  --color-ink-400: #8B8D94;
-  --color-ink-200: #E4E4E7;
+  --color-ink-600: #3F4943;
+  --color-ink-400: #7A9080;
+  --color-ink-200: #BEC9C1;
 
-  /* Warm Neutral Paper Backgrounds */
+  /* Warm Cream Paper Surfaces (from Figma 16:2) */
   --color-paper: #F7F1E5;
-  --color-paper-light: #FFF8F4;
+  --color-paper-light: #FDF8F0;
+  --color-paper-chip: #EAE1DA;
 
-  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px 0 rgba(28, 29, 32, 0.04), 0 8px 16px -8px rgba(31, 95, 63, 0.08);
-  --shadow-card-hover: 0 2px 4px 0 rgba(28, 29, 32, 0.05), 0 12px 24px -10px rgba(31, 95, 63, 0.12);
-  --shadow-sidebar: 1px 0 0 0 rgba(31, 95, 63, 0.08), 4px 0 16px -8px rgba(31, 95, 63, 0.06);
-  --shadow-bottom-bar: 0 -2px 12px -2px rgba(28, 29, 32, 0.06), 0 -1px 2px 0 rgba(28, 29, 32, 0.04);
+  --shadow-card: 0 1px 2px 0 rgba(31, 27, 23, 0.04), 0 6px 14px -8px rgba(0, 96, 68, 0.08);
+  --shadow-card-hover: 0 2px 6px 0 rgba(31, 27, 23, 0.06), 0 12px 24px -10px rgba(0, 96, 68, 0.14);
+  --shadow-sidebar: 1px 0 0 0 rgba(0, 96, 68, 0.10), 4px 0 16px -8px rgba(0, 96, 68, 0.05);
+  --shadow-bottom-bar: 0 -2px 12px -2px rgba(31, 27, 23, 0.06), 0 -1px 2px 0 rgba(31, 27, 23, 0.04);
 }
 
 body {
@@ -78,10 +79,10 @@ body {
   font-family: var(--font-display);
 }
 
-/* Shared surface treatment with subtle Trust Green warmth */
+/* Shared surface treatment matching Figma crisp white cards + sage/green hairline */
 .surface {
-  border-radius: 0.875rem;
-  border: 1px solid rgba(31, 95, 63, 0.09);
+  border-radius: 1rem;
+  border: 1px solid rgba(0, 96, 68, 0.16);
   background: #FFFFFF;
   box-shadow: var(--shadow-card);
   transition: box-shadow 180ms ease, transform 180ms ease;
@@ -92,23 +93,22 @@ body {
   transform: translateY(-1px);
 }
 
-/* React Native-style mobile card */
+/* Mobile-first native card */
 .native-card {
-  border-radius: 0.875rem;
-  border: 1px solid rgba(31, 95, 63, 0.1);
+  border-radius: 1rem;
+  border: 1px solid rgba(0, 96, 68, 0.16);
   background: #FFFFFF;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 1px 2px rgba(31, 27, 23, 0.03);
 }
 
-/* Luminous meadow surface for daylight freshness and welcoming profile/hero sections */
+/* Soft mint/cream highlight surface */
 .surface-light-meadow {
   border-radius: 1rem;
-  border: 1px solid rgba(31, 95, 63, 0.22);
-  background: linear-gradient(135deg, #F3FAF4 0%, #E6F7E8 45%, #D4F2D9 100%);
-  box-shadow: 0 1px 3px 0 rgba(31, 95, 63, 0.05);
+  border: 1px solid rgba(0, 96, 68, 0.22);
+  background: linear-gradient(135deg, #F3FAF4 0%, #D6F8DF 100%);
+  box-shadow: 0 1px 3px 0 rgba(0, 96, 68, 0.05);
 }
 
-/* Native touch response feedback */
 .native-press {
   transition: transform 100ms ease, opacity 100ms ease;
 }
@@ -117,7 +117,6 @@ body {
   opacity: 0.9;
 }
 
-/* Mobile safe area spacing for bottom navigation bar */
 .pb-mobile-nav {
   padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
 }
@@ -126,14 +125,12 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Page shell */
 .page-shell {
   max-width: 1440px;
   margin-inline: auto;
   width: 100%;
 }
 
-/* Visible keyboard focus using Trust Green */
 :focus-visible {
   outline: 2px solid var(--color-trust-600);
   outline-offset: 2px;

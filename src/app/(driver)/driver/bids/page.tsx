@@ -19,29 +19,29 @@ export default async function DriverBidsPage() {
       />
 
       {bids.length ? (
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-3.5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
           {bids.map((bid) => (
             <Link
               key={bid.id}
               href={`/driver/orders/${bid.order_id}`}
-              className="native-card group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-xs transition hover:border-trust/40 hover:shadow-sm sm:p-4 native-press"
+              className="native-card native-press group flex flex-col justify-between rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs transition hover:border-[#006044]/40 hover:shadow-sm"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-trust-light/60 text-trust">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-[#D6F8DF] text-[#006044]">
                       <GavelIcon className="h-4 w-4" />
                     </span>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#7A9080]">
                       #{bid.order_id.slice(0, 8).toUpperCase()}
                     </p>
                   </div>
                   <StatusBadge kind="bid" status={bid.status} />
                 </div>
 
-                <div className="mt-3 space-y-1 border-t border-slate-100 pt-2.5">
-                  <p className="text-[10px] font-medium text-slate-400">Route</p>
-                  <p className="line-clamp-2 text-xs font-semibold text-slate-900">
+                <div className="mt-3 space-y-1 border-t border-[#BEC9C1]/60 pt-2.5">
+                  <p className="text-[10px] font-medium text-[#7A9080]">Route</p>
+                  <p className="line-clamp-2 text-xs font-semibold text-[#1F1B17]">
                     {bid.order
                       ? `${bid.order.pickup_address} → ${bid.order.dropoff_address}`
                       : 'Delivery order'}
@@ -49,16 +49,16 @@ export default async function DriverBidsPage() {
                 </div>
               </div>
 
-              <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-3">
+              <div className="mt-3.5 flex items-center justify-between border-t border-[#BEC9C1]/60 pt-3">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.06em] text-slate-400">
+                  <p className="text-[10px] uppercase tracking-[0.06em] text-[#7A9080]">
                     Your offer
                   </p>
-                  <p className="text-sm font-bold text-trust sm:text-base">
+                  <p className="font-display text-sm font-extrabold text-[#006044] sm:text-base">
                     {formatCurrency(bid.amount)}
                   </p>
                 </div>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-[#7A9080]">
                   {formatDate(bid.created_at)}
                 </span>
               </div>

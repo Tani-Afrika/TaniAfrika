@@ -28,10 +28,10 @@ export default function DeliveryStatusControls({ orderId, status }: { orderId: s
   if (!config) return null;
 
   return (
-    <div className="rounded-2xl border border-trust/20 bg-trust-light/30 p-4">
-      <p className="text-sm font-semibold text-slate-950">Next delivery step</p>
-      <p className="mt-1 text-xs leading-5 text-slate-600">{config.helper}</p>
-      {error ? <p className="mt-3 rounded-xl border border-red-100 bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p> : null}
+    <div className="rounded-[18px] border border-[#006044]/25 bg-[#D6F8DF]/60 p-4">
+      <p className="text-sm font-bold text-[#1F1B17]">Next delivery step</p>
+      <p className="mt-1 text-xs leading-5 text-[#3F4943]">{config.helper}</p>
+      {error ? <p className="mt-3 rounded-[14px] border border-[#BA1A1A]/30 bg-[#FFDAD6] px-3 py-2 text-xs font-medium text-[#BA1A1A]">{error}</p> : null}
       <button
         type="button"
         disabled={isPending}
@@ -43,7 +43,7 @@ export default function DeliveryStatusControls({ orderId, status }: { orderId: s
             else router.refresh();
           });
         }}
-        className="mt-3.5 w-full rounded-xl bg-trust px-4 py-3 text-sm font-semibold text-white shadow-md shadow-trust/20 transition hover:bg-trust-deep disabled:opacity-60 native-press"
+        className="native-press mt-3.5 w-full rounded-full bg-[#006044] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#014D36] disabled:opacity-60"
       >
         {isPending ? 'Updating…' : config.label}
       </button>

@@ -28,7 +28,7 @@ export function BidForm({ orderId }: { orderId: string }) {
       className="space-y-4"
     >
       <label className="block">
-        <span className="text-xs font-semibold text-slate-800">Your delivery fee (KES)</span>
+        <span className="text-xs font-semibold text-[#1F1B17]">Your delivery fee (KES)</span>
         <input
           type="number"
           min="1"
@@ -36,11 +36,11 @@ export function BidForm({ orderId }: { orderId: string }) {
           value={amount}
           onChange={(event) => setAmount(event.target.value)}
           placeholder="e.g. 1,450"
-          className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-trust focus:ring-4 focus:ring-trust/15"
+          className="mt-1.5 w-full rounded-[14px] border border-[#BEC9C1] bg-white px-3.5 py-2.5 text-sm text-[#1F1B17] outline-none transition focus:border-[#006044] focus:ring-2 focus:ring-[#D6F8DF]"
           required
         />
-        <div className="mt-2 flex items-center gap-1.5">
-          <span className="text-[10px] font-medium text-slate-400">Quick add:</span>
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <span className="text-[10px] font-medium text-[#7A9080]">Quick add:</span>
           {[500, 1000, 1500, 2500].map((preset) => (
             <button
               key={preset}
@@ -49,7 +49,7 @@ export function BidForm({ orderId }: { orderId: string }) {
                 const current = Number(amount) || 0;
                 setAmount(String(current + preset));
               }}
-              className="native-press rounded-lg border border-slate-200 bg-paper-light px-2 py-1 text-[11px] font-semibold text-trust hover:border-trust/40 hover:bg-trust-light/40"
+              className="native-press rounded-full border border-[#BEC9C1] bg-[#FDF8F0] px-2.5 py-1 text-[11px] font-semibold text-[#006044] transition hover:border-[#006044] hover:bg-[#D6F8DF]"
             >
               +{preset.toLocaleString()}
             </button>
@@ -58,7 +58,7 @@ export function BidForm({ orderId }: { orderId: string }) {
             <button
               type="button"
               onClick={() => setAmount('')}
-              className="text-[10px] text-slate-400 hover:text-slate-600 underline ml-auto"
+              className="ml-auto text-[10px] text-[#7A9080] underline hover:text-[#1F1B17]"
             >
               Clear
             </button>
@@ -66,20 +66,20 @@ export function BidForm({ orderId }: { orderId: string }) {
         </div>
       </label>
       <label className="block">
-        <span className="text-xs font-semibold text-slate-800">Message to customer <span className="font-normal text-slate-400">(optional)</span></span>
+        <span className="text-xs font-semibold text-[#1F1B17]">Message to customer <span className="font-normal text-[#7A9080]">(optional)</span></span>
         <textarea
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           rows={3}
           placeholder="Confirm vehicle, availability or estimated pickup time."
-          className="mt-1.5 w-full resize-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-trust focus:ring-4 focus:ring-trust/15"
+          className="mt-1.5 w-full resize-none rounded-[14px] border border-[#BEC9C1] bg-white px-3.5 py-2.5 text-sm text-[#1F1B17] outline-none transition focus:border-[#006044] focus:ring-2 focus:ring-[#D6F8DF]"
         />
       </label>
-      {error ? <p className="rounded-xl border border-red-100 bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p> : null}
+      {error ? <p className="rounded-[14px] border border-[#BA1A1A]/30 bg-[#FFDAD6] px-3 py-2 text-xs font-medium text-[#BA1A1A]">{error}</p> : null}
       <button
         type="submit"
         disabled={isPending || !amount}
-        className="w-full rounded-xl bg-trust px-4 py-3 text-sm font-semibold text-white shadow-md shadow-trust/20 transition hover:bg-trust-deep disabled:cursor-not-allowed disabled:opacity-60 native-press"
+        className="native-press w-full rounded-full bg-[#006044] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#014D36] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isPending ? 'Submitting bid…' : 'Submit bid'}
       </button>
@@ -105,11 +105,11 @@ export function WithdrawBidButton({ bidId, orderId }: { bidId: string; orderId: 
             else router.refresh();
           });
         }}
-        className="min-h-11 rounded-xl border border-red-100 bg-white px-4 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-60"
+        className="min-h-11 rounded-full border border-[#BA1A1A]/30 bg-white px-5 text-sm font-semibold text-[#BA1A1A] transition hover:bg-[#FFDAD6] disabled:opacity-60"
       >
         {isPending ? 'Withdrawing…' : 'Withdraw bid'}
       </button>
-      {error ? <p className="mt-2 text-xs text-red-600">{error}</p> : null}
+      {error ? <p className="mt-2 text-xs font-medium text-[#BA1A1A]">{error}</p> : null}
     </div>
   );
 }

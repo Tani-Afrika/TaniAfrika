@@ -224,38 +224,38 @@ function UniversalLoginFormInner() {
     <div className="w-full max-w-md rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-xl shadow-emerald-950/5">
       <div className="mb-6">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1F5F3F] text-xs font-black text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#006044] text-xs font-black text-white">
             T
           </span>
-          <span className="font-display text-lg font-bold text-[#1F5F3F]">TaniAfrika</span>
+          <span className="font-display text-lg font-bold text-[#006044]">TaniAfrika</span>
         </div>
-        <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-slate-900">
+        <h2 className="mt-4 font-display text-2xl font-bold tracking-tight text-[#006044]">
           {mode === 'forgot' ? 'Reset your password' : 'Welcome back'}
         </h2>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-[#3F4943]">
           {mode === 'forgot'
             ? 'Enter your email to receive a secure password recovery link.'
             : 'Sign in with your verified TaniAfrika credentials or corporate SSO.'}
         </p>
         {intentNotice && (
-          <p className="mt-3 rounded-xl border border-emerald-100 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-[#1F5F3F]">
+          <p className="mt-3 rounded-xl border border-[#006044]/20 bg-[#D6F8DF]/50 px-3.5 py-2.5 text-xs font-medium text-[#006044]">
             {intentNotice}
           </p>
         )}
       </div>
 
       {mode !== 'forgot' && (
-        <div className="mb-5 grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+        <div className="mb-5 grid grid-cols-2 rounded-full bg-[#F7F1E5] p-1 text-xs font-semibold">
           <button
             type="button"
             onClick={() => {
               setMode('email');
               setError(null);
             }}
-            className={`cursor-pointer rounded-lg py-2 transition ${
+            className={`cursor-pointer rounded-full py-2 transition ${
               mode === 'email'
-                ? 'bg-white font-bold text-[#1F5F3F] shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white font-bold text-[#006044] shadow-xs'
+                : 'text-[#3F4943] hover:text-[#1F1B17]'
             }`}
           >
             Email &amp; Password
@@ -266,10 +266,10 @@ function UniversalLoginFormInner() {
               setMode('sso');
               setError(null);
             }}
-            className={`cursor-pointer rounded-lg py-2 transition ${
+            className={`cursor-pointer rounded-full py-2 transition ${
               mode === 'sso'
-                ? 'bg-white font-bold text-[#1F5F3F] shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white font-bold text-[#006044] shadow-xs'
+                : 'text-[#3F4943] hover:text-[#1F1B17]'
             }`}
           >
             Enterprise SSO
@@ -358,7 +358,7 @@ function UniversalLoginFormInner() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1F5F3F] py-3 text-sm font-semibold text-white shadow-md shadow-emerald-950/10 transition hover:bg-[#14422B] disabled:opacity-60"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#006044] py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#014D36] disabled:opacity-60"
           >
             {loading ? 'Signing in...' : 'Sign In →'}
           </button>
@@ -394,7 +394,7 @@ function UniversalLoginFormInner() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1F5F3F] py-3 text-sm font-semibold text-white shadow-md shadow-emerald-950/10 transition hover:bg-[#14422B] disabled:opacity-60"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#006044] py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#014D36] disabled:opacity-60"
           >
             {loading ? 'Redirecting to SSO...' : 'Continue with SSO →'}
           </button>
@@ -434,7 +434,7 @@ function UniversalLoginFormInner() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1F5F3F] py-3 text-sm font-semibold text-white shadow-md shadow-emerald-950/10 transition hover:bg-[#14422B] disabled:opacity-60"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#006044] py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#014D36] disabled:opacity-60"
           >
             {loading ? 'Sending link...' : 'Send recovery link →'}
           </button>

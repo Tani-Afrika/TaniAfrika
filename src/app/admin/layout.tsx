@@ -22,24 +22,24 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
       {/* Desktop sidebar — fixed to the viewport, does not scroll with content */}
       <aside
-        className="hidden md:fixed md:inset-y-0 md:left-0 md:z-40 md:flex md:w-72 md:flex-col md:overflow-y-auto md:bg-white md:p-6"
+        className="hidden md:fixed md:inset-y-0 md:left-0 md:z-40 md:flex md:w-72 md:flex-col md:overflow-y-auto md:border-r md:border-[#BEC9C1] md:bg-[#F7F1E5] md:p-6"
         style={{ boxShadow: 'var(--shadow-sidebar)' }}
       >
         <div className="mb-8 flex items-center gap-3 px-1">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1F5F3F] text-white shadow-sm">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#006044] text-white shadow-sm">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <path d="M3 11l8-7 8 7M5 10v9a1 1 0 0 0 1 1h3v-6h6v6h3a1 1 0 0 0 1-1v-9" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
           <div className="min-w-0">
-            <span className="block truncate font-display text-lg font-semibold leading-tight text-ink-900">
-              Tani<span className="text-[#1F5F3F]">Afrika</span>
+            <span className="block truncate font-display text-lg font-bold leading-tight text-[#1F1B17]">
+              Tani<span className="text-[#006044]">Afrika</span>
             </span>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7A9080]">Admin Operations</p>
           </div>
         </div>
 
-        <p className="mb-2 px-4 text-[11px] font-semibold uppercase tracking-wider text-ink-400">
+        <p className="mb-2 px-4 text-[11px] font-semibold uppercase tracking-wider text-[#7A9080]">
           Menu
         </p>
         <NavLinks />
@@ -47,10 +47,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
         {pendingDriverApprovals > 0 && (
           <Link
             href="/admin/drivers?status=pending"
-            className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm transition hover:border-amber-300 hover:bg-amber-100/70"
+            className="mt-6 flex items-center justify-between gap-3 rounded-[16px] border border-[#D4A244]/40 bg-[#FDF8F0] px-4 py-3 text-sm transition hover:border-[#D4A244] hover:bg-white"
           >
-            <span className="font-semibold text-amber-950">Pending approvals</span>
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-600 px-1.5 text-xs font-bold text-white">
+            <span className="font-semibold text-[#1F1B17]">Pending approvals</span>
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D4A244] px-1.5 text-xs font-bold text-white">
               {pendingDriverApprovals}
             </span>
           </Link>
@@ -63,11 +63,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <AuthenticatedPortalSwitcher roles={ctx.roles} currentPortal="admin" />
         </div>
 
-        <div className="flex items-center gap-3 border-t border-ink-200/60 pt-4">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1F5F3F]/10 text-sm font-semibold text-[#1F5F3F]">
+        <div className="flex items-center gap-3 border-t border-[#BEC9C1]/70 pt-4">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D6F8DF] text-sm font-bold text-[#006044]">
             {initial}
           </div>
-          <p className="min-w-0 flex-1 truncate text-sm font-medium text-ink-700">
+          <p className="min-w-0 flex-1 truncate text-sm font-semibold text-[#1F1B17]">
             {profile?.full_name ?? user?.email ?? 'Preview Admin'}
           </p>
         </div>

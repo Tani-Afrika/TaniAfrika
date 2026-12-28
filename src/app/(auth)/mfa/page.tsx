@@ -145,13 +145,13 @@ function MfaPageInner() {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[#fbfdfa] px-4 py-10">
-      <section className="w-full max-w-md rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-xl shadow-emerald-950/5 sm:p-8">
+    <main className="grid min-h-screen place-items-center bg-[#F7F1E5] px-4 py-10">
+      <section className="w-full max-w-md rounded-2xl border border-[#BEC9C1] bg-white p-6 shadow-xl sm:p-8">
         <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F5F3F] text-xs font-black text-white">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#006044] text-xs font-black text-white">
             T
           </span>
-          <span className="font-display text-lg font-bold text-[#1F5F3F]">TaniAfrika Security</span>
+          <span className="font-display text-lg font-bold text-[#006044]">TaniAfrika Security</span>
         </div>
 
         <h1 className="mt-4 font-display text-2xl font-bold text-slate-950">
@@ -213,7 +213,7 @@ function MfaPageInner() {
             <button
               type="submit"
               disabled={submitting || code.length !== 6 || !factorId}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F5F3F] py-3 text-sm font-semibold text-white shadow-md shadow-emerald-950/10 transition hover:bg-[#14422B] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#006044] py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#014D36] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? 'Verifying...' : 'Verify & Continue →'}
             </button>

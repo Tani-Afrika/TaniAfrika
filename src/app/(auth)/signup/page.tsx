@@ -119,8 +119,8 @@ function SignupPageInner() {
   }
 
   return (
-    <main className="relative grid min-h-screen overflow-hidden bg-[#fbfdfa] lg:grid-cols-2">
-      <section className="relative hidden overflow-hidden bg-gradient-to-br from-[#14422B] via-[#1F5F3F] to-[#1F5F3F] p-12 text-white lg:flex lg:flex-col lg:justify-between">
+    <main className="relative grid min-h-screen overflow-hidden bg-[#F7F1E5] lg:grid-cols-2">
+      <section className="relative hidden overflow-hidden bg-gradient-to-br from-[#012D1D] via-[#006044] to-[#1F5F3F] p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full border-[48px] border-white/10" />
         <div className="absolute -bottom-40 -left-28 h-96 w-96 rounded-full bg-white/10 blur-2xl" />
 
@@ -268,7 +268,7 @@ function SignupPageInner() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1F5F3F] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-950/10 transition hover:bg-[#14422B] focus:outline-none focus:ring-4 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#006044] px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#014D36] focus:outline-none focus:ring-4 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>

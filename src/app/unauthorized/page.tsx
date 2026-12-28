@@ -34,8 +34,8 @@ export default async function UnauthorizedPage({
   const copy = (reason && REASONS[reason]) || REASONS.forbidden;
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[#fbfdfa] px-4 py-10">
-      <section className="w-full max-w-md rounded-2xl border border-emerald-950/10 bg-white p-6 text-center shadow-xl shadow-emerald-950/5 sm:p-8">
+    <main className="grid min-h-screen place-items-center bg-[#F7F1E5] px-4 py-10">
+      <section className="w-full max-w-md rounded-2xl border border-[#BEC9C1] bg-white p-6 text-center shadow-xl sm:p-8">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-lg font-bold text-red-600">
           !
         </div>
@@ -55,7 +55,7 @@ export default async function UnauthorizedPage({
           </Link>
           <a
             href="/logout"
-            className="rounded-xl bg-[#1F5F3F] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#14422B]"
+            className="rounded-full bg-[#006044] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#014D36]"
           >
             Sign out
           </a>

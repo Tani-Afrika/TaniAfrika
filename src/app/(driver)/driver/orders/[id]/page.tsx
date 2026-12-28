@@ -25,15 +25,15 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
       <div className="mb-4 flex items-center gap-3">
         <Link
           href="/driver/orders"
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-trust/40 hover:bg-trust-light/30 native-press"
+          className="native-press grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#BEC9C1] bg-white text-[#1F1B17] transition hover:border-[#006044] hover:text-[#006044]"
         >
           ←
         </Link>
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-trust">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#006044]">
             Delivery details
           </p>
-          <h1 className="font-display text-xl font-bold text-slate-950 sm:text-2xl">
+          <h1 className="font-display text-xl font-extrabold text-[#1F1B17] sm:text-2xl">
             Order #{order.id.slice(0, 8).toUpperCase()}
           </h1>
         </div>
@@ -41,39 +41,39 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.1fr)_minmax(340px,.9fr)]">
         <div className="space-y-4">
-          <section className="native-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5">
+          <section className="native-card rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-[11px] text-slate-400">Posted {formatDate(order.created_at)}</p>
-                <h2 className="mt-0.5 text-base font-bold text-slate-950">Delivery route</h2>
+                <p className="text-[11px] text-[#7A9080]">Posted {formatDate(order.created_at)}</p>
+                <h2 className="mt-0.5 text-base font-bold text-[#1F1B17]">Delivery route</h2>
               </div>
               <StatusBadge kind="order" status={order.status as OrderStatus} />
             </div>
 
-            <div className="mt-3.5 rounded-xl border border-slate-200/70 bg-paper-light p-3.5">
+            <div className="mt-3.5 rounded-[16px] border border-[#BEC9C1] bg-[#FDF8F0] p-3.5">
               <div className="flex gap-3">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-trust/10 text-trust">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#D6F8DF] text-[#006044]">
                   <MapPinIcon className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#7A9080]">
                     Pickup location
                   </p>
-                  <p className="mt-0.5 text-xs font-semibold text-slate-900 sm:text-sm">{order.pickup_address}</p>
+                  <p className="mt-0.5 text-xs font-semibold text-[#1F1B17] sm:text-sm">{order.pickup_address}</p>
                 </div>
               </div>
 
-              <div className="ml-[15px] h-5 border-l-2 border-dashed border-slate-200" />
+              <div className="ml-[15px] h-5 border-l-2 border-dashed border-[#BEC9C1]" />
 
               <div className="flex gap-3">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-800">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#D4A244]/20 text-[#7A5410]">
                   <MapPinIcon className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-400">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#7A9080]">
                     Drop-off location
                   </p>
-                  <p className="mt-0.5 text-xs font-semibold text-slate-900 sm:text-sm">{order.dropoff_address}</p>
+                  <p className="mt-0.5 text-xs font-semibold text-[#1F1B17] sm:text-sm">{order.dropoff_address}</p>
                 </div>
               </div>
             </div>
@@ -100,10 +100,10 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
           </section>
 
           {client ? (
-            <section className="native-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5">
-              <h2 className="text-sm font-bold text-slate-950">Customer</h2>
+            <section className="native-card rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs sm:p-5">
+              <h2 className="text-sm font-bold text-[#1F1B17]">Customer</h2>
               <div className="mt-3 flex flex-wrap items-center gap-3">
-                <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-trust-light/60 font-bold text-trust">
+                <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-[#D6F8DF] font-bold text-[#006044]">
                   {client.avatar_url ? (
                     <img src={client.avatar_url} alt="" className="h-full w-full object-cover" />
                   ) : (
@@ -111,15 +111,15 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
                   )}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-slate-950">{client.full_name}</p>
-                  <p className="mt-0.5 text-[11px] text-slate-400">
+                  <p className="text-sm font-semibold text-[#1F1B17]">{client.full_name}</p>
+                  <p className="mt-0.5 text-[11px] text-[#7A9080]">
                     Contact details are shown only after assignment.
                   </p>
                 </div>
                 {client.phone ? (
                   <a
                     href={`tel:${client.phone}`}
-                    className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl border border-trust/25 bg-trust-light/30 px-3.5 text-xs font-semibold text-trust transition hover:bg-trust-light/60 native-press"
+                    className="native-press inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#006044]/30 bg-[#D6F8DF]/70 px-4 text-xs font-semibold text-[#006044] transition hover:bg-[#D6F8DF]"
                   >
                     <PhoneIcon className="h-3.5 w-3.5" />
                     Call customer
@@ -130,18 +130,18 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
           ) : null}
 
           {ownBid ? (
-            <section className="native-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5">
+            <section className="native-card rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs sm:p-5">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-sm font-bold text-slate-950">Bid conversation</h2>
-                  <p className="mt-0.5 text-[11px] text-slate-400">
+                  <h2 className="text-sm font-bold text-[#1F1B17]">Bid conversation</h2>
+                  <p className="mt-0.5 text-[11px] text-[#7A9080]">
                     Messages remain private between you and this customer.
                   </p>
                 </div>
                 <StatusBadge kind="bid" status={ownBid.status} />
               </div>
 
-              <div className="mt-3.5 max-h-[360px] space-y-2 overflow-y-auto rounded-xl bg-paper-light p-3">
+              <div className="mt-3.5 max-h-[360px] space-y-2 overflow-y-auto rounded-[16px] border border-[#BEC9C1]/60 bg-[#F7F1E5] p-3">
                 {messages.length ? (
                   messages.map((m: { id: string; sender_id: string; message: string; created_at: string }) => {
                     const mine = m.sender_id === currentUserId;
@@ -149,11 +149,11 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
                       <div key={m.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
                         <div
                           className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-xs ${
-                            mine ? 'bg-trust text-white shadow-xs' : 'bg-white text-slate-800 border border-slate-200/70 shadow-xs'
+                            mine ? 'bg-[#006044] text-white shadow-xs' : 'border border-[#BEC9C1] bg-white text-[#1F1B17] shadow-2xs'
                           }`}
                         >
                           <p>{m.message}</p>
-                          <p className={`mt-1 text-[9px] ${mine ? 'text-white/70' : 'text-slate-400'}`}>
+                          <p className={`mt-1 text-[9px] ${mine ? 'text-white/75' : 'text-[#7A9080]'}`}>
                             {formatRelativeTime(m.created_at)}
                           </p>
                         </div>
@@ -161,7 +161,7 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
                     );
                   })
                 ) : (
-                  <p className="py-6 text-center text-xs text-slate-400">No messages yet.</p>
+                  <p className="py-6 text-center text-xs text-[#7A9080]">No messages yet.</p>
                 )}
               </div>
 
@@ -174,9 +174,9 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
 
         <aside className="space-y-4 xl:sticky xl:top-[88px] xl:self-start">
           {order.status === 'pending' && !ownBid ? (
-            <section className="native-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5">
-              <h2 className="text-base font-bold text-slate-950">Place your bid</h2>
-              <p className="mt-1 text-xs text-slate-500">
+            <section className="native-card rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs sm:p-5">
+              <h2 className="text-base font-bold text-[#1F1B17]">Place your bid</h2>
+              <p className="mt-1 text-xs text-[#3F4943]">
                 Choose a fair delivery fee and tell the customer when you can collect the parcel.
               </p>
               <div className="mt-3.5">
@@ -186,15 +186,15 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
           ) : null}
 
           {ownBid ? (
-            <section className="native-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-trust">
+            <section className="native-card rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs sm:p-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#006044]">
                 Your offer
               </p>
-              <p className="mt-1.5 text-2xl font-bold text-slate-950">
+              <p className="mt-1.5 font-display text-2xl font-extrabold text-[#1F1B17]">
                 {formatCurrency(Number(ownBid.amount))}
               </p>
               {ownBid.message ? (
-                <p className="mt-2 text-xs leading-5 text-slate-600">{ownBid.message}</p>
+                <p className="mt-2 text-xs leading-5 text-[#3F4943]">{ownBid.message}</p>
               ) : null}
               {ownBid.status === 'pending' ? (
                 <div className="mt-3.5">
@@ -205,7 +205,7 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
           ) : null}
 
           {active ? (
-            <section className="native-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5">
+            <section className="native-card rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs sm:p-5">
               <DriverLocationTracker driverId={currentUserId} enabled={active} />
               <div className="mt-3">
                 <DeliveryStatusControls orderId={order.id} status={order.status as OrderStatus} />
@@ -213,8 +213,8 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
             </section>
           ) : null}
 
-          <section className="native-card rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5">
-            <h2 className="text-sm font-bold text-slate-950">Status timeline</h2>
+          <section className="native-card rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs sm:p-5">
+            <h2 className="text-sm font-bold text-[#1F1B17]">Status timeline</h2>
             <div className="mt-3 space-y-0">
               {history.length ? (
                 history.map(
@@ -224,21 +224,21 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
                   ) => (
                     <div key={entry.id} className="relative flex gap-3 pb-3.5 last:pb-0">
                       {index < history.length - 1 ? (
-                        <span className="absolute left-[7px] top-3.5 h-full border-l border-slate-200" />
+                        <span className="absolute left-[7px] top-3.5 h-full border-l border-[#BEC9C1]" />
                       ) : null}
-                      <span className="relative z-10 mt-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-trust shadow-xs" />
+                      <span className="relative z-10 mt-1 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#006044] shadow-xs" />
                       <div>
                         <StatusBadge kind="order" status={entry.status} />
-                        <p className="mt-1 text-[11px] text-slate-400">{formatDate(entry.created_at)}</p>
+                        <p className="mt-1 text-[11px] text-[#7A9080]">{formatDate(entry.created_at)}</p>
                         {entry.notes ? (
-                          <p className="mt-0.5 text-xs text-slate-600">{entry.notes}</p>
+                          <p className="mt-0.5 text-xs text-[#3F4943]">{entry.notes}</p>
                         ) : null}
                       </div>
                     </div>
                   ),
                 )
               ) : (
-                <p className="text-xs text-slate-400">No status updates yet.</p>
+                <p className="text-xs text-[#7A9080]">No status updates yet.</p>
               )}
             </div>
           </section>
@@ -250,10 +250,10 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
 
 function Info({ icon: Icon, label, value }: { icon: typeof TruckIcon; label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-slate-200/70 bg-paper-light/50 p-2.5 sm:p-3">
-      <Icon className="h-3.5 w-3.5 text-trust" />
-      <p className="mt-1.5 text-[10px] uppercase tracking-[0.06em] text-slate-400">{label}</p>
-      <p className="mt-0.5 text-xs font-semibold text-slate-800">{value}</p>
+    <div className="rounded-[14px] border border-[#BEC9C1]/80 bg-[#FDF8F0] p-2.5 sm:p-3">
+      <Icon className="h-3.5 w-3.5 text-[#006044]" />
+      <p className="mt-1.5 text-[10px] uppercase tracking-[0.06em] text-[#7A9080]">{label}</p>
+      <p className="mt-0.5 text-xs font-semibold text-[#1F1B17]">{value}</p>
     </div>
   );
 }

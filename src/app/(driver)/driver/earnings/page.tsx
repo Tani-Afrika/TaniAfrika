@@ -40,30 +40,30 @@ export default async function EarningsPage() {
         </div>
       </div>
 
-      <section className="native-card mt-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs sm:mt-5">
-        <div className="border-b border-slate-100 px-4 py-3 sm:px-5 sm:py-3.5">
-          <h2 className="text-xs font-bold uppercase tracking-[0.06em] text-slate-500 sm:text-sm">
+      <section className="native-card mt-4 overflow-hidden rounded-[22px] border border-[#BEC9C1] bg-white shadow-xs sm:mt-5">
+        <div className="border-b border-[#BEC9C1]/60 px-4 py-3 sm:px-5 sm:py-3.5">
+          <h2 className="text-xs font-bold uppercase tracking-[0.06em] text-[#3F4943] sm:text-sm">
             Payment history
           </h2>
         </div>
 
         {rows.length ? (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#BEC9C1]/50">
             {rows.map((row) => (
               <div
                 key={row.id}
                 className="grid grid-cols-1 items-center gap-1.5 px-4 py-3 sm:grid-cols-[1fr_auto] sm:gap-4 sm:px-5 sm:py-4"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-semibold text-slate-900 sm:text-sm">
+                  <p className="truncate text-xs font-semibold text-[#1F1B17] sm:text-sm">
                     {row.pickup_address} → {row.dropoff_address}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-slate-400">
+                  <p className="mt-0.5 text-[11px] text-[#7A9080]">
                     Delivered {formatDate(row.delivered_at ?? row.created_at)}
                   </p>
                 </div>
 
-                <p className="text-sm font-bold text-trust sm:text-right sm:text-base">
+                <p className="font-display text-sm font-extrabold text-[#006044] sm:text-right sm:text-base">
                   +{formatCurrency(row.price_agreed)}
                 </p>
               </div>

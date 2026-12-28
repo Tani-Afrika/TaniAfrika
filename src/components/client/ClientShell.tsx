@@ -9,12 +9,12 @@ import AuthenticatedPortalSwitcher from '@/components/auth/AuthenticatedPortalSw
 import type { AppRole } from '@/lib/auth/roles';
 import { ClientIcon, type ClientIconName } from './ClientIcons';
 
-const NAV_ITEMS: Array<{ href: string; label: string; icon: ClientIconName }> = [
-  { href: '/client', label: 'Overview', icon: 'home' },
-  { href: '/client/orders', label: 'My orders', icon: 'package' },
-  { href: '/client/orders/new', label: 'Send a parcel', icon: 'plus' },
-  { href: '/client/messages', label: 'Messages', icon: 'message' },
-  { href: '/client/profile', label: 'Account', icon: 'user' },
+const NAV_ITEMS: Array<{ href: string; label: string; mobileLabel: string; icon: ClientIconName }> = [
+  { href: '/client', label: 'Overview', mobileLabel: 'Home', icon: 'home' },
+  { href: '/client/orders', label: 'My trips & orders', mobileLabel: 'Trips', icon: 'package' },
+  { href: '/client/orders/new', label: 'Book a move', mobileLabel: 'Book', icon: 'plus' },
+  { href: '/client/messages', label: 'Messages', mobileLabel: 'Messages', icon: 'message' },
+  { href: '/client/profile', label: 'Profile', mobileLabel: 'Profile', icon: 'user' },
 ];
 
 export default function ClientShell({
@@ -30,6 +30,7 @@ export default function ClientShell({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
   const initials =
     fullName
       .split(' ')
@@ -39,34 +40,36 @@ export default function ClientShell({
       .join('')
       .toUpperCase() || 'TA';
 
+  const firstName = fullName.split(' ')[0] || 'there';
+
   const isActive = (href: string) =>
     href === '/client'
       ? pathname === href
       : pathname === href || pathname.startsWith(`${href}/`);
 
   const sidebar = (
-    <div className="flex h-full flex-col border-r border-[#f6e6df] bg-[#fffdfc] text-[#101828]">
-      <div className="flex h-[116px] items-center border-b border-[#f6e6df] px-8">
+    <div className="flex h-full flex-col border-r border-[#BEC9C1]/70 bg-white text-[#1F1B17]">
+      <div className="flex h-24 items-center border-b border-[#EAE1DA] px-6">
         <Link
           href="/client"
-          className="flex items-center gap-4"
+          className="flex items-center gap-3.5"
           onClick={() => setOpen(false)}
         >
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-[#ff6a2a] to-[#ff8b55] text-xl font-black text-white shadow-[0_8px_22px_rgba(255,106,42,.22)]">
+          <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#006044] text-lg font-extrabold text-white shadow-sm">
             T
           </span>
           <div>
-            <p className="text-[25px] font-black leading-none tracking-[-.04em]">
-              Tani<span className="text-[#ff5b18]">Afrika</span>
+            <p className="font-display text-xl font-bold leading-none tracking-tight text-[#1F1B17]">
+              Tani<span className="text-[#006044]">Afrika</span>
             </p>
-            <p className="mt-2 text-[11px] font-semibold uppercase tracking-[.2em] text-[#667085]">
-              Client portal
+            <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#7A9080]">
+              Mover Portal
             </p>
           </div>
         </Link>
       </div>
 
-      <nav className="flex-1 space-y-2 px-5 py-6">
+      <nav className="flex-1 space-y-1 px-4 py-5">
         {NAV_ITEMS.map((item) => {
           const active = isActive(item.href);
           return (
@@ -74,20 +77,20 @@ export default function ClientShell({
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className={`flex items-center gap-4 rounded-2xl px-4 py-4 text-[15px] font-medium transition ${
+              className={`flex items-center gap-3.5 rounded-xl px-4 py-3 text-sm font-semibold transition ${
                 active
-                  ? 'bg-[#fff1e9] font-bold text-[#ff5b18]'
-                  : 'text-[#101828] hover:bg-[#fff8f4] hover:text-[#ff5b18]'
+                  ? 'bg-[#D6F8DF] text-[#006044]'
+                  : 'text-[#3F4943] hover:bg-[#F7F1E5] hover:text-[#006044]'
               }`}
             >
-              <ClientIcon name={item.icon} className="h-6 w-6" />
+              <ClientIcon name={item.icon} className="h-5 w-5" />
               <span>{item.label}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="mx-5 mb-2">
+      <div className="mx-4 mb-2">
         <AuthenticatedPortalSwitcher
           roles={roles}
           currentPortal="client"
@@ -95,30 +98,22 @@ export default function ClientShell({
         />
       </div>
 
-      <div className="m-5 overflow-hidden rounded-2xl border border-[#f2ded5] bg-white">
+      <div className="m-4 overflow-hidden rounded-2xl border border-[#BEC9C1]/80 bg-[#FDF8F0]">
         <Link
           href="/client/profile"
-          className="flex items-center gap-3 border-b border-[#f2ded5] p-4 transition hover:bg-[#fffaf7]"
+          onClick={() => setOpen(false)}
+          className="flex items-center gap-3 border-b border-[#EAE1DA] p-3.5 transition hover:bg-white"
         >
-          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#fff0e8] text-sm font-black text-[#ff5b18]">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#D6F8DF] text-xs font-bold text-[#006044]">
             {initials}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-[#101828]">{fullName}</p>
-            <p className="mt-1 truncate text-xs text-[#667085]">{email}</p>
+            <p className="truncate text-sm font-bold text-[#1F1B17]">{fullName}</p>
+            <p className="truncate text-xs text-[#7A9080]">{email}</p>
           </div>
-          <span className="text-[#344054]">⌄</span>
         </Link>
 
-        <Link
-          href="/client/messages"
-          className="flex items-center gap-3 px-5 py-4 text-sm font-medium text-[#344054] transition hover:bg-[#fffaf7] hover:text-[#ff5b18]"
-        >
-          <ClientIcon name="support" className="h-5 w-5" />
-          Help &amp; support
-        </Link>
-
-        <div className="border-t border-[#f2ded5] px-5 py-1 [&_button]:flex [&_button]:w-full [&_button]:items-center [&_button]:justify-start [&_button]:gap-3 [&_button]:bg-transparent [&_button]:px-0 [&_button]:py-4 [&_button]:text-sm [&_button]:font-medium [&_button]:text-[#344054] hover:[&_button]:text-[#ff5b18]">
+        <div className="px-4 py-1.5 [&_button]:flex [&_button]:w-full [&_button]:items-center [&_button]:justify-start [&_button]:gap-2.5 [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-0 [&_button]:py-2.5 [&_button]:text-xs [&_button]:font-semibold [&_button]:text-[#3F4943] hover:[&_button]:text-[#006044]">
           <LogoutButton />
         </div>
       </div>
@@ -126,41 +121,41 @@ export default function ClientShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#fffdfc] text-[#101828]">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[304px] lg:block">
+    <div className="min-h-screen bg-[#F7F1E5] pb-mobile-nav text-[#1F1B17] lg:pb-0">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[284px] lg:block">
         {sidebar}
       </aside>
 
       {open ? (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button
-            className="absolute inset-0 bg-[#101828]/35 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#1F1B17]/35 backdrop-blur-xs"
             aria-label="Close navigation"
             onClick={() => setOpen(false)}
           />
-          <aside className="relative h-full w-[304px] max-w-[88vw] shadow-2xl">
+          <aside className="relative h-full w-[284px] max-w-[88vw] shadow-2xl">
             {sidebar}
           </aside>
         </div>
       ) : null}
 
-      <div className="lg:pl-[304px]">
-        <header className="sticky top-0 z-30 border-b border-[#f6e6df] bg-white/95 backdrop-blur-xl">
-          <div className="flex h-[104px] items-center justify-between gap-4 px-4 sm:px-8 xl:px-10">
+      <div className="lg:pl-[284px]">
+        <header className="sticky top-0 z-30 border-b border-[#BEC9C1]/60 bg-[#F7F1E5]/95 backdrop-blur-md">
+          <div className="flex h-20 items-center justify-between gap-4 px-4 sm:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 onClick={() => setOpen(true)}
-                className="grid h-11 w-11 place-items-center rounded-xl border border-[#f2ded5] bg-white text-[#344054] shadow-sm lg:hidden"
+                className="grid h-10 w-10 place-items-center rounded-xl border border-[#BEC9C1] bg-white text-[#1F1B17] shadow-2xs lg:hidden"
                 aria-label="Open navigation"
               >
                 <ClientIcon name="menu" className="h-5 w-5" />
               </button>
               <div className="min-w-0">
-                <p className="truncate text-[20px] font-bold tracking-[-.02em] text-[#101828]">
-                  Welcome back, {fullName.split(' ')[0] || 'there'} 👋
+                <p className="truncate font-display text-xl font-bold tracking-tight text-[#006044]">
+                  Karibu, {firstName}
                 </p>
-                <p className="mt-1 truncate text-sm text-[#667085]">
-                  Manage every delivery from one place.
+                <p className="truncate text-xs text-[#3F4943]">
+                  Ready for your next move?
                 </p>
               </div>
             </div>
@@ -168,24 +163,48 @@ export default function ClientShell({
             <div className="flex items-center gap-3">
               <Link
                 href="/client/orders/new"
-                className="hidden items-center gap-3 rounded-xl bg-[#ff5b18] px-5 py-3.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(255,91,24,.2)] transition hover:bg-[#f04e0c] sm:inline-flex"
+                className="hidden items-center gap-2 rounded-full bg-[#006044] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#014D36] sm:inline-flex"
               >
-                <ClientIcon name="plus" className="h-5 w-5" />
-                New delivery
+                <ClientIcon name="plus" className="h-4 w-4" />
+                Book a move
               </Link>
-              <button
-                className="relative grid h-14 w-14 place-items-center rounded-xl border border-[#f2ded5] bg-white text-[#344054] shadow-sm"
-                aria-label="Notifications"
+              <Link
+                href="/client/messages"
+                className="relative grid h-10 w-10 place-items-center rounded-full border border-[#BEC9C1] bg-white text-[#1F1B17] shadow-2xs transition hover:border-[#006044]/40"
+                aria-label="Messages & notifications"
               >
-                <ClientIcon name="bell" className="h-6 w-6" />
-                <span className="absolute right-3 top-3 h-2.5 w-2.5 rounded-full bg-[#ef4444] ring-2 ring-white" />
-              </button>
+                <ClientIcon name="bell" className="h-5 w-5" />
+              </Link>
             </div>
           </div>
         </header>
 
-        <main className="px-4 py-7 sm:px-8 xl:px-8">{children}</main>
+        <main className="px-4 py-6 sm:px-8">{children}</main>
       </div>
+
+      {/* Figma BottomNavBar for Mobile (Mint active tab + 2px top green bar) */}
+      <nav
+        aria-label="Client mobile navigation"
+        className="safe-bottom fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-[#BEC9C1] bg-[#F7F1E5]/95 backdrop-blur-md lg:hidden"
+      >
+        {NAV_ITEMS.map((tab) => {
+          const active = isActive(tab.href);
+          return (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              className={`flex flex-col items-center justify-center border-t-2 py-2.5 text-[11px] font-semibold transition ${
+                active
+                  ? 'border-[#006044] bg-[#D6F8DF] text-[#006044]'
+                  : 'border-transparent text-[#3F4943] hover:text-[#006044]'
+              }`}
+            >
+              <ClientIcon name={tab.icon} className="h-5 w-5" />
+              <span className="mt-0.5">{tab.mobileLabel}</span>
+            </Link>
+          );
+        })}
+      </nav>
     </div>
   );
 }
