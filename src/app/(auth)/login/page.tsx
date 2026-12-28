@@ -9,7 +9,7 @@ export default function LoginPage() {
       <section className="relative hidden min-h-screen overflow-hidden lg:block">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/api/figma-asset/862d94b4084d948595e7635dd8e50da38f3cdaa3"
+          src="/images/login-hero.jpg"
           alt="TaniAfrika moving boxes and logistics"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
