@@ -13,11 +13,11 @@ export default async function DriverDashboardPage() {
   const isRejected = data.approvalStatus === 'rejected';
 
   return (
-    <div className="mx-auto max-w-[1500px] space-y-5">
+    <div className="mx-auto max-w-[1500px] space-y-4 sm:space-y-5">
       {/* Verification Status Alert for Pending / Rejected Drivers */}
       {!isApproved && (
         <div
-          className={`flex flex-col gap-4 rounded-[22px] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 ${
+          className={`flex flex-col gap-3 rounded-[20px] p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:rounded-[22px] sm:p-5 ${
             isRejected
               ? 'border border-[#BA1A1A]/30 bg-[#FFDAD6]/70 text-[#731010]'
               : 'border border-[#D4A244]/40 bg-[#FDF8F0] text-[#1F1B17] shadow-xs'
@@ -34,31 +34,31 @@ export default async function DriverDashboardPage() {
             <div>
               <h3 className="font-display text-sm font-bold text-[#1F1B17] sm:text-base">
                 {isRejected
-                  ? 'Application Requires Attention'
-                  : 'Account Verification In Progress'}
+                  ? 'Application needs attention'
+                  : 'Verification in progress'}
               </h3>
               <p className="mt-0.5 text-xs text-[#3F4943] sm:text-sm">
                 {isRejected
-                  ? data.rejectionReason || 'Please update your documents on your profile.'
-                  : 'Upload your National ID, Driving Licence, and Vehicle details to activate bidding.'}
+                  ? data.rejectionReason || 'Update your documents on your profile.'
+                  : 'Upload your ID, licence, and vehicle details to activate bidding.'}
               </p>
             </div>
           </div>
           <Link
             href="/driver/profile"
-            className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-full bg-[#006044] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#014D36] sm:text-sm"
+            className="native-press inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#006044] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#014D36] sm:text-sm"
           >
-            Complete Profile &amp; Uploads →
+            Complete profile →
           </Link>
         </div>
       )}
 
       {/* Figma Deep-Green / Mint Accent Driver Workspace Hero */}
-      <section className="relative overflow-hidden rounded-[26px] border border-[#006044]/25 bg-[#012D1D] p-5 text-white shadow-sm sm:p-7">
+      <section className="relative overflow-hidden rounded-[22px] border border-[#006044]/25 bg-[#012D1D] p-4 text-white shadow-sm sm:rounded-[26px] sm:p-7">
         <div className="pointer-events-none absolute -right-10 -top-12 h-52 w-52 rounded-full border-[18px] border-[#006044]/40" />
         <div className="pointer-events-none absolute -right-4 -bottom-16 h-44 w-44 rounded-full border-[12px] border-[#D6F8DF]/15" />
 
-        <div className="relative z-10 flex items-center justify-between">
+        <div className="relative z-10 flex items-center justify-between gap-2">
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D6F8DF] sm:text-xs">
             Driver Workspace
           </p>
@@ -66,18 +66,18 @@ export default async function DriverDashboardPage() {
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#006044]" /> Live Feed
           </span>
         </div>
-        <div className="relative z-10 mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="relative z-10 mt-3 flex flex-col gap-3.5 sm:mt-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            <h1 className="font-display text-xl font-extrabold tracking-tight text-white sm:text-3xl">
               Ready for your next delivery?
             </h1>
-            <p className="mt-1 max-w-xl text-xs text-white/80 sm:text-sm">
-              Browse nearby delivery requests, submit bids, and keep customers informed from pickup to delivery.
+            <p className="mt-1.5 max-w-xl text-xs leading-5 text-white/80 sm:text-sm">
+              Find open requests, submit bids, and update trips live.
             </p>
           </div>
           <Link
             href="/driver/orders"
-            className="native-press inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#D6F8DF] px-5 text-xs font-bold text-[#006044] shadow-sm transition hover:bg-white sm:h-11 sm:px-6 sm:text-sm"
+            className="native-press inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#D6F8DF] px-5 text-xs font-bold text-[#006044] shadow-sm transition hover:bg-white sm:px-6 sm:text-sm"
           >
             <SearchIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> Find deliveries
           </Link>
@@ -112,7 +112,7 @@ export default async function DriverDashboardPage() {
           <div className="flex items-center justify-between border-b border-[#BEC9C1]/60 px-3.5 py-3 sm:px-5 sm:py-4">
             <div>
               <h2 className="text-xs font-bold text-[#1F1B17] sm:text-sm">New opportunities</h2>
-              <p className="text-[10px] text-[#7A9080] sm:text-xs">Recently posted requests ready for bidding.</p>
+              <p className="text-[10px] text-[#7A9080] sm:text-xs">Open requests ready for bids.</p>
             </div>
             <Link
               href="/driver/orders"
@@ -162,8 +162,8 @@ export default async function DriverDashboardPage() {
                 title="No open orders right now"
                 description={
                   !isApproved
-                    ? "Complete your verification on your profile to unlock live customer requests."
-                    : "New customer requests will appear here as soon as they are posted."
+                    ? 'Complete verification in Profile to unlock bidding.'
+                    : 'New requests appear here as soon as they are posted.'
                 }
               />
             </div>
@@ -175,7 +175,7 @@ export default async function DriverDashboardPage() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-xs font-bold text-[#1F1B17] sm:text-sm">Active delivery</h2>
-              <p className="text-[10px] text-[#7A9080] sm:text-xs">Your currently assigned job.</p>
+              <p className="text-[10px] text-[#7A9080] sm:text-xs">Your current trip.</p>
             </div>
             <span className="grid h-7 w-7 place-items-center rounded-full bg-[#D6F8DF] text-[#006044] sm:h-8 sm:w-8">
               <TruckIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -217,7 +217,7 @@ export default async function DriverDashboardPage() {
               <EmptyState
                 icon={TruckIcon}
                 title="No active delivery"
-                description="When a customer accepts your bid, trip details will appear here."
+                description="Accepted bids appear here with trip controls."
                 href="/driver/orders"
                 actionLabel="Browse deliveries"
               />

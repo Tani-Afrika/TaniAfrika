@@ -19,11 +19,11 @@ export function PageHeading({
     <div className="mb-4 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {eyebrow ? (
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#006044] sm:text-xs">
+          <p className="hidden text-[10px] font-bold uppercase tracking-[0.18em] text-[#006044] sm:block sm:text-xs">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="mt-0.5 font-display text-2xl font-extrabold tracking-tight text-[#1F1B17] sm:text-3xl">
+        <h1 className="font-display text-xl font-extrabold tracking-tight text-[#1F1B17] sm:mt-0.5 sm:text-3xl">
           {title}
         </h1>
         {description ? (
@@ -59,7 +59,7 @@ export function StatCard({
         </span>
       </div>
       <div className="mt-2.5">
-        <p className="font-display text-lg font-extrabold tracking-tight text-[#1F1B17] sm:text-2xl">
+        <p className="font-display text-lg font-extrabold tracking-tight tabular-nums text-[#1F1B17] sm:text-2xl">
           {value}
         </p>
         <p className="truncate text-[11px] font-semibold text-[#3F4943] sm:text-xs">
