@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
 import LogoutButton from '@/components/LogoutButton';
+import AuthenticatedPortalSwitcher from '@/components/auth/AuthenticatedPortalSwitcher';
+import type { AppRole } from '@/lib/auth/roles';
 import {
   BellIcon,
   GavelIcon,
@@ -30,6 +32,7 @@ const NAV_ITEMS = [
 
 type DriverShellProps = {
   children: React.ReactNode;
+  roles?: readonly AppRole[];
   profile: {
     fullName: string;
     email: string;
@@ -48,7 +51,7 @@ function initials(name: string) {
   );
 }
 
-export default function DriverShell({ children, profile }: DriverShellProps) {
+export default function DriverShell({ children, roles = [], profile }: DriverShellProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -97,7 +100,12 @@ export default function DriverShell({ children, profile }: DriverShellProps) {
         })}
       </nav>
 
-      <div className="p-4">
+      <div className="space-y-3 p-4">
+        <AuthenticatedPortalSwitcher
+          roles={roles}
+          currentPortal="driver"
+          onNavigate={() => setMobileOpen(false)}
+        />
         <div className="overflow-hidden rounded-2xl border border-[#1F5F3F]/20 bg-gradient-to-br from-white to-[#F2FAF4] shadow-sm">
           <Link href="/driver/profile" className="flex items-center gap-3 border-b border-slate-100 px-4 py-3.5 hover:bg-[#EBF8ED]/60 transition">
             <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-[#1F5F3F]/25 bg-white font-bold text-[#1F5F3F] shadow-2xs">

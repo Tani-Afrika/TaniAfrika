@@ -1,5 +1,4 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { DEV_ROLE_COOKIE } from '@/lib/auth/constants';
 import { createClient } from '@/lib/supabase/server';
 
 export async function GET(request: NextRequest) {
@@ -7,17 +6,17 @@ export async function GET(request: NextRequest) {
     const supabase = await createClient();
     await supabase.auth.signOut();
   } catch {
-    // Ignore any signOut errors
+    // Proceed with cookie cleanup and login redirect even if upstream signOut fails.
   }
 
   const response = NextResponse.redirect(new URL('/login', request.url));
-  
-  // Clear dev role cookie
-  response.cookies.delete(DEV_ROLE_COOKIE);
 
-  // Clear any Supabase auth cookies
   request.cookies.getAll().forEach((cookie) => {
-    if (cookie.name.includes('auth-token') || cookie.name.includes('supabase') || cookie.name === DEV_ROLE_COOKIE) {
+    if (
+      cookie.name.includes('auth-token') ||
+      cookie.name.includes('supabase') ||
+      cookie.name === 'taniafrika_dev_role'
+    ) {
       response.cookies.delete(cookie.name);
     }
   });

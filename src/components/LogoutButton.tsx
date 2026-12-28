@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
-import { logoutDevUser } from '@/lib/actions/dev-auth';
 
 export default function LogoutButton() {
   const [loading, setLoading] = useState(false);
@@ -10,11 +9,8 @@ export default function LogoutButton() {
   const handleLogout = async () => {
     setLoading(true);
     try {
-      await logoutDevUser();
       const supabase = createClient();
       await supabase.auth.signOut();
-    } catch {
-      // Safe to ignore in dev session mode
     } finally {
       window.location.href = '/login';
     }

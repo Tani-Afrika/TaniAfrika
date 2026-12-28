@@ -70,10 +70,14 @@ function SignupPageInner() {
     setIsSubmitting(true);
 
     try {
+      const callbackUrl = new URL('/callback', window.location.origin);
+      callbackUrl.searchParams.set('next', '/login?emailConfirmed=true');
+
       const { data, error: signupError } = await supabase.auth.signUp({
         email: email.trim(),
         password,
         options: {
+          emailRedirectTo: callbackUrl.toString(),
           data: {
             full_name: fullName.trim(),
             role,

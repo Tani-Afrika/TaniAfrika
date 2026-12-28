@@ -3,16 +3,14 @@ import { notFound } from 'next/navigation';
 
 import StatusBadge from '@/components/StatusBadge';
 import { formatCurrency, formatDate, VEHICLE_TYPE_LABELS } from '@/lib/format';
-import { createClient } from '@/lib/supabase/server';
 import { getClientOrderDetail } from '@/lib/actions/client-order-detail';
+import { getAuthenticatedContext } from '@/lib/auth/session';
 import type { VehicleType } from '@/types/supabase';
 
 import BidsList from '@/components/client/BidsList';
 import CancelOrderControl from '@/components/client/CancelOrderControl';
 import OrderStatusTimeline from '@/components/client/OrderStatusTimeline';
 import OrderTrackingMap from '@/components/client/OrderTrackingMap';
-
-import { getDevSession } from '@/lib/auth/dev-session';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,14 +23,9 @@ const CANCELLABLE_STATUSES = new Set(['pending', 'payment_pending']);
 export default async function OrderDetailPage({ params }: OrderDetailPageProps) {
   const { id } = await params;
 
-  const devSession = await getDevSession();
-  const supabase = await createClient();
-  const {
-    data: { user: authUser },
-  } = await supabase.auth.getUser();
-
-  const user = devSession ? { id: devSession.id, email: devSession.email } : authUser;
-  if (!user) notFound();
+  const auth = await getAuthenticatedContext();
+  if (!auth.ok || !auth.ctx.roles.includes('client')) notFound();
+  const user = auth.ctx.user;
 
   const detail = await getClientOrderDetail(id);
   if (!detail) notFound();

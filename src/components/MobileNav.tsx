@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import NavLinks from './NavLinks';
 import LogoutButton from './LogoutButton';
+import AuthenticatedPortalSwitcher from '@/components/auth/AuthenticatedPortalSwitcher';
+import type { AppRole } from '@/lib/auth/roles';
 
 const ADMIN_BOTTOM_TABS = [
   {
@@ -69,7 +71,7 @@ const ADMIN_BOTTOM_TABS = [
   },
 ];
 
-export default function MobileNav() {
+export default function MobileNav({ roles = [] }: { roles?: readonly AppRole[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -137,7 +139,12 @@ export default function MobileNav() {
               </div>
               <NavLinks onNavigate={() => setOpen(false)} />
             </div>
-            <div className="border-t border-slate-100 pt-3">
+            <div className="space-y-3 border-t border-slate-100 pt-3">
+              <AuthenticatedPortalSwitcher
+                roles={roles}
+                currentPortal="admin"
+                onNavigate={() => setOpen(false)}
+              />
               <LogoutButton />
             </div>
           </div>

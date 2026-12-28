@@ -2,12 +2,12 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { getDevSession } from '@/lib/auth/dev-session';
+import { ALL_APP_ROLES } from '@/lib/auth/roles';
+import { requireRoleAction } from '@/lib/auth/session';
 import type { UserRole, ApprovalStatus } from '@/types/supabase';
 
-const VALID_ROLES: UserRole[] = ['client', 'driver', 'admin'];
+const VALID_ROLES: readonly UserRole[] = ALL_APP_ROLES;
 const VALID_APPROVAL_STATUSES: ApprovalStatus[] = ['pending', 'approved', 'rejected'];
 
 export interface ActionResult {
@@ -16,37 +16,17 @@ export interface ActionResult {
 }
 
 /**
- * Verifies the current session belongs to a logged-in admin.
- * Returns the caller's user id on success, or an error result on failure.
+ * Verifies the current session belongs to an active, MFA-verified admin.
  */
 async function requireAdmin(): Promise<
   { ok: true; userId: string } | { ok: false; result: ActionResult }
 > {
-  const devSession = await getDevSession();
-  if (devSession && devSession.role === 'admin') {
-    return { ok: true, userId: devSession.id };
+  const auth = await requireRoleAction(['admin']);
+  if (!auth.ok) {
+    return { ok: false, result: { success: false, error: auth.error } };
   }
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return { ok: false, result: { success: false, error: 'Not authenticated.' } };
-  }
-
-  const { data: callerProfile, error: callerError } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
-    .single();
-
-  if (callerError || callerProfile?.role !== 'admin') {
-    return { ok: false, result: { success: false, error: 'Not authorized.' } };
-  }
-
-  return { ok: true, userId: user.id };
+  return { ok: true, userId: auth.ctx.user.id };
 }
 
 export async function updateUserRole(
@@ -70,6 +50,12 @@ export async function updateUserRole(
 
   const adminClient = createAdminClient();
 
+  const { data: previousProfile } = await adminClient
+    .from('profiles')
+    .select('role')
+    .eq('id', targetUserId)
+    .maybeSingle();
+
   const { error: updateError } = await adminClient
     .from('profiles')
     .update({ role: newRole })
@@ -78,6 +64,16 @@ export async function updateUserRole(
   if (updateError) {
     return { success: false, error: updateError.message };
   }
+
+  await adminClient.from('audit_events').insert({
+    actor_id: adminCheck.userId,
+    actor_role: 'admin',
+    action: 'role_updated',
+    resource_type: 'profiles',
+    resource_id: targetUserId,
+    before_data: previousProfile ? { role: previousProfile.role } : null,
+    after_data: { role: newRole },
+  });
 
   revalidatePath('/admin/clients');
   revalidatePath('/admin/drivers');

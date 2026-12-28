@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { createClient } from '@/lib/supabase/server';
+import { requireRoleAction } from '@/lib/auth/session';
 import type { Order, OrderStatusHistory } from '@/types/supabase';
 
 export interface ActionResult {
@@ -58,13 +58,9 @@ export interface ClientOrderDetail {
  * belong to the caller (the page should call notFound() in that case).
  */
 export async function getClientOrderDetail(orderId: string): Promise<ClientOrderDetail | null> {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) return null;
+  const auth = await requireRoleAction(['client']);
+  if (!auth.ok) return null;
+  const { supabase, user } = auth.ctx;
 
   const { data: order, error: orderError } = await supabase
     .from('orders')
@@ -182,13 +178,9 @@ export async function getClientOrderDetail(orderId: string): Promise<ClientOrder
 }
 
 export async function acceptBid(orderId: string, bidId: string): Promise<ActionResult> {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) return { success: false, error: 'Not authenticated.' };
+  const auth = await requireRoleAction(['client']);
+  if (!auth.ok) return { success: false, error: auth.error };
+  const { supabase } = auth.ctx;
 
   // Atomic database RPC locks the order and bid, rejects competing bids,
   // reserves the driver and moves the order to payment_pending.
@@ -206,13 +198,9 @@ export async function acceptBid(orderId: string, bidId: string): Promise<ActionR
 }
 
 export async function cancelOrder(orderId: string): Promise<ActionResult> {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) return { success: false, error: 'Not authenticated.' };
+  const auth = await requireRoleAction(['client']);
+  if (!auth.ok) return { success: false, error: auth.error };
+  const { supabase } = auth.ctx;
 
   // update_order_status is the only sanctioned way to change orders.status
   // post-assignment; direct .update() calls are blocked by RLS.
@@ -230,13 +218,9 @@ export async function cancelOrder(orderId: string): Promise<ActionResult> {
 }
 
 export async function sendBidMessage(orderId: string, bidId: string, message: string): Promise<ActionResult> {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) return { success: false, error: 'Not authenticated.' };
+  const auth = await requireRoleAction(['client']);
+  if (!auth.ok) return { success: false, error: auth.error };
+  const { supabase, user } = auth.ctx;
 
   const trimmed = message.trim();
   if (!trimmed) return { success: false, error: 'Message cannot be empty.' };

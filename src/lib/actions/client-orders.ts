@@ -2,7 +2,7 @@
 
 import { redirect } from 'next/navigation';
 
-import { createClient } from '@/lib/supabase/server';
+import { requireRoleAction } from '@/lib/auth/session';
 
 export type CreateClientOrderInput = {
   pickupAddress: string;
@@ -22,16 +22,12 @@ export type CreateClientOrderResult =
 export async function createClientOrder(
   input: CreateClientOrderInput,
 ): Promise<CreateClientOrderResult> {
-  const supabase = await createClient();
-
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !user) {
-    return { ok: false, error: 'Your session has expired. Please sign in again.' };
+  const auth = await requireRoleAction(['client']);
+  if (!auth.ok) {
+    return { ok: false, error: auth.error };
   }
+
+  const { supabase, user } = auth.ctx;
 
   const pickupAddress = input.pickupAddress.trim();
   const dropoffAddress = input.dropoffAddress.trim();

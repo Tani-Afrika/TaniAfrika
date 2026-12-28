@@ -1,45 +1,24 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
 
 import NavLinks from '@/components/NavLinks';
 import LogoutButton from '@/components/LogoutButton';
 import MobileNav from '@/components/MobileNav';
-import { createClient } from '@/lib/supabase/server';
+import AuthenticatedPortalSwitcher from '@/components/auth/AuthenticatedPortalSwitcher';
 import { getDashboardStats } from '@/lib/queries';
-import { getDevSession } from '@/lib/auth/dev-session';
+import { requirePortalLayout } from '@/lib/auth/session';
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const devSession = await getDevSession();
-  let user: { id: string; email?: string } | null = null;
-  let profile: { full_name?: string | null; role?: string } | null = null;
-
-  if (devSession) {
-    if (devSession.role !== 'admin') redirect('/login');
-    user = { id: devSession.id, email: devSession.email };
-    profile = { full_name: devSession.full_name, role: devSession.role };
-  } else {
-    const supabase = await createClient();
-    const { data: authData } = await supabase.auth.getUser();
-    if (!authData?.user) redirect('/login');
-    user = authData.user;
-
-    const { data: profileData } = await supabase
-      .from('profiles')
-      .select('role, full_name')
-      .eq('id', user.id)
-      .single();
-
-    if (profileData?.role !== 'admin') redirect('/login');
-    profile = profileData;
-  }
+  const ctx = await requirePortalLayout(['admin'], '/admin');
+  const user = ctx.user;
+  const profile = ctx.profile;
 
   const { pendingDriverApprovals } = await getDashboardStats();
-  const initial = (profile?.full_name ?? user?.email ?? 'A').trim().charAt(0).toUpperCase();
+  const initial = (profile.full_name ?? user.email ?? 'A').trim().charAt(0).toUpperCase();
 
   return (
     <div className="min-h-screen bg-[var(--color-paper)]">
       {/* Mobile top bar + drawer */}
-      <MobileNav />
+      <MobileNav roles={ctx.roles} />
 
       {/* Desktop sidebar — fixed to the viewport, does not scroll with content */}
       <aside
@@ -79,6 +58,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
         {/* Spacer pushes footer down without leaving dead space above it */}
         <div className="flex-1" />
+
+        <div className="mb-3">
+          <AuthenticatedPortalSwitcher roles={ctx.roles} currentPortal="admin" />
+        </div>
 
         <div className="flex items-center gap-3 border-t border-ink-200/60 pt-4">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1F5F3F]/10 text-sm font-semibold text-[#1F5F3F]">

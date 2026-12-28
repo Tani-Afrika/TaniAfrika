@@ -4,13 +4,13 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { updateUserRole } from '@/lib/actions/users';
+import { ALL_APP_ROLES, ROLE_LABELS } from '@/lib/auth/roles';
 import type { UserRole } from '@/types/supabase';
 
-const ROLE_OPTIONS: { value: UserRole; label: string }[] = [
-  { value: 'client', label: 'Client' },
-  { value: 'driver', label: 'Driver' },
-  { value: 'admin', label: 'Admin' },
-];
+const ROLE_OPTIONS: { value: UserRole; label: string }[] = ALL_APP_ROLES.map((value) => ({
+  value,
+  label: ROLE_LABELS[value],
+}));
 
 export default function RoleSelect({
   userId,

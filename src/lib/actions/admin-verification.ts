@@ -1,8 +1,8 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { requireRoleAction } from '@/lib/auth/session';
 import type { ApprovalStatus } from '@/types/supabase';
 
 export interface ActionResult {
@@ -11,39 +11,18 @@ export interface ActionResult {
   data?: any;
 }
 
-import { getDevSession } from '@/lib/auth/dev-session';
-
 /**
- * Ensures caller is signed in with 'admin' role.
+ * Ensures caller is signed in with an active 'admin' role and AAL2 MFA.
  */
 async function requireAdmin(): Promise<
   { ok: true; adminId: string } | { ok: false; result: ActionResult }
 > {
-  const devSession = await getDevSession();
-  if (devSession && devSession.role === 'admin') {
-    return { ok: true, adminId: devSession.id };
+  const auth = await requireRoleAction(['admin']);
+  if (!auth.ok) {
+    return { ok: false, result: { success: false, error: auth.error } };
   }
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) {
-    return { ok: false, result: { success: false, error: 'Authentication required.' } };
-  }
-
-  const { data: profile, error } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
-    .single();
-
-  if (error || profile?.role !== 'admin') {
-    return { ok: false, result: { success: false, error: 'Admin authorization required.' } };
-  }
-
-  return { ok: true, adminId: user.id };
+  return { ok: true, adminId: auth.ctx.user.id };
 }
 
 /**

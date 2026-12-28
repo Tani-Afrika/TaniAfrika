@@ -1,0 +1,56 @@
+-- One-time staging user & transactional data purge.
+-- WARNING: Destructive operation. Do NOT apply to an environment with live user data.
+-- Preserves reference and configuration tables:
+--   vehicle_classes, service_types, service_areas, pricing_rules, feature_flags, system_settings.
+
+truncate table
+  public.audit_events,
+  public.event_outbox,
+  public.notifications,
+  public.device_tokens,
+  public.notification_preferences,
+  public.reviews,
+  public.safety_incident_evidence,
+  public.safety_incidents,
+  public.emergency_contacts,
+  public.support_case_messages,
+  public.support_cases,
+  public.data_subject_requests,
+  public.consent_records,
+  public.reconciliation_items,
+  public.reconciliation_runs,
+  public.ledger_entries,
+  public.ledger_transactions,
+  public.ledger_accounts,
+  public.financial_disputes,
+  public.refunds,
+  public.payouts,
+  public.payout_accounts,
+  public.escrow_holds,
+  public.payment_transactions,
+  public.payment_provider_events,
+  public.payment_intents,
+  public.driver_location_events,
+  public.driver_locations,
+  public.driver_availability_sessions,
+  public.dispatch_offers,
+  public.bid_messages,
+  public.bids,
+  public.order_status_history,
+  public.order_attachments,
+  public.order_items,
+  public.order_stops,
+  public.orders,
+  public.vehicle_documents,
+  public.driver_vehicle_assignments,
+  public.vehicles,
+  public.driver_documents,
+  public.driver_profiles,
+  public.saved_places,
+  public.organisation_members,
+  public.organisations,
+  public.user_roles,
+  public.profiles
+restart identity cascade;
+
+delete from auth.users;

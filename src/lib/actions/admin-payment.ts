@@ -2,8 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { getDevSession } from '@/lib/auth/dev-session';
-import { createClient } from '@/lib/supabase/server';
+import { requireRoleAction } from '@/lib/auth/session';
 
 export interface ActionResult {
   success: boolean;
@@ -12,23 +11,12 @@ export interface ActionResult {
 
 /**
  * Admin action to confirm test payment for orders in 'payment_pending' status.
- * Invokes the secure record_payment_success RPC via the service_role admin client.
+ * Requires an active admin session with AAL2 MFA before invoking the privileged RPC.
  */
 export async function confirmTestPaymentAction(orderId: string): Promise<ActionResult> {
-  const devSession = await getDevSession();
-  let isAdmin = devSession?.role === 'admin';
-
-  if (!isAdmin) {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (user) {
-      const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single();
-      isAdmin = profile?.role === 'admin';
-    }
-  }
-
-  if (!isAdmin) {
-    return { success: false, error: 'Admin authorization required.' };
+  const auth = await requireRoleAction(['admin']);
+  if (!auth.ok) {
+    return { success: false, error: auth.error };
   }
 
   const adminClient = createAdminClient();
