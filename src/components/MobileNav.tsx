@@ -4,7 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import NavLinks from './NavLinks';
-import LogoutButton from './LogoutButton';
+import AccountMenuPopover from '@/components/auth/AccountMenuPopover';
+import type { AppRole } from '@/lib/auth/roles';
 
 const ADMIN_BOTTOM_TABS = [
   {
@@ -69,7 +70,17 @@ const ADMIN_BOTTOM_TABS = [
   },
 ];
 
-export default function MobileNav() {
+export default function MobileNav({
+  roles = [],
+  profile = { fullName: 'Admin', email: '', avatarUrl: null },
+}: {
+  roles?: readonly AppRole[];
+  profile?: {
+    fullName: string;
+    email: string;
+    avatarUrl?: string | null;
+  };
+}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -81,31 +92,41 @@ export default function MobileNav() {
   return (
     <div className="md:hidden">
       {/* Compact Native Top Header */}
-      <header className="sticky top-0 z-20 flex h-13 items-center justify-between border-b border-slate-200/80 bg-white/95 px-3.5 backdrop-blur-md">
+      <header className="sticky top-0 z-20 flex h-13 items-center justify-between border-b border-[#BEC9C1] bg-[#F7F1E5]/95 px-3.5 backdrop-blur-md">
         <div className="flex items-center gap-2">
           <Link href="/admin" className="flex items-center gap-1.5">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#1F5F3F] text-xs font-bold text-white shadow-xs">
+            <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#006044] text-xs font-bold text-white shadow-xs">
               T
             </span>
-            <span className="font-display text-sm font-bold tracking-tight text-slate-950">
-              Tani<span className="text-[#1F5F3F]">Afrika</span>
+            <span className="font-display text-sm font-bold tracking-tight text-[#1F1B17]">
+              Tani<span className="text-[#006044]">Afrika</span>
             </span>
           </Link>
-          <span className="rounded-full bg-[#1F5F3F]/10 px-2 py-0.5 text-[10px] font-bold text-[#1F5F3F]">
+          <span className="rounded-full bg-[#D6F8DF] px-2.5 py-0.5 text-[10px] font-bold text-[#006044]">
             Admin
           </span>
         </div>
 
-        <button
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-          aria-expanded={open}
-          className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 transition hover:bg-slate-100"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
-          </svg>
-        </button>
+        <div className="flex items-center gap-2">
+          <AccountMenuPopover
+            fullName={profile.fullName}
+            email={profile.email}
+            avatarUrl={profile.avatarUrl}
+            roles={roles}
+            currentPortal="admin"
+          />
+
+          <button
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            className="grid h-9 w-9 place-items-center rounded-lg border border-[#BEC9C1] bg-white text-[#1F1B17] transition hover:bg-[#FDF8F0]"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
       </header>
 
       {/* Slide-out Drawer */}
@@ -116,19 +137,19 @@ export default function MobileNav() {
             className="flex-1 bg-black/30 backdrop-blur-xs animate-[fadeIn_150ms_ease-out]"
             onClick={() => setOpen(false)}
           />
-          <div className="flex w-72 flex-col justify-between bg-white p-4 shadow-xl animate-[slideIn_200ms_ease-out]">
+          <div className="flex w-72 flex-col justify-between bg-[#F7F1E5] p-4 shadow-xl animate-[slideIn_200ms_ease-out]">
             <div>
-              <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="mb-4 flex items-center justify-between border-b border-[#BEC9C1] pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#1F5F3F] text-xs font-bold text-white">
+                  <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#006044] text-xs font-bold text-white">
                     T
                   </span>
-                  <span className="font-display text-base font-bold text-slate-950">TaniAfrika Admin</span>
+                  <span className="font-display text-base font-bold text-[#1F1B17]">TaniAfrika Admin</span>
                 </div>
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
-                  className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100"
+                  className="rounded-lg p-1.5 text-[#3F4943] transition hover:bg-white"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
@@ -137,17 +158,14 @@ export default function MobileNav() {
               </div>
               <NavLinks onNavigate={() => setOpen(false)} />
             </div>
-            <div className="border-t border-slate-100 pt-3">
-              <LogoutButton />
-            </div>
           </div>
         </div>
       )}
 
-      {/* Persistent React Native-Style Bottom Tab Bar */}
+      {/* Figma BottomNavBar */}
       <nav
         aria-label="Admin mobile navigation"
-        className="fixed bottom-0 inset-x-0 z-40 flex h-14 items-center justify-around border-t border-slate-200/90 bg-white/95 px-1 backdrop-blur-md safe-bottom shadow-[0_-2px_10px_rgba(0,0,0,0.04)]"
+        className="fixed bottom-0 inset-x-0 z-40 flex h-15 items-center justify-around border-t border-[#BEC9C1] bg-[#F7F1E5]/95 px-1 backdrop-blur-md safe-bottom shadow-[0_-2px_10px_rgba(1,45,29,0.06)]"
       >
         {ADMIN_BOTTOM_TABS.map((tab) => {
           const active = isTabActive(tab.href);
@@ -156,20 +174,16 @@ export default function MobileNav() {
             <Link
               key={tab.href}
               href={tab.href}
-              className={`native-press flex flex-1 flex-col items-center justify-center py-1 transition-colors ${
-                active ? 'text-[#1F5F3F]' : 'text-slate-500 hover:text-slate-800'
+              className={`native-press flex h-full flex-1 flex-col items-center justify-center border-t-2 transition-colors ${
+                active
+                  ? 'border-[#006044] bg-[#D6F8DF]/80 text-[#006044]'
+                  : 'border-transparent text-[#3F4943] hover:text-[#006044]'
               }`}
             >
-              <div
-                className={`flex h-7 w-10 items-center justify-center rounded-full transition-all ${
-                  active ? 'bg-[#1F5F3F]/12 text-[#1F5F3F]' : 'text-slate-500'
-                }`}
-              >
-                {tab.icon}
-              </div>
+              {tab.icon}
               <span
                 className={`mt-0.5 text-[10px] tracking-tight ${
-                  active ? 'font-bold text-[#1F5F3F]' : 'font-medium text-slate-500'
+                  active ? 'font-bold text-[#006044]' : 'font-medium text-[#3F4943]'
                 }`}
               >
                 {tab.label}

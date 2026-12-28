@@ -39,22 +39,22 @@ export default function BidMessageThread({ orderId, bidId, currentUserId, messag
   }
 
   return (
-    <div className="rounded-xl border border-ink-200/70 bg-ink-50/40 p-3">
+    <div className="rounded-[18px] border border-[#BEC9C1] bg-[#F7F1E5] p-3">
       <div className="max-h-56 space-y-2 overflow-y-auto pr-1">
         {messages.length === 0 ? (
-          <p className="py-2 text-center text-xs text-ink-400">No messages yet. Ask a question about this bid.</p>
+          <p className="py-2 text-center text-xs text-[#7A9080]">No messages yet. Ask a question about this bid.</p>
         ) : (
           messages.map((message) => {
             const isMine = message.sender_id === currentUserId;
             return (
               <div key={message.id} className={`flex ${isMine ? 'justify-end' : 'justify-start'}`}>
                 <div
-                  className={`max-w-[80%] rounded-2xl px-3 py-2 text-sm leading-5 ${
-                    isMine ? 'bg-trust-600 text-white' : 'bg-white text-ink-800 shadow-sm'
+                  className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-sm leading-5 ${
+                    isMine ? 'bg-[#006044] text-white' : 'border border-[#BEC9C1]/70 bg-white text-[#1F1B17] shadow-2xs'
                   }`}
                 >
                   <p>{message.message}</p>
-                  <p className={`mt-1 text-[10px] ${isMine ? 'text-white/70' : 'text-ink-400'}`}>
+                  <p className={`mt-1 text-[10px] ${isMine ? 'text-white/75' : 'text-[#7A9080]'}`}>
                     {formatRelativeTime(message.created_at)}
                   </p>
                 </div>
@@ -64,7 +64,7 @@ export default function BidMessageThread({ orderId, bidId, currentUserId, messag
         )}
       </div>
 
-      {errorMessage ? <p className="mt-2 text-xs text-red-700">{errorMessage}</p> : null}
+      {errorMessage ? <p className="mt-2 text-xs font-medium text-[#BA1A1A]">{errorMessage}</p> : null}
 
       <div className="mt-3 flex items-center gap-2">
         <input
@@ -77,13 +77,13 @@ export default function BidMessageThread({ orderId, bidId, currentUserId, messag
             }
           }}
           placeholder="Ask the driver a question…"
-          className="flex-1 rounded-lg border border-ink-400/30 bg-white px-3 py-2 text-sm outline-none focus:border-trust-600 focus:ring-2 focus:ring-trust-100"
+          className="flex-1 rounded-full border border-[#BEC9C1] bg-white px-4 py-2 text-sm text-[#1F1B17] outline-none focus:border-[#006044] focus:ring-2 focus:ring-[#D6F8DF]"
         />
         <button
           type="button"
           onClick={handleSend}
           disabled={!draft.trim() || isPending}
-          className="rounded-lg bg-trust-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-trust-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-full bg-[#006044] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#014D36] disabled:cursor-not-allowed disabled:opacity-60"
         >
           Send
         </button>

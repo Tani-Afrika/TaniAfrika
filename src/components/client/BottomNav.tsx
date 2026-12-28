@@ -20,7 +20,7 @@ export default function BottomNav() {
   };
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 backdrop-blur">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-[#BEC9C1] bg-[#F7F1E5]/95 backdrop-blur">
       <div className="mx-auto flex max-w-[520px] items-center justify-between px-2">
         {TABS.map((tab) => {
           if (tab.icon === null) {
@@ -30,7 +30,7 @@ export default function BottomNav() {
                 key={tab.href}
                 href={tab.href}
                 aria-label="Send a Parcel"
-                className="relative -top-4 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-trust-600 text-white shadow-lg shadow-trust-600/30 transition hover:bg-trust-700"
+                className="relative -top-4 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#006044] text-white shadow-lg shadow-[#006044]/30 transition hover:bg-[#014D36]"
               >
                 <PlusIcon />
               </Link>
@@ -44,12 +44,14 @@ export default function BottomNav() {
             <Link
               key={tab.href}
               href={tab.href}
-              className="flex flex-1 flex-col items-center gap-1 py-2.5"
+              className={`flex flex-1 flex-col items-center gap-1 border-t-2 py-2.5 transition ${
+                active ? 'border-[#006044] bg-[#D6F8DF]/70' : 'border-transparent'
+              }`}
             >
-              <Icon className={active ? 'text-trust-600' : 'text-gray-400'} />
+              <Icon className={active ? 'text-[#006044]' : 'text-[#3F4943]'} />
               <span
-                className={`text-[11px] font-medium ${
-                  active ? 'text-trust-600' : 'text-gray-400'
+                className={`text-[11px] font-semibold ${
+                  active ? 'text-[#006044]' : 'text-[#3F4943]'
                 }`}
               >
                 {tab.label}

@@ -19,30 +19,30 @@ export default async function DriverMessagesPage() {
       />
 
       {threads.length ? (
-        <div className="native-card overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-          <div className="divide-y divide-slate-100">
+        <div className="native-card overflow-hidden rounded-[22px] border border-[#BEC9C1] bg-white shadow-xs">
+          <div className="divide-y divide-[#BEC9C1]/50">
             {threads.map((b) => (
               <Link
                 key={b.id}
                 href={`/driver/orders/${b.order_id}`}
-                className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-trust-light/30 focus-visible:bg-trust-light/40 focus-visible:outline-none sm:gap-3.5 sm:px-5 sm:py-4 native-press"
+                className="native-press flex items-center gap-3 px-4 py-3.5 transition hover:bg-[#D6F8DF]/40 focus-visible:bg-[#D6F8DF]/60 focus-visible:outline-none sm:gap-3.5 sm:px-5 sm:py-4"
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-trust-light/60 text-trust sm:h-10 sm:w-10">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#D6F8DF] text-[#006044] sm:h-10 sm:w-10">
                   <MessageIcon className="h-4 w-4" />
                 </span>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-semibold text-slate-900 sm:text-sm">
+                  <p className="truncate text-xs font-semibold text-[#1F1B17] sm:text-sm">
                     {b.order
                       ? `${b.order.pickup_address} → ${b.order.dropoff_address}`
                       : `Order #${b.order_id.slice(0, 8)}`}
                   </p>
-                  <p className="mt-0.5 truncate text-[11px] text-slate-400">
+                  <p className="mt-0.5 truncate text-[11px] text-[#3F4943]">
                     {b.message ?? 'Open conversation'}
                   </p>
                 </div>
 
-                <span className="shrink-0 text-[11px] text-slate-400">
+                <span className="shrink-0 text-[11px] text-[#7A9080]">
                   {formatRelativeTime(b.updated_at)}
                 </span>
               </Link>

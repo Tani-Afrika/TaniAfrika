@@ -72,13 +72,13 @@ export default function DeliveryStatusControls({
   if (!config) return null;
 
   return (
-    <div className="rounded-2xl border border-trust/20 bg-trust-light/30 p-4">
-      <p className="text-sm font-semibold text-slate-950">Next delivery step</p>
-      <p className="mt-1 text-xs leading-5 text-slate-600">{config.helper}</p>
+    <div className="rounded-[18px] border border-[#006044]/25 bg-[#D6F8DF]/60 p-4">
+      <p className="text-sm font-bold text-[#1F1B17]">Next delivery step</p>
+      <p className="mt-1 text-xs leading-5 text-[#3F4943]">{config.helper}</p>
 
       {config.requiresProof ? (
         <label className="mt-3 block">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#3F4943]">
             {config.requiresProof === 'pickup_proof' ? 'Pickup proof photo' : 'Delivery proof photo'}
           </span>
           <input
@@ -91,16 +91,18 @@ export default function DeliveryStatusControls({
               setProofName(file?.name ?? '');
               setError('');
             }}
-            className="mt-1.5 block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-xs file:font-semibold file:text-trust"
+            className="mt-1.5 block w-full text-xs text-[#3F4943] file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-[#006044]"
           />
           {proofName ? (
-            <p className="mt-1.5 truncate text-[11px] text-slate-500">Selected: {proofName}</p>
+            <p className="mt-1.5 truncate text-[11px] text-[#3F4943]">Selected: {proofName}</p>
           ) : null}
         </label>
       ) : null}
 
       {error ? (
-        <p className="mt-3 rounded-xl border border-red-100 bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>
+        <p className="mt-3 rounded-[14px] border border-[#BA1A1A]/30 bg-[#FFDAD6] px-3 py-2 text-xs font-medium text-[#BA1A1A]">
+          {error}
+        </p>
       ) : null}
       <button
         type="button"
@@ -129,7 +131,7 @@ export default function DeliveryStatusControls({
             router.refresh();
           });
         }}
-        className="mt-3.5 w-full rounded-xl bg-trust px-4 py-3 text-sm font-semibold text-white shadow-md shadow-trust/20 transition hover:bg-trust-deep disabled:opacity-60 native-press"
+        className="native-press mt-3.5 w-full rounded-full bg-[#006044] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#014D36] disabled:opacity-60"
       >
         {isPending ? 'Updating…' : config.label}
       </button>

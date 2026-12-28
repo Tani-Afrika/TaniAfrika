@@ -23,14 +23,14 @@ export default function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
             key={link.href}
             href={link.href}
             onClick={onNavigate}
-            className={`relative rounded-lg px-4 py-2.5 text-sm transition-colors ${
+            className={`relative rounded-xl px-4 py-2.5 text-sm transition-colors ${
               isActive
-                ? 'bg-[#1F5F3F]/10 font-bold text-[#1F5F3F]'
-                : 'font-medium text-ink-600 hover:bg-[#1F5F3F]/5 hover:text-[#1F5F3F]'
+                ? 'bg-[#D6F8DF] font-bold text-[#006044]'
+                : 'font-medium text-[#3F4943] hover:bg-[#006044]/8 hover:text-[#006044]'
             }`}
           >
             {isActive && (
-              <span className="absolute left-0 top-1/2 h-4 w-1 -translate-y-1/2 rounded-full bg-[#1F5F3F]" />
+              <span className="absolute left-0 top-1/2 h-4 w-1 -translate-y-1/2 rounded-full bg-[#006044]" />
             )}
             {link.label}
           </Link>

@@ -1,3 +1,5 @@
+import type { OrderStatus, BidStatus, VehicleType } from '@/types/supabase';
+
 export function formatCurrency(amount: number | null | undefined): string {
   if (amount == null) return '—';
   return new Intl.NumberFormat('en-KE', {
@@ -27,30 +29,28 @@ export function formatRelativeTime(dateString: string | null | undefined): strin
   return `${diffDays}d ago`;
 }
 
-import type { OrderStatus, BidStatus, VehicleType } from '@/types/supabase';
-
 export const ORDER_STATUS_STYLES: Record<OrderStatus, { label: string; bg: string; text: string }> = {
-  draft: { label: 'Draft', bg: '#F3F4F6', text: '#374151' },
-  pending: { label: 'Pending', bg: '#FEF3C7', text: '#92400E' },
-  payment_pending: { label: 'Awaiting Payment', bg: '#FEF3C7', text: '#92400E' },
-  assigned: { label: 'Assigned', bg: '#DBEAFE', text: '#1E40AF' },
-  driver_en_route: { label: 'Driver En Route', bg: '#DBEAFE', text: '#1E40AF' },
-  arrived: { label: 'Driver Arrived', bg: '#E0F2FE', text: '#075985' },
-  loading: { label: 'Loading', bg: '#CFFAFE', text: '#155E75' },
-  picked_up: { label: 'Picked Up', bg: '#CFFAFE', text: '#155E75' },
-  in_transit: { label: 'In Transit', bg: '#E0E7FF', text: '#3730A3' },
-  delivered: { label: 'Delivered', bg: '#DCFCE7', text: '#166534' },
-  completed: { label: 'Completed', bg: '#DCFCE7', text: '#166534' },
-  cancelled: { label: 'Cancelled', bg: '#FEE2E2', text: '#991B1B' },
-  disputed: { label: 'Disputed', bg: '#FEE2E2', text: '#991B1B' },
+  draft: { label: 'Draft', bg: '#EAE1DA', text: '#3F4943' },
+  pending: { label: 'Pending', bg: '#FEF3C7', text: '#705100' },
+  payment_pending: { label: 'Awaiting Payment', bg: '#FEF3C7', text: '#705100' },
+  assigned: { label: 'Assigned', bg: '#D6F8DF', text: '#006044' },
+  driver_en_route: { label: 'Driver En Route', bg: '#D6F8DF', text: '#006044' },
+  arrived: { label: 'Driver Arrived', bg: '#D6F8DF', text: '#006044' },
+  loading: { label: 'Loading', bg: '#FDE68A', text: '#705100' },
+  picked_up: { label: 'Picked Up', bg: '#FDE68A', text: '#705100' },
+  in_transit: { label: 'In Transit', bg: '#D4A244', text: '#1F1B17' },
+  delivered: { label: 'Delivered', bg: '#D6F8DF', text: '#006044' },
+  completed: { label: 'Completed', bg: '#EAE1DA', text: '#2A2A28' },
+  cancelled: { label: 'Cancelled', bg: '#FFDAD6', text: '#BA1A1A' },
+  disputed: { label: 'Disputed', bg: '#FFDAD6', text: '#BA1A1A' },
 };
 
 export const BID_STATUS_STYLES: Record<BidStatus, { label: string; bg: string; text: string }> = {
-  pending: { label: 'Pending', bg: '#FEF3C7', text: '#92400E' },
-  accepted: { label: 'Accepted', bg: '#DCFCE7', text: '#166534' },
-  rejected: { label: 'Rejected', bg: '#FEE2E2', text: '#991B1B' },
-  withdrawn: { label: 'Withdrawn', bg: '#F3F4F6', text: '#374151' },
-  expired: { label: 'Expired', bg: '#F3F4F6', text: '#6B7280' },
+  pending: { label: 'Pending', bg: '#FEF3C7', text: '#705100' },
+  accepted: { label: 'Accepted', bg: '#D6F8DF', text: '#006044' },
+  rejected: { label: 'Rejected', bg: '#FFDAD6', text: '#BA1A1A' },
+  withdrawn: { label: 'Withdrawn', bg: '#EAE1DA', text: '#3F4943' },
+  expired: { label: 'Expired', bg: '#EAE1DA', text: '#7A9080' },
 };
 
 export const VEHICLE_TYPE_LABELS: Record<VehicleType, string> = {

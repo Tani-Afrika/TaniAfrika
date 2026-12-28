@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
-import { getPortalActor } from '@/lib/auth/portal-actor';
 import { ClientIcon } from '@/components/client/ClientIcons';
+import { getAuthenticatedContext } from '@/lib/auth/session';
 import { formatRelativeTime } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -17,19 +17,16 @@ type MessageThread = {
 };
 
 export default async function ClientMessagesPage() {
-  const actor = await getPortalActor();
-  if (!actor.userId || (actor.usingDemo && actor.devSession?.role !== 'client')) {
-    return null;
-  }
-
-  const supabase = actor.supabase;
-  const userId = actor.userId;
+  const auth = await getAuthenticatedContext();
+  if (!auth.ok || !auth.ctx.roles.includes('client')) return null;
+  const { supabase, user } = auth.ctx;
 
   const { data: orders } = await supabase
     .from('orders')
     .select('id, pickup_address, dropoff_address, driver_id, status')
-    .eq('client_id', userId)
-    .order('updated_at', { ascending: false });
+    .eq('client_id', user.id)
+    .order('updated_at', { ascending: false })
+    .limit(20);
 
   const orderRows = orders ?? [];
   const orderIds = orderRows.map((order) => order.id);
@@ -37,7 +34,7 @@ export default async function ClientMessagesPage() {
 
   let threads: MessageThread[] = [];
 
-  if (orderIds.length) {
+  if (orderIds.length > 0) {
     const { data: bids } = await supabase
       .from('bids')
       .select('id, order_id, driver_id, message, status, updated_at, created_at')
@@ -50,14 +47,14 @@ export default async function ClientMessagesPage() {
     const driverIds = [...new Set(bidRows.map((bid) => bid.driver_id).filter(Boolean))];
 
     const [{ data: messages }, { data: drivers }] = await Promise.all([
-      bidIds.length
+      bidIds.length > 0
         ? supabase
             .from('bid_messages')
             .select('id, bid_id, message, created_at')
             .in('bid_id', bidIds)
             .order('created_at', { ascending: false })
         : Promise.resolve({ data: [] as Array<{ id: string; bid_id: string; message: string; created_at: string }> }),
-      driverIds.length
+      driverIds.length > 0
         ? supabase.from('profiles_public').select('id, full_name').in('id', driverIds)
         : Promise.resolve({ data: [] as Array<{ id: string; full_name: string }> }),
     ]);
@@ -87,7 +84,7 @@ export default async function ClientMessagesPage() {
           pickup: order.pickup_address,
           dropoff: order.dropoff_address,
           driverName: driverNameById.get(bid.driver_id) ?? 'Driver',
-          preview: latest?.message ?? bid.message ?? 'Open conversation on this order',
+          preview: latest?.message ?? bid.message ?? 'Driver assigned — open order to coordinate pickup',
           updatedAt: latest?.created_at ?? bid.updated_at ?? bid.created_at,
         } satisfies MessageThread;
       })
@@ -96,87 +93,68 @@ export default async function ClientMessagesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1500px] space-y-6">
+    <div className="mx-auto max-w-[1200px] space-y-4 sm:space-y-6">
       <div>
-        <p className="text-xs font-black uppercase tracking-[.18em] text-[#1F5F3F]">Communication</p>
-        <h1 className="mt-2 text-3xl font-black tracking-[-.035em] sm:text-4xl">Messages</h1>
-        <p className="mt-2 text-sm text-[#6b7280]">
-          Bid and delivery conversations live here. Open a thread to continue on the order page.
-        </p>
+        <p className="hidden text-xs font-bold uppercase tracking-[0.18em] text-[#006044] sm:block">Communication</p>
+        <h1 className="font-display text-xl font-bold tracking-tight text-[#1F1B17] sm:mt-1.5 sm:text-3xl">Messages</h1>
+        <p className="mt-0.5 text-xs text-[#3F4943] sm:mt-1 sm:text-sm">Driver bid and delivery threads.</p>
       </div>
 
-      <div className="grid min-h-[620px] overflow-hidden rounded-[28px] border border-[#C2E4D2] bg-white shadow-[0_16px_45px_rgba(31,95,63,.10)] lg:grid-cols-[360px_1fr]">
-        <aside className="border-b border-[#C2E4D2] lg:border-b-0 lg:border-r">
-          <div className="border-b border-[#E8F5EE] p-4">
-            <div className="rounded-2xl bg-[#E8F5EE] p-4">
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#1F5F3F] text-white">
-                  <ClientIcon name="support" className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-sm font-black">TaniAfrika Support</p>
-                  <p className="text-xs text-[#6b7280]">We are here to help.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {threads.length ? (
-            <div className="divide-y divide-[#E8F5EE]">
-              {threads.map((thread) => (
-                <Link
-                  key={thread.bidId}
-                  href={`/client/orders/${thread.orderId}`}
-                  className="block px-4 py-4 transition hover:bg-[#F3FAF4]"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-black text-[#14422B]">{thread.driverName}</p>
-                      <p className="mt-0.5 truncate text-xs text-[#6b7280]">
-                        {thread.pickup} → {thread.dropoff}
-                      </p>
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-[#374151]">{thread.preview}</p>
-                    </div>
-                    <span className="shrink-0 text-[10px] font-semibold text-[#9ca3af]">
-                      {formatRelativeTime(thread.updatedAt)}
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <div className="p-6 text-center">
-              <p className="text-sm font-semibold text-[#374151]">No conversations yet</p>
-              <p className="mt-1 text-xs leading-5 text-[#6b7280]">
-                When drivers bid or are assigned, their threads appear here.
-              </p>
-            </div>
-          )}
-        </aside>
-
-        <section className="grid place-items-center bg-white p-8 text-center">
-          <div className="max-w-sm">
-            <span className="mx-auto grid h-16 w-16 place-items-center rounded-[22px] bg-[#E8F5EE] text-[#1F5F3F]">
-              <ClientIcon name="message" className="h-8 w-8" />
+      <div className="overflow-hidden rounded-2xl border border-[#006044]/18 bg-white shadow-xs">
+        <div className="border-b border-[#EAE1DA] bg-[#FDF8F0] px-4 py-3 sm:px-5 sm:py-4">
+          <div className="flex items-center gap-3">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#006044] text-white sm:h-10 sm:w-10">
+              <ClientIcon name="support" className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
             </span>
-            <h2 className="mt-5 text-xl font-black">
-              {threads.length ? 'Select a conversation' : 'Your conversations will appear here'}
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-[#6b7280]">
-              {threads.length
-                ? 'Open a thread from the list to continue chatting on the order page.'
-                : 'Message drivers from an order once bids arrive, then return here to find them quickly.'}
-            </p>
-            {!threads.length ? (
-              <Link
-                href="/client/orders/new"
-                className="mt-5 inline-flex items-center justify-center rounded-xl bg-[#1F5F3F] px-5 py-3 text-sm font-black text-white transition hover:bg-[#14422B]"
-              >
-                Send a parcel
-              </Link>
-            ) : null}
+            <div>
+              <p className="text-xs font-bold text-[#1F1B17] sm:text-sm">TaniAfrika Bid &amp; Delivery Threads</p>
+              <p className="text-[11px] text-[#3F4943] sm:text-xs">Tap any thread to reply on the order page.</p>
+            </div>
           </div>
-        </section>
+        </div>
+
+        {threads.length === 0 ? (
+          <div className="p-8 text-center sm:p-12">
+            <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#D6F8DF] text-[#006044] sm:h-14 sm:w-14">
+              <ClientIcon name="message" className="h-6 w-6 sm:h-7 sm:w-7" />
+            </span>
+            <h2 className="mt-3 font-display text-base font-bold text-[#1F1B17] sm:mt-4 sm:text-lg">No conversations yet</h2>
+            <p className="mt-1 text-xs text-[#3F4943] sm:text-sm">
+              Message drivers directly from your order once bids arrive.
+            </p>
+            <Link
+              href="/client/orders"
+              className="native-press mt-4 inline-flex rounded-full bg-[#006044] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#014D36] sm:mt-5"
+            >
+              View my orders
+            </Link>
+          </div>
+        ) : (
+          <div className="divide-y divide-[#EAE1DA]">
+            {threads.map((thread) => (
+              <Link
+                key={thread.bidId}
+                href={`/client/orders/${thread.orderId}`}
+                className="native-press flex items-center justify-between gap-3 px-4 py-3.5 transition hover:bg-[#FDF8F0] sm:gap-4 sm:px-5 sm:py-4"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#D6F8DF] text-[#006044]">
+                    <ClientIcon name="message" className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-[#1F1B17]">
+                      {thread.driverName} · {thread.pickup} → {thread.dropoff}
+                    </p>
+                    <p className="mt-0.5 truncate text-xs text-[#3F4943]">{thread.preview}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 text-xs text-[#7A9080]">
+                  {formatRelativeTime(thread.updatedAt)}
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

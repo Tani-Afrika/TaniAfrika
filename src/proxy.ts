@@ -1,63 +1,44 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
-import { getDevRoleFromRequest, MOCK_USERS, DEV_ROLE_COOKIE } from '@/lib/auth/constants';
+import {
+  type AppRole,
+  getSafeRedirectPath,
+  hasStaffRole,
+  HOME_BY_ROLE,
+  resolvePostLoginDestination,
+  resolvePrimaryRole,
+} from '@/lib/auth/roles';
 
-// Matches the base path itself or a sub-path of it (e.g. '/driver' or
-// '/driver/123'), but NOT a sibling route that merely shares the same
-// prefix string (e.g. '/drivers'). Plain startsWith() can't tell '/driver'
-// apart from '/drivers', which is what let admin's '/drivers' and
-// '/clients' management pages get misclassified as the driver/client app
-// sections below.
 const isPathOrSubpath = (pathname: string, base: string) =>
   pathname === base || pathname.startsWith(base + '/');
 
-// -----------------------------------------------------------------------
-// Route model — mirrors how Uber/Bolt split their surface:
-//
-//   Public (no auth required)   Anyone can land here and browse freely.
-//                                 The marketing homepage ("/") — hero,
-//                                 how-it-works, and the guest delivery
-//                                 quote widget — plus the auth pages
-//                                 themselves. Auth is only requested at
-//                                 the moment of a real transaction (e.g.
-//                                 the guest quote's "Book this delivery"
-//                                 button), not to look around the site.
-//
-//   Protected (auth required)   Everything that reads/writes a specific
-//                                 person's data: the client app, the
-//                                 driver app, and the admin console.
-//
-// A route that isn't explicitly one of the three protected prefixes is
-// public by default — this is the opposite of the old logic, which
-// treated "not /client and not /driver and not an auth page" as admin,
-// silently sweeping the homepage and any future public page behind the
-// admin login wall.
-// -----------------------------------------------------------------------
 const CLIENT_PREFIX = '/client';
 const DRIVER_PREFIX = '/driver';
 const ADMIN_PREFIX = '/admin';
+const MFA_PREFIX = '/mfa';
 
 function classifyRoute(pathname: string) {
   const isClientAppRoute = isPathOrSubpath(pathname, CLIENT_PREFIX);
   const isDriverAppRoute = isPathOrSubpath(pathname, DRIVER_PREFIX);
   const isAdminAppRoute = isPathOrSubpath(pathname, ADMIN_PREFIX);
-  const isProtectedRoute = isClientAppRoute || isDriverAppRoute || isAdminAppRoute;
+  const isMfaRoute = isPathOrSubpath(pathname, MFA_PREFIX);
+  const isProtectedRoute =
+    isClientAppRoute || isDriverAppRoute || isAdminAppRoute || isMfaRoute;
 
-  return { isClientAppRoute, isDriverAppRoute, isAdminAppRoute, isProtectedRoute };
+  return {
+    isClientAppRoute,
+    isDriverAppRoute,
+    isAdminAppRoute,
+    isMfaRoute,
+    isProtectedRoute,
+  };
 }
-
-const HOME_BY_ROLE: Record<string, string> = {
-  admin: ADMIN_PREFIX,
-  client: CLIENT_PREFIX,
-  driver: DRIVER_PREFIX,
-};
 
 export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
     request,
   });
 
-  // Optimization 1: Bypass background prefetch requests entirely to prevent unnecessary proxy executions on Vercel
   const isPrefetch =
     request.headers.get('x-middleware-prefetch') === '1' ||
     request.headers.get('purpose') === 'prefetch';
@@ -73,90 +54,42 @@ export async function proxy(request: NextRequest) {
     pathname.startsWith('/signup') ||
     pathname.startsWith('/reset-password');
 
-  const { isClientAppRoute, isDriverAppRoute, isAdminAppRoute, isProtectedRoute } =
-    classifyRoute(pathname);
+  const {
+    isClientAppRoute,
+    isDriverAppRoute,
+    isAdminAppRoute,
+    isMfaRoute,
+    isProtectedRoute,
+  } = classifyRoute(pathname);
 
-  // Redirect an unauthenticated visitor hitting a protected route to
-  // /login, remembering where they were headed so we can send them
-  // straight back after they sign in — the same "continue where you left
-  // off" pattern Uber/Bolt use when a guest tries to confirm a booking.
+  const copyCookies = (target: NextResponse) => {
+    supabaseResponse.cookies.getAll().forEach((cookie) => {
+      target.cookies.set(cookie.name, cookie.value, cookie);
+    });
+    return target;
+  };
+
   const redirectToLogin = () => {
     const url = request.nextUrl.clone();
     const target = pathname + (request.nextUrl.search || '');
     url.pathname = '/login';
     url.search = '';
     url.searchParams.set('redirectTo', target);
-    const redirectResponse = NextResponse.redirect(url);
-    supabaseResponse.cookies.getAll().forEach((cookie) => {
-      redirectResponse.cookies.set(cookie.name, cookie.value, cookie);
-    });
-    return redirectResponse;
+    return copyCookies(NextResponse.redirect(url));
   };
 
   const redirectWithCookies = (destinationPath: string) => {
-    const url = request.nextUrl.clone();
-    url.pathname = destinationPath;
-    url.search = '';
-    const redirectResponse = NextResponse.redirect(url);
-    supabaseResponse.cookies.getAll().forEach((cookie) => {
-      redirectResponse.cookies.set(cookie.name, cookie.value, cookie);
-    });
-    return redirectResponse;
+    const url = new URL(destinationPath, request.url);
+    return copyCookies(NextResponse.redirect(url));
   };
 
-  // Dev Session Check: Instant 1-click test access
-  const devRole = getDevRoleFromRequest(request);
-  if (devRole) {
-    // 1. If visiting an auth page (/login, /signup, etc.), NEVER block or redirect!
-    // Allow the user to see the login page, switch accounts, log out, or pick another demo role.
-    if (isPublicAuthPage) {
-      return supabaseResponse;
-    }
-
-    // 2. If visiting an app route that doesn't match the current dev role,
-    // seamlessly auto-switch the dev role to match the target route so the user is never trapped!
-    if (isDriverAppRoute) {
-      if (devRole !== 'approved_driver' && devRole !== 'pending_driver') {
-        const response = NextResponse.next({ request });
-        response.cookies.set(DEV_ROLE_COOKIE, 'approved_driver', { path: '/' });
-        return response;
-      }
-      return NextResponse.next({ request });
-    }
-
-    if (isAdminAppRoute) {
-      if (devRole !== 'admin') {
-        const response = NextResponse.next({ request });
-        response.cookies.set(DEV_ROLE_COOKIE, 'admin', { path: '/' });
-        return response;
-      }
-      return NextResponse.next({ request });
-    }
-
-    if (isClientAppRoute) {
-      if (devRole !== 'client') {
-        const response = NextResponse.next({ request });
-        response.cookies.set(DEV_ROLE_COOKIE, 'client', { path: '/' });
-        return response;
-      }
-      return NextResponse.next({ request });
-    }
-
-    // Public marketing pages and anything else outside the three app
-    // sections are unaffected by the dev override.
-    return NextResponse.next({ request });
-  }
-
-  // Public routes (marketing homepage, and anything not explicitly gated)
-  // never need a session lookup for unauthenticated visitors — let them
-  // straight through.
+  // Public pages outside auth/protected surfaces do not require session checks.
   if (!isProtectedRoute && !isPublicAuthPage) {
     return supabaseResponse;
   }
 
-  // Optimization 2: Guard against empty session cookies to prevent useless database roundtrips for unauthenticated users
   const hasSessionCookie = request.cookies.getAll().some((cookie) =>
-    cookie.name.includes('auth-token')
+    cookie.name.includes('auth-token'),
   );
 
   if (!hasSessionCookie) {
@@ -166,92 +99,136 @@ export async function proxy(request: NextRequest) {
     return redirectToLogin();
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co';
-  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-anon-key';
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  const supabase = createServerClient(
-    supabaseUrl,
-    supabaseKey,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value)
-          );
-          supabaseResponse = NextResponse.next({
-            request,
-          });
-          cookiesToSet.forEach(({ name, value, options }) =>
-            supabaseResponse.cookies.set(name, value, options)
-          );
-        },
-      },
+  if (!supabaseUrl || !supabaseKey) {
+    if (isPublicAuthPage) {
+      return supabaseResponse;
     }
-  );
+    return redirectToLogin();
+  }
+
+  const supabase = createServerClient(supabaseUrl, supabaseKey, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) =>
+          request.cookies.set(name, value),
+        );
+        supabaseResponse = NextResponse.next({
+          request,
+        });
+        cookiesToSet.forEach(({ name, value, options }) =>
+          supabaseResponse.cookies.set(name, value, options),
+        );
+      },
+    },
+  });
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user && !isPublicAuthPage) {
+  if (!user) {
+    if (isPublicAuthPage) {
+      return supabaseResponse;
+    }
     return redirectToLogin();
   }
 
-  if (user && isPublicAuthPage) {
-    // Logged in but sitting on an auth page — send to their home route.
-    const { data: profile } = await supabase
+  const [{ data: profile }, { data: roleRows }] = await Promise.all([
+    supabase
       .from('profiles')
-      .select('role')
+      .select('role, account_status, is_active, approval_status')
       .eq('id', user.id)
-      .single();
+      .maybeSingle(),
+    supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', user.id)
+      .is('revoked_at', null),
+  ]);
 
-    // A redirectTo carried over from a guest transaction (e.g. "confirm
-    // this delivery") takes priority over the generic role home, so the
-    // person lands back exactly where they left off.
-    const requestedRedirect = request.nextUrl.searchParams.get('redirectTo');
-    const isSafeRedirect =
-      Boolean(requestedRedirect && requestedRedirect.startsWith('/') && !requestedRedirect.startsWith('//'));
-
-    // If the user was redirected to login with a specific target (e.g. from an order flow),
-    // redirect them to that target. If they intentionally navigated to /login, allow them
-    // to view the login page so they can switch accounts or choose a different demo profile.
-    if (requestedRedirect && isSafeRedirect) {
-      return redirectWithCookies(requestedRedirect);
+  if (
+    !profile ||
+    !profile.is_active ||
+    profile.account_status === 'suspended' ||
+    profile.account_status === 'closed'
+  ) {
+    if (isPublicAuthPage) {
+      return supabaseResponse;
     }
-
-    return supabaseResponse;
+    return redirectWithCookies('/unauthorized?reason=account_suspended');
   }
 
-  if (user && isProtectedRoute) {
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('role')
-      .eq('id', user.id)
-      .single();
+  const rolesFromTable = (roleRows ?? []).map((row) => row.role as AppRole);
+  const roles: AppRole[] = rolesFromTable.length > 0
+    ? [...new Set(rolesFromTable)]
+    : [profile.role as AppRole];
+  const primaryRole = resolvePrimaryRole(roles, profile.role as AppRole);
 
-    if (!profile) {
+  if (isPublicAuthPage) {
+    // Allow password-recovery completion and explicit reset requests while signed in.
+    if (pathname.startsWith('/reset-password')) {
+      return supabaseResponse;
+    }
+    if (request.nextUrl.searchParams.get('requestReset') === 'true') {
       return supabaseResponse;
     }
 
-    if (isClientAppRoute && profile.role !== 'client') {
-      return redirectWithCookies(HOME_BY_ROLE[profile.role] ?? '/login');
+    const requestedRedirect = getSafeRedirectPath(
+      request.nextUrl.searchParams.get('redirectTo'),
+    );
+
+    if (hasStaffRole(roles)) {
+      const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aalData?.currentLevel !== 'aal2') {
+        const mfaTarget = requestedRedirect || HOME_BY_ROLE[primaryRole ?? 'admin'];
+        return redirectWithCookies(`/mfa?redirectTo=${encodeURIComponent(mfaTarget)}`);
+      }
     }
-    if (isDriverAppRoute && profile.role !== 'driver') {
-      return redirectWithCookies(HOME_BY_ROLE[profile.role] ?? '/login');
+
+    return redirectWithCookies(
+      resolvePostLoginDestination(roles, profile.approval_status, requestedRedirect),
+    );
+  }
+
+  if (isMfaRoute) {
+    return supabaseResponse;
+  }
+
+  if (isProtectedRoute) {
+    if (isAdminAppRoute) {
+      if (!roles.includes('admin')) {
+        return redirectWithCookies(
+          primaryRole ? HOME_BY_ROLE[primaryRole] : '/unauthorized?reason=forbidden',
+        );
+      }
+      const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aalData?.currentLevel !== 'aal2') {
+        const target = pathname + (request.nextUrl.search || '');
+        return redirectWithCookies(`/mfa?redirectTo=${encodeURIComponent(target)}`);
+      }
     }
-    if (isAdminAppRoute && profile.role !== 'admin') {
-      return redirectWithCookies(HOME_BY_ROLE[profile.role] ?? '/login');
+
+    if (isClientAppRoute && !roles.includes('client')) {
+      return redirectWithCookies(
+        primaryRole ? HOME_BY_ROLE[primaryRole] : '/unauthorized?reason=forbidden',
+      );
+    }
+
+    if (isDriverAppRoute && !roles.includes('driver')) {
+      return redirectWithCookies(
+        primaryRole ? HOME_BY_ROLE[primaryRole] : '/unauthorized?reason=forbidden',
+      );
     }
   }
 
   return supabaseResponse;
 }
-
-// Backward compatibility export
-export { proxy as middleware };
 
 export const config = {
   matcher: [

@@ -1,31 +1,31 @@
 [
   {
-    "hex": "#2A2A28",
-    "usages": 692
-  },
-  {
     "hex": "#FFFFFF",
-    "usages": 659
+    "usages": 739
   },
   {
-    "hex": "#000000",
-    "usages": 423
-  },
-  {
-    "hex": "#3F4943",
-    "usages": 338
+    "hex": "#2A2A28",
+    "usages": 695
   },
   {
     "hex": "#1F1B17",
-    "usages": 331
+    "usages": 540
   },
   {
-    "hex": "#F7F1E5",
-    "usages": 324
+    "hex": "#3F4943",
+    "usages": 519
+  },
+  {
+    "hex": "#000000",
+    "usages": 439
   },
   {
     "hex": "#006044",
-    "usages": 235
+    "usages": 346
+  },
+  {
+    "hex": "#F7F1E5",
+    "usages": 326
   },
   {
     "hex": "#7A9080",
@@ -36,24 +36,32 @@
     "usages": 204
   },
   {
+    "hex": "#FFF8F4",
+    "usages": 189
+  },
+  {
     "hex": "#1F5F3F",
-    "usages": 161
+    "usages": 172
   },
   {
     "hex": "#414844",
     "usages": 126
   },
   {
-    "hex": "#FFF8F4",
-    "usages": 114
-  },
-  {
     "hex": "#4C4546",
     "usages": 95
   },
   {
+    "hex": "#BEC9C1",
+    "usages": 87
+  },
+  {
     "hex": "#F9F9F9",
     "usages": 85
+  },
+  {
+    "hex": "#5A524A",
+    "usages": 77
   },
   {
     "hex": "#2D3339",
@@ -64,27 +72,31 @@
     "usages": 73
   },
   {
-    "hex": "#BEC9C1",
-    "usages": 52
+    "hex": "#1A7A5A",
+    "usages": 71
   },
   {
-    "hex": "#5A524A",
-    "usages": 48
+    "hex": "#EAE1DA",
+    "usages": 69
+  },
+  {
+    "hex": "#FDF8F0",
+    "usages": 68
+  },
+  {
+    "hex": "#BA1A1A",
+    "usages": 54
   },
   {
     "hex": "#D4A244",
-    "usages": 44
-  },
-  {
-    "hex": "#1A7A5A",
-    "usages": 44
+    "usages": 46
   },
   {
     "hex": "#1A1C1C",
     "usages": 42
   },
   {
-    "hex": "#EAE1DA",
+    "hex": "#FEC341",
     "usages": 42
   },
   {
@@ -92,20 +104,8 @@
     "usages": 36
   },
   {
-    "hex": "#FDF8F0",
-    "usages": 33
-  },
-  {
     "hex": "#F3F3F3",
     "usages": 30
-  },
-  {
-    "hex": "#BA1A1A",
-    "usages": 30
-  },
-  {
-    "hex": "#FEC341",
-    "usages": 28
   },
   {
     "hex": "#EEEEEE",
@@ -164,12 +164,12 @@
     "usages": 10
   },
   {
-    "hex": "#1B4332",
+    "hex": "#FFDAD6",
     "usages": 9
   },
   {
-    "hex": "#FFDAD6",
-    "usages": 7
+    "hex": "#1B4332",
+    "usages": 9
   },
   {
     "hex": "#5C6B64",
@@ -196,15 +196,19 @@
     "usages": 6
   },
   {
+    "hex": "#FCF2EB",
+    "usages": 6
+  },
+  {
     "hex": "#C7E0D4",
     "usages": 5
   },
   {
-    "hex": "#717973",
+    "hex": "#1B1C1C",
     "usages": 5
   },
   {
-    "hex": "#FCF2EB",
+    "hex": "#717973",
     "usages": 5
   },
   {
@@ -244,6 +248,10 @@
     "usages": 3
   },
   {
+    "hex": "#D97706",
+    "usages": 3
+  },
+  {
     "hex": "#6B7280",
     "usages": 3
   },
@@ -261,10 +269,6 @@
   },
   {
     "hex": "#34302B",
-    "usages": 3
-  },
-  {
-    "hex": "#F8BD3C",
     "usages": 3
   },
   {
@@ -360,19 +364,11 @@
     "usages": 1
   },
   {
-    "hex": "#D97706",
-    "usages": 1
-  },
-  {
     "hex": "#FFD9D4",
     "usages": 1
   },
   {
     "hex": "#E2DFDE",
-    "usages": 1
-  },
-  {
-    "hex": "#1B1C1C",
     "usages": 1
   },
   {
@@ -401,6 +397,10 @@
   },
   {
     "hex": "#1E1A16",
+    "usages": 1
+  },
+  {
+    "hex": "#F8BD3C",
     "usages": 1
   },
   {

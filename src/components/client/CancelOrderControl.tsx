@@ -36,7 +36,7 @@ export default function CancelOrderControl({ orderId }: CancelOrderControlProps)
       <button
         type="button"
         onClick={() => setShowConfirm(true)}
-        className="text-xs font-semibold text-red-700 underline decoration-red-200 underline-offset-4 hover:text-red-800"
+        className="text-xs font-semibold text-[#BA1A1A] underline decoration-[#BA1A1A]/30 underline-offset-4 hover:text-[#93000A]"
       >
         Cancel order
       </button>
@@ -44,16 +44,16 @@ export default function CancelOrderControl({ orderId }: CancelOrderControlProps)
   }
 
   return (
-    <div className="rounded-xl border border-red-100 bg-red-50 p-3">
-      <p className="text-sm font-medium text-red-800">Cancel this order?</p>
-      <p className="mt-1 text-xs text-red-700">This cannot be undone.</p>
-      {errorMessage ? <p className="mt-2 text-xs text-red-700">{errorMessage}</p> : null}
+    <div className="rounded-[18px] border border-[#BA1A1A]/25 bg-[#FFDAD6]/60 p-3.5">
+      <p className="text-sm font-semibold text-[#BA1A1A]">Cancel this order?</p>
+      <p className="mt-1 text-xs text-[#731010]">This cannot be undone.</p>
+      {errorMessage ? <p className="mt-2 text-xs font-medium text-[#BA1A1A]">{errorMessage}</p> : null}
       <div className="mt-3 flex gap-2">
         <button
           type="button"
           onClick={handleCancel}
           disabled={isPending}
-          className="rounded-lg bg-red-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-full bg-[#BA1A1A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#93000A] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending ? 'Cancelling…' : 'Yes, cancel order'}
         </button>
@@ -61,7 +61,7 @@ export default function CancelOrderControl({ orderId }: CancelOrderControlProps)
           type="button"
           onClick={() => setShowConfirm(false)}
           disabled={isPending}
-          className="rounded-lg border border-ink-400/25 px-3.5 py-2 text-xs font-semibold text-ink-700 transition hover:border-ink-400/50"
+          className="rounded-full border border-[#BEC9C1] bg-white px-4 py-2 text-xs font-semibold text-[#1F1B17] transition hover:border-[#006044]"
         >
           Keep order
         </button>

@@ -1,30 +1,29 @@
-import { createClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { requireRoleAction } from '@/lib/auth/session';
 import type { OrderStatus, BidStatus, OrderWithRelations, BidWithDriver, Vehicle } from '@/types/supabase';
 
-async function getDbClient() {
-  if (process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    return createAdminClient();
-  }
-  return await createClient();
-}
-
-function isPermissionError(err: any): boolean {
-  if (!err) return false;
-  return (
-    err.code === '42501' ||
-    err.code === 'PGRST301' ||
-    err.code === 'PGRST204' ||
-    err.code === '42P01' ||
-    String(err.message || '').toLowerCase().includes('permission denied') ||
-    String(err.message || '').toLowerCase().includes('jwt') ||
-    String(err.message || '').toLowerCase().includes('apikey')
-  );
+/**
+ * Resolves a user-scoped Supabase client only after verifying the caller holds
+ * an active 'admin' role with AAL2 MFA, ensuring Postgres RLS remains enforced.
+ */
+async function getStaffClient() {
+  const auth = await requireRoleAction(['admin']);
+  if (!auth.ok) return null;
+  return auth.ctx.supabase;
 }
 
 export async function getDashboardStats() {
   try {
-    const supabase = await getDbClient();
+    const supabase = await getStaffClient();
+    if (!supabase) {
+      return {
+        totalOrders: 0,
+        activeOrders: 0,
+        totalDrivers: 0,
+        totalClients: 0,
+        pendingDriverApprovals: 0,
+        recentOrders: [],
+      };
+    }
 
     const [
       ordersTotalRes,
@@ -131,8 +130,11 @@ export interface GetOrdersResult {
 export async function getOrders(
   params: GetOrdersParams = {}
 ): Promise<GetOrdersResult> {
-  const supabase = await getDbClient();
   const { status, search, dateFrom, dateTo, page = 1, pageSize = 15 } = params;
+  const supabase = await getStaffClient();
+  if (!supabase) {
+    return { orders: [], totalCount: 0, totalPages: 1, page, pageSize };
+  }
   const term = search?.trim();
 
   try {
@@ -205,7 +207,10 @@ export async function getOrders(
 
 export async function getOrderById(id: string) {
   try {
-    const supabase = await getDbClient();
+    const supabase = await getStaffClient();
+    if (!supabase) {
+      return { order: null, bids: [], history: [], driverLocation: null };
+    }
 
     const { data: order, error } = await supabase
       .from('orders')
@@ -258,7 +263,8 @@ export async function getOrderById(id: string) {
 
 export async function getDrivers() {
   try {
-    const supabase = await getDbClient();
+    const supabase = await getStaffClient();
+    if (!supabase) return [];
 
     const { data: drivers, error } = await supabase
       .from('profiles')
@@ -318,7 +324,8 @@ export async function getDrivers() {
 
 export async function getClients() {
   try {
-    const supabase = await getDbClient();
+    const supabase = await getStaffClient();
+    if (!supabase) return [];
 
     const { data, error } = await supabase
       .from('profiles')
@@ -361,7 +368,8 @@ export interface AdminBid {
 
 export async function getBids(): Promise<AdminBid[]> {
   try {
-    const supabase = await getDbClient();
+    const supabase = await getStaffClient();
+    if (!supabase) return [];
 
     const { data, error } = await supabase
       .from('bids')

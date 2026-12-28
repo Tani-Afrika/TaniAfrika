@@ -1,9 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { createClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
-import { getDevSession } from '@/lib/auth/dev-session';
+import { requireRoleAction } from '@/lib/auth/session';
 import type { BidStatus, OrderStatus, VehicleType } from '@/types/supabase';
 
 function isPermissionError(err: any): boolean {
@@ -114,58 +112,26 @@ export type DriverProfileData = {
   }[];
 };
 
-async function getAuthedDriver(options: { allowPending?: boolean } = {}) {
-  const devSession = await getDevSession();
-
-  if (devSession && devSession.role === 'driver' && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    return {
-      supabase: createAdminClient(),
-      user: { id: devSession.id, email: devSession.email } as any,
-      approvalStatus: devSession.approval_status,
-      rejectionReason: null,
-      demo: true,
-    };
+async function getAuthedDriver(_options: { allowPending?: boolean } = {}) {
+  const auth = await requireRoleAction(['driver']);
+  if (!auth.ok) {
+    throw new Error(auth.error);
   }
 
-  const supabase = await createClient();
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
-
-  if (authError || !user) {
-    return {
-      supabase,
-      user: { id: '00000000-0000-0000-0000-000000000000', email: 'driver@taniafrika.com' } as any,
-      approvalStatus: 'approved',
-      rejectionReason: null,
-      demo: false,
-    };
-  }
-
-  const { data: profile, error: profileError } = await supabase
-    .from('profiles')
-    .select('role, approval_status')
-    .eq('id', user.id)
-    .single();
-
-  if (profileError || profile?.role !== 'driver') {
-    return {
-      supabase,
-      user,
-      approvalStatus: profile?.approval_status ?? 'approved',
-      rejectionReason: null,
-      demo: false,
-    };
-  }
+  const { supabase, user, profile } = auth.ctx;
 
   const { data: driverProfile } = await supabase
     .from('driver_profiles')
-    .select('rejection_reason')
+    .select('approval_status, rejection_reason')
     .eq('user_id', user.id)
     .maybeSingle();
+
+  const approvalStatus = driverProfile?.approval_status ?? (profile.role === 'driver' ? profile.approval_status : 'pending');
 
   return {
     supabase,
     user,
-    approvalStatus: profile.approval_status,
+    approvalStatus,
     rejectionReason: driverProfile?.rejection_reason ?? null,
     demo: false,
   };
@@ -176,7 +142,9 @@ export async function getDriverDashboardData(): Promise<DriverDashboardData> {
     const { supabase, user, approvalStatus, rejectionReason } = await getAuthedDriver({ allowPending: true });
 
     const [availableResult, activeResult, bidsResult, deliveredResult] = await Promise.all([
-      supabase.from('orders').select('id,pickup_address,dropoff_address,goods_description,vehicle_type_required,status,price_agreed,created_at,updated_at,client_id,driver_id', { count: 'exact' }).eq('status', 'pending').order('created_at', { ascending: false }).limit(5),
+      approvalStatus === 'approved'
+        ? supabase.from('orders').select('id,pickup_address,dropoff_address,goods_description,vehicle_type_required,status,price_agreed,created_at,updated_at,client_id,driver_id', { count: 'exact' }).eq('status', 'pending').order('created_at', { ascending: false }).limit(5)
+        : Promise.resolve({ data: [], count: 0, error: null }),
       supabase.from('orders').select('id,pickup_address,dropoff_address,goods_description,vehicle_type_required,status,price_agreed,created_at,updated_at,client_id,driver_id').eq('driver_id', user.id).in('status', ['payment_pending', 'assigned', 'driver_en_route', 'arrived', 'loading', 'picked_up', 'in_transit', 'delivered']).order('updated_at', { ascending: false }).limit(1),
       supabase.from('bids').select('id,order_id,amount,message,status,created_at,updated_at,orders(id,pickup_address,dropoff_address,goods_description,vehicle_type_required,status,price_agreed,created_at,updated_at,client_id,driver_id)').eq('driver_id', user.id).order('created_at', { ascending: false }).limit(5),
       supabase.from('orders').select('id,driver_earnings_minor', { count: 'exact' }).eq('driver_id', user.id).eq('status', 'completed'),
@@ -213,7 +181,7 @@ export async function getDriverDashboardData(): Promise<DriverDashboardData> {
       availableOrders: [],
       activeOrder: null,
       recentBids: [],
-      approvalStatus: 'approved',
+      approvalStatus: 'pending',
       rejectionReason: null,
     };
   }
@@ -221,7 +189,8 @@ export async function getDriverDashboardData(): Promise<DriverDashboardData> {
 
 export async function getAvailableOrders(): Promise<DriverOrderSummary[]> {
   try {
-    const { supabase } = await getAuthedDriver();
+    const { supabase, approvalStatus } = await getAuthedDriver();
+    if (approvalStatus !== 'approved') return [];
     const { data, error } = await supabase
       .from('orders')
       .select('id,pickup_address,dropoff_address,goods_description,vehicle_type_required,status,price_agreed,created_at,updated_at,client_id,driver_id')
@@ -416,7 +385,10 @@ export async function placeDriverBid(input: {
   try {
     const { supabase, user, approvalStatus } = await getAuthedDriver();
     if (approvalStatus !== 'approved') {
-      return { success: false, error: 'Your account is still waiting for approval. You can see open deliveries, but you cannot bid yet.' };
+      return {
+        success: false,
+        error: 'Your account is still waiting for approval. You can see open deliveries, but you cannot bid yet.',
+      };
     }
     if (!Number.isFinite(input.amount) || input.amount <= 0) {
       return { success: false, error: 'Enter a valid bid amount.' };
@@ -484,7 +456,7 @@ export async function updateDriverOrderStatus(
   proofFile?: File | null,
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const { supabase, user, demo } = await getAuthedDriver();
+    const { supabase, user } = await getAuthedDriver();
 
     const needsProof = nextStatus === 'picked_up' || nextStatus === 'delivered';
     if (needsProof) {
@@ -536,40 +508,8 @@ export async function updateDriverOrderStatus(
       }
     }
 
-    if (demo) {
-      const allowed: Record<string, string[]> = {
-        assigned: ['driver_en_route', 'picked_up'],
-        driver_en_route: ['arrived'],
-        arrived: ['loading'],
-        loading: ['picked_up'],
-        picked_up: ['in_transit'],
-        in_transit: ['delivered'],
-      };
-      const { data: order, error: orderError } = await supabase
-        .from('orders')
-        .select('id, status, driver_id')
-        .eq('id', orderId)
-        .single();
-      if (orderError || !order) return { success: false, error: 'Order not found.' };
-      if (order.driver_id !== user.id) return { success: false, error: 'This delivery is not assigned to you.' };
-      if (!allowed[order.status]?.includes(nextStatus)) {
-        return { success: false, error: 'That status change is not allowed from the current step.' };
-      }
-      const now = new Date().toISOString();
-      const patch: Record<string, string> = { status: nextStatus, updated_at: now };
-      if (nextStatus === 'driver_en_route') patch.driver_en_route_at = now;
-      if (nextStatus === 'arrived') patch.arrived_at = now;
-      if (nextStatus === 'picked_up') patch.picked_up_at = now;
-      if (nextStatus === 'delivered') patch.delivered_at = now;
-      const { error: updateError } = await supabase
-        .from('orders')
-        .update(patch)
-        .eq('id', orderId);
-      if (updateError) return { success: false, error: updateError.message };
-    } else {
-      const { error } = await supabase.rpc('update_order_status', { p_order_id: orderId, p_new_status: nextStatus });
-      if (error) return { success: false, error: error.message };
-    }
+    const { error } = await supabase.rpc('update_order_status', { p_order_id: orderId, p_new_status: nextStatus });
+    if (error) return { success: false, error: error.message };
     revalidatePath('/driver');
     revalidatePath('/driver/active');
     revalidatePath(`/driver/orders/${orderId}`);
@@ -609,7 +549,7 @@ export async function getDriverProfileData(): Promise<DriverProfileData> {
         .single(),
       supabase
         .from('driver_profiles')
-        .select('national_id_last4,driving_licence_number,years_experience,bio,rejection_reason')
+        .select('approval_status, national_id_last4, driving_licence_number, years_experience, bio, rejection_reason')
         .eq('user_id', user.id)
         .maybeSingle(),
       supabase
@@ -636,14 +576,19 @@ export async function getDriverProfileData(): Promise<DriverProfileData> {
     }
 
     return {
-      profile: profileRes?.data ?? {
-        id: user?.id ?? '00000000-0000-0000-0000-000000000000',
-        full_name: 'Driver',
-        phone: null,
-        avatar_url: null,
-        is_online: false,
-        approval_status: 'pending',
-      },
+      profile: profileRes?.data
+        ? {
+            ...profileRes.data,
+            approval_status: driverProfileRes?.data?.approval_status ?? profileRes.data.approval_status,
+          }
+        : {
+            id: user?.id ?? '00000000-0000-0000-0000-000000000000',
+            full_name: 'Driver',
+            phone: null,
+            avatar_url: null,
+            is_online: false,
+            approval_status: 'pending',
+          },
       driverProfile: driverProfileRes?.data ?? null,
       documents: (docsRes?.data ?? []) as DriverProfileData['documents'],
       vehicle: vehicleRes?.data ?? null,

@@ -150,7 +150,7 @@ function ResetPasswordPageInner() {
 
   if (checkingSession) {
     return (
-      <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#fbfdfa] px-4">
+      <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#F7F1E5] px-4">
         <BackgroundDecoration />
 
         <div className="relative z-10 flex flex-col items-center text-center">
@@ -172,7 +172,7 @@ function ResetPasswordPageInner() {
 
   if (!hasRecoverySession) {
     return (
-      <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#fbfdfa] px-4 py-10">
+      <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#F7F1E5] px-4 py-10">
         <BackgroundDecoration />
 
         <section className="relative z-10 w-full max-w-md rounded-[28px] border border-emerald-950/10 bg-white p-6 text-center shadow-xl shadow-emerald-950/5 sm:p-8">
@@ -205,7 +205,7 @@ function ResetPasswordPageInner() {
             onClick={() =>
               router.replace('/login?requestReset=true')
             }
-            className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#1F5F3F] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-950/10 transition hover:bg-[#14422B] focus:outline-none focus:ring-4 focus:ring-emerald-100 cursor-pointer"
+            className="mt-6 inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-full bg-[#006044] px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#014D36] focus:outline-none focus:ring-4 focus:ring-emerald-100"
           >
             Request another reset link
           </button>
@@ -223,7 +223,7 @@ function ResetPasswordPageInner() {
   }
 
   return (
-    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#fbfdfa] px-4 py-10">
+    <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#F7F1E5] px-4 py-10">
       <BackgroundDecoration />
 
       <section className="relative z-10 w-full max-w-md overflow-hidden rounded-[28px] border border-emerald-950/10 bg-white shadow-xl shadow-emerald-950/5">
@@ -314,7 +314,7 @@ function ResetPasswordPageInner() {
               confirmPassword.length <
                 MINIMUM_PASSWORD_LENGTH
             }
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1F5F3F] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-950/10 transition hover:bg-[#14422B] focus:outline-none focus:ring-4 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+            className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#006044] px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#014D36] focus:outline-none focus:ring-4 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? (
               <>

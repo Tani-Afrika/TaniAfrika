@@ -2,7 +2,7 @@
 
 import { redirect } from 'next/navigation';
 
-import { getPortalActor } from '@/lib/auth/portal-actor';
+import { requireRoleAction } from '@/lib/auth/session';
 import { VEHICLE_TYPE_LABELS } from '@/lib/format';
 import type { VehicleType } from '@/types/supabase';
 
@@ -38,13 +38,13 @@ export async function createClientOrder(
   input: CreateClientOrderInput,
   photo: File | null,
 ): Promise<CreateClientOrderResult> {
-  const actor = await getPortalActor();
-  const supabase = actor.supabase;
-  const userId = actor.userId;
-
-  if (!userId || (actor.usingDemo && actor.devSession?.role !== 'client')) {
-    return { ok: false, error: 'Your session has expired. Please sign in again.' };
+  const auth = await requireRoleAction(['client']);
+  if (!auth.ok) {
+    return { ok: false, error: auth.error };
   }
+
+  const { supabase, user } = auth.ctx;
+  const userId = user.id;
 
   const pickupAddress = input.pickupAddress.trim();
   const dropoffAddress = input.dropoffAddress.trim();

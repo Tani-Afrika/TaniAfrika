@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
-import LogoutButton from '@/components/LogoutButton';
+import AccountMenuPopover from '@/components/auth/AccountMenuPopover';
+import type { AppRole } from '@/lib/auth/roles';
 import {
   BellIcon,
   GavelIcon,
@@ -30,6 +31,7 @@ const NAV_ITEMS = [
 
 type DriverShellProps = {
   children: React.ReactNode;
+  roles?: readonly AppRole[];
   profile: {
     fullName: string;
     email: string;
@@ -37,18 +39,7 @@ type DriverShellProps = {
   };
 };
 
-function initials(name: string) {
-  return (
-    name
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join('') || 'DR'
-  );
-}
-
-export default function DriverShell({ children, profile }: DriverShellProps) {
+export default function DriverShell({ children, roles = [], profile }: DriverShellProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -58,15 +49,15 @@ export default function DriverShell({ children, profile }: DriverShellProps) {
   };
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-white">
-      <div className="border-b border-slate-100 px-5 py-6">
+    <div className="flex h-full flex-col bg-[#F7F1E5]">
+      <div className="border-b border-[#BEC9C1]/70 px-5 py-6">
         <Link href="/driver" className="flex items-center gap-3" onClick={() => setMobileOpen(false)}>
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#1F5F3F] text-xl font-black text-white shadow-md">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#006044] text-xl font-black text-white shadow-md">
             T
           </span>
           <span>
-            <span className="block font-display text-xl font-bold tracking-tight text-slate-950">
-              Tani<span className="text-[#1F5F3F]">Afrika</span>
+            <span className="block font-display text-xl font-bold tracking-tight text-[#1F1B17]">
+              Tani<span className="text-[#006044]">Afrika</span>
             </span>
             <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#7A9080]">
               Driver Workspace
@@ -86,8 +77,8 @@ export default function DriverShell({ children, profile }: DriverShellProps) {
               onClick={() => setMobileOpen(false)}
               className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 text-sm font-semibold transition ${
                 active
-                  ? 'bg-[#1F5F3F]/10 text-[#1F5F3F] font-bold'
-                  : 'text-slate-700 hover:bg-[#1F5F3F]/5 hover:text-[#1F5F3F]'
+                  ? 'bg-[#D6F8DF] font-bold text-[#006044]'
+                  : 'text-[#3F4943] hover:bg-[#006044]/8 hover:text-[#006044]'
               }`}
             >
               <Icon className="h-5 w-5 shrink-0" />
@@ -96,27 +87,6 @@ export default function DriverShell({ children, profile }: DriverShellProps) {
           );
         })}
       </nav>
-
-      <div className="p-4">
-        <div className="overflow-hidden rounded-2xl border border-[#1F5F3F]/20 bg-gradient-to-br from-white to-[#F2FAF4] shadow-sm">
-          <Link href="/driver/profile" className="flex items-center gap-3 border-b border-slate-100 px-4 py-3.5 hover:bg-[#EBF8ED]/60 transition">
-            <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-[#1F5F3F]/25 bg-white font-bold text-[#1F5F3F] shadow-2xs">
-              {profile.avatarUrl ? (
-                <img src={profile.avatarUrl} alt="" className="h-full w-full object-cover" />
-              ) : (
-                initials(profile.fullName)
-              )}
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-bold text-[#14422B]">{profile.fullName}</span>
-              <span className="block truncate text-xs text-[#1F5F3F]/80">{profile.email}</span>
-            </span>
-          </Link>
-          <div className="px-4 py-2 [&_button]:w-full [&_button]:justify-start [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-0 [&_button]:py-1.5 [&_button]:text-xs [&_button]:font-semibold [&_button]:text-slate-600 [&_button]:shadow-none hover:[&_button]:text-[#1F5F3F]">
-            <LogoutButton />
-          </div>
-        </div>
-      </div>
     </div>
   );
 
@@ -129,9 +99,9 @@ export default function DriverShell({ children, profile }: DriverShellProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFF8F4] text-slate-950 pb-mobile-nav lg:pb-0">
+    <div className="min-h-dvh bg-[#F7F1E5] text-[#1F1B17] pb-mobile-nav lg:pb-0">
       {/* Desktop Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[286px] border-r border-slate-200/80 bg-white lg:block">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[286px] border-r border-[#BEC9C1] bg-[#F7F1E5] lg:block">
         {sidebar}
       </aside>
 
@@ -139,14 +109,14 @@ export default function DriverShell({ children, profile }: DriverShellProps) {
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button
-            className="absolute inset-0 bg-slate-950/30 backdrop-blur-xs animate-[fadeIn_150ms_ease-out]"
+            className="absolute inset-0 bg-[#1F1B17]/30 backdrop-blur-xs animate-[fadeIn_150ms_ease-out]"
             onClick={() => setMobileOpen(false)}
             aria-label="Close menu"
           />
-          <aside className="relative h-full w-[82%] max-w-[300px] border-r border-slate-200 bg-white shadow-2xl animate-[slideIn_200ms_ease-out]">
+          <aside className="relative h-full w-[82%] max-w-[300px] border-r border-[#BEC9C1] bg-[#F7F1E5] shadow-2xl animate-[slideIn_200ms_ease-out]">
             <button
               onClick={() => setMobileOpen(false)}
-              className="absolute right-3.5 top-4 z-10 grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600"
+              className="absolute right-3.5 top-4 z-10 grid h-9 w-9 place-items-center rounded-xl border border-[#BEC9C1] bg-white text-[#3F4943]"
               aria-label="Close menu"
             >
               <XIcon className="h-4 w-4" />
@@ -158,27 +128,27 @@ export default function DriverShell({ children, profile }: DriverShellProps) {
 
       <div className="lg:pl-[286px]">
         {/* Compact Mobile Top App Bar (React Native Header Feel) */}
-        <header className="sticky top-0 z-20 flex h-13 items-center justify-between border-b border-slate-200/80 bg-white/95 px-3.5 backdrop-blur-md sm:h-15 sm:px-6">
+        <header className="sticky top-0 z-20 flex h-13 items-center justify-between border-b border-[#BEC9C1] bg-[#F7F1E5]/95 px-3.5 backdrop-blur-md sm:h-15 sm:px-6">
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => setMobileOpen(true)}
-              className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-slate-50/80 text-slate-700 lg:hidden"
+              className="grid h-9 w-9 place-items-center rounded-lg border border-[#BEC9C1] bg-white text-[#1F1B17] lg:hidden"
               aria-label="Open menu"
             >
               <MenuIcon className="h-4.5 w-4.5" />
             </button>
 
             <Link href="/driver" className="flex items-center gap-1.5">
-              <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#1F5F3F] text-xs font-bold text-white shadow-xs">
+              <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#006044] text-xs font-bold text-white shadow-xs">
                 T
               </span>
-              <span className="font-display text-sm font-bold tracking-tight text-slate-950 sm:text-base">
-                Tani<span className="text-[#1F5F3F]">Afrika</span>
+              <span className="font-display text-sm font-bold tracking-tight text-[#1F1B17] sm:text-base">
+                Tani<span className="text-[#006044]">Afrika</span>
               </span>
             </Link>
 
-            <span className="hidden items-center gap-1.5 rounded-full bg-[#EBF8ED] border border-[#74C67A]/40 px-2.5 py-0.5 text-[10px] font-bold text-[#14422B] sm:inline-flex shadow-2xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#74C67A] animate-pulse" />
+            <span className="hidden items-center gap-1.5 rounded-full border border-[#006044]/25 bg-[#D6F8DF] px-2.5 py-0.5 text-[10px] font-bold text-[#006044] shadow-2xs sm:inline-flex">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#006044]" />
               Online
             </span>
           </div>
@@ -186,32 +156,28 @@ export default function DriverShell({ children, profile }: DriverShellProps) {
           <div className="flex items-center gap-2">
             <Link
               href="/driver/orders"
-              className="hidden h-9 items-center gap-1.5 rounded-xl bg-[#1F5F3F] px-3.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#14422B] border border-[#14422B] sm:inline-flex"
+              className="hidden h-9 items-center gap-1.5 rounded-full bg-[#006044] px-4 text-xs font-bold text-white shadow-xs transition hover:bg-[#014D36] sm:inline-flex"
             >
               <SearchIcon className="h-3.5 w-3.5" /> Find Loads
             </Link>
 
             <button
-              className="relative grid h-8.5 w-8.5 place-items-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-2xs"
+              className="relative grid h-8.5 w-8.5 place-items-center rounded-lg border border-[#BEC9C1] bg-white text-[#1F1B17] shadow-2xs"
               aria-label="Notifications"
             >
               <BellIcon className="h-4 w-4" />
               <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-[#D4A244] ring-1.5 ring-white" />
             </button>
 
-            <Link
-              href="/driver/profile"
-              className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white p-1 transition hover:border-[#1F5F3F]/30"
-              aria-label="Go to driver profile"
-            >
-              <span className="grid h-6.5 w-6.5 shrink-0 place-items-center overflow-hidden rounded-md bg-[#1F5F3F]/10 text-[11px] font-bold text-[#1F5F3F]">
-                {profile.avatarUrl ? (
-                  <img src={profile.avatarUrl} alt="" className="h-full w-full object-cover" />
-                ) : (
-                  initials(profile.fullName)
-                )}
-              </span>
-            </Link>
+            <AccountMenuPopover
+              fullName={profile.fullName}
+              email={profile.email}
+              avatarUrl={profile.avatarUrl}
+              roles={roles}
+              currentPortal="driver"
+              profileHref="/driver/profile"
+              profileLabel="Account & Vehicle"
+            />
           </div>
         </header>
 
@@ -219,10 +185,10 @@ export default function DriverShell({ children, profile }: DriverShellProps) {
         <main className="px-3 py-4 sm:px-6 sm:py-6 xl:px-8">{children}</main>
       </div>
 
-      {/* React Native-Style Persistent Bottom Tab Bar (Mobile Only) */}
+      {/* Figma BottomNavBar (Mobile Only) */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed bottom-0 inset-x-0 z-40 flex h-14 items-center justify-around border-t border-slate-200/90 bg-white/95 px-1 backdrop-blur-md safe-bottom shadow-[0_-2px_10px_rgba(0,0,0,0.04)] lg:hidden"
+        className="fixed bottom-0 inset-x-0 z-40 flex h-15 items-center justify-around border-t border-[#BEC9C1] bg-[#F7F1E5]/95 px-1 backdrop-blur-md safe-bottom shadow-[0_-2px_10px_rgba(1,45,29,0.06)] lg:hidden"
       >
         {bottomTabs.map((tab) => {
           const active = isActive(tab.href);
@@ -232,20 +198,16 @@ export default function DriverShell({ children, profile }: DriverShellProps) {
             <Link
               key={tab.href}
               href={tab.href}
-              className={`native-press flex flex-1 flex-col items-center justify-center py-1 transition-colors ${
-                active ? 'text-[#1F5F3F]' : 'text-slate-500 hover:text-slate-800'
+              className={`native-press flex h-full flex-1 flex-col items-center justify-center border-t-2 transition-colors ${
+                active
+                  ? 'border-[#006044] bg-[#D6F8DF]/80 text-[#006044]'
+                  : 'border-transparent text-[#3F4943] hover:text-[#006044]'
               }`}
             >
-              <div
-                className={`flex h-7 w-11 items-center justify-center rounded-full transition-all ${
-                  active ? 'bg-[#1F5F3F]/12 text-[#1F5F3F]' : 'text-slate-500'
-                }`}
-              >
-                <Icon className="h-4.5 w-4.5" />
-              </div>
+              <Icon className="h-4.5 w-4.5" />
               <span
                 className={`mt-0.5 text-[10px] tracking-tight ${
-                  active ? 'font-bold text-[#1F5F3F]' : 'font-medium text-slate-500'
+                  active ? 'font-bold text-[#006044]' : 'font-medium text-[#3F4943]'
                 }`}
               >
                 {tab.label}

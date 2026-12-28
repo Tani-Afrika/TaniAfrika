@@ -12,7 +12,7 @@ export default function DriverMessageComposer({ bidId, orderId }: { bidId: strin
 
   return (
     <div>
-      {error ? <p className="mb-2 rounded-xl border border-red-100 bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p> : null}
+      {error ? <p className="mb-2 rounded-[14px] border border-[#BA1A1A]/30 bg-[#FFDAD6] px-3 py-2 text-xs font-medium text-[#BA1A1A]">{error}</p> : null}
       <div className="flex gap-2">
         <input
           value={message}
@@ -29,7 +29,7 @@ export default function DriverMessageComposer({ bidId, orderId }: { bidId: strin
             }
           }}
           placeholder="Write a message…"
-          className="min-h-11 flex-1 rounded-xl border border-slate-200 bg-white px-4 text-sm outline-none focus:border-trust focus:ring-4 focus:ring-trust/15"
+          className="min-h-11 flex-1 rounded-full border border-[#BEC9C1] bg-white px-4 text-sm text-[#1F1B17] outline-none focus:border-[#006044] focus:ring-2 focus:ring-[#D6F8DF]"
         />
         <button
           type="button"
@@ -39,7 +39,7 @@ export default function DriverMessageComposer({ bidId, orderId }: { bidId: strin
             if (!result.success) setError(result.error ?? 'Could not send message.');
             else { setMessage(''); setError(''); router.refresh(); }
           })}
-          className="native-press rounded-xl bg-trust px-5 text-sm font-semibold text-white shadow-xs hover:bg-trust-deep disabled:opacity-60"
+          className="native-press rounded-full bg-[#006044] px-5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#014D36] disabled:opacity-60"
         >
           {isPending ? 'Sending…' : 'Send'}
         </button>
