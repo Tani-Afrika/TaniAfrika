@@ -163,3 +163,36 @@ a {
   max-width: none !important;
   max-height: none !important;
 }
+
+/* Top-right account & workspace popover anchored to its trigger */
+@supports (position-area: block-end) {
+  .account-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    margin-block: 0.5rem;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(:popover-open) {
+    .account-popover {
+      opacity: 0;
+      translate: 0 -0.25rem;
+      transition: opacity 140ms ease, translate 140ms ease, display 140ms ease, overlay 140ms ease;
+      transition-behavior: allow-discrete;
+    }
+
+    .account-popover:popover-open {
+      opacity: 1;
+      translate: 0 0;
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 -0.25rem;
+      }
+    }
+  }
+}

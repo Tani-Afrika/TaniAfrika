@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import type { AppRole } from '@/lib/auth/roles';
 
-type PortalKey = 'admin' | 'driver' | 'client';
+export type PortalKey = 'admin' | 'driver' | 'client';
 
-const PORTALS: Array<{
+export const PORTALS: Array<{
   role: PortalKey;
   href: string;
   label: string;
@@ -15,6 +15,10 @@ const PORTALS: Array<{
   { role: 'driver', href: '/driver', label: 'Driver Workspace', shortLabel: 'Driver' },
   { role: 'client', href: '/client', label: 'Client Portal', shortLabel: 'Client' },
 ];
+
+export function getAvailablePortals(roles: readonly AppRole[]) {
+  return PORTALS.filter((portal) => roles.includes(portal.role));
+}
 
 export default function AuthenticatedPortalSwitcher({
   roles,
@@ -27,7 +31,7 @@ export default function AuthenticatedPortalSwitcher({
   compact?: boolean;
   onNavigate?: () => void;
 }) {
-  const availablePortals = PORTALS.filter((portal) => roles.includes(portal.role));
+  const availablePortals = getAvailablePortals(roles);
 
   // Single-role users never see a portal switcher.
   if (availablePortals.length <= 1) {

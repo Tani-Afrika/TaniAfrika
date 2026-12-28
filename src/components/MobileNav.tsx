@@ -4,8 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import NavLinks from './NavLinks';
-import LogoutButton from './LogoutButton';
-import AuthenticatedPortalSwitcher from '@/components/auth/AuthenticatedPortalSwitcher';
+import AccountMenuPopover from '@/components/auth/AccountMenuPopover';
 import type { AppRole } from '@/lib/auth/roles';
 
 const ADMIN_BOTTOM_TABS = [
@@ -71,7 +70,17 @@ const ADMIN_BOTTOM_TABS = [
   },
 ];
 
-export default function MobileNav({ roles = [] }: { roles?: readonly AppRole[] }) {
+export default function MobileNav({
+  roles = [],
+  profile = { fullName: 'Admin', email: '', avatarUrl: null },
+}: {
+  roles?: readonly AppRole[];
+  profile?: {
+    fullName: string;
+    email: string;
+    avatarUrl?: string | null;
+  };
+}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -98,16 +107,26 @@ export default function MobileNav({ roles = [] }: { roles?: readonly AppRole[] }
           </span>
         </div>
 
-        <button
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-          aria-expanded={open}
-          className="grid h-9 w-9 place-items-center rounded-lg border border-[#BEC9C1] bg-white text-[#1F1B17] transition hover:bg-[#FDF8F0]"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
-          </svg>
-        </button>
+        <div className="flex items-center gap-2">
+          <AccountMenuPopover
+            fullName={profile.fullName}
+            email={profile.email}
+            avatarUrl={profile.avatarUrl}
+            roles={roles}
+            currentPortal="admin"
+          />
+
+          <button
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            className="grid h-9 w-9 place-items-center rounded-lg border border-[#BEC9C1] bg-white text-[#1F1B17] transition hover:bg-[#FDF8F0]"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
       </header>
 
       {/* Slide-out Drawer */}
@@ -138,14 +157,6 @@ export default function MobileNav({ roles = [] }: { roles?: readonly AppRole[] }
                 </button>
               </div>
               <NavLinks onNavigate={() => setOpen(false)} />
-            </div>
-            <div className="space-y-3 border-t border-[#BEC9C1] pt-3">
-              <AuthenticatedPortalSwitcher
-                roles={roles}
-                currentPortal="admin"
-                onNavigate={() => setOpen(false)}
-              />
-              <LogoutButton />
             </div>
           </div>
         </div>

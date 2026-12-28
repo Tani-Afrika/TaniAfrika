@@ -1,9 +1,8 @@
 import Link from 'next/link';
 
 import NavLinks from '@/components/NavLinks';
-import LogoutButton from '@/components/LogoutButton';
 import MobileNav from '@/components/MobileNav';
-import AuthenticatedPortalSwitcher from '@/components/auth/AuthenticatedPortalSwitcher';
+import AccountMenuPopover from '@/components/auth/AccountMenuPopover';
 import { getDashboardStats } from '@/lib/queries';
 import { requirePortalLayout } from '@/lib/auth/session';
 
@@ -13,12 +12,20 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const profile = ctx.profile;
 
   const { pendingDriverApprovals } = await getDashboardStats();
-  const initial = (profile.full_name ?? user.email ?? 'A').trim().charAt(0).toUpperCase();
+  const fullName = profile.full_name || user.email || 'Admin';
+  const email = user.email ?? '';
 
   return (
     <div className="min-h-screen bg-[var(--color-paper)]">
       {/* Mobile top bar + drawer */}
-      <MobileNav roles={ctx.roles} />
+      <MobileNav
+        roles={ctx.roles}
+        profile={{
+          fullName,
+          email,
+          avatarUrl: profile.avatar_url ?? null,
+        }}
+      />
 
       {/* Desktop sidebar — fixed to the viewport, does not scroll with content */}
       <aside
@@ -56,32 +63,34 @@ export default async function DashboardLayout({ children }: { children: React.Re
           </Link>
         )}
 
-        {/* Spacer pushes footer down without leaving dead space above it */}
+        {/* Spacer keeps pending approvals anchored cleanly if present */}
         <div className="flex-1" />
-
-        <div className="mb-3">
-          <AuthenticatedPortalSwitcher roles={ctx.roles} currentPortal="admin" />
-        </div>
-
-        <div className="flex items-center gap-3 border-t border-[#BEC9C1]/70 pt-4">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#D6F8DF] text-sm font-bold text-[#006044]">
-            {initial}
-          </div>
-          <p className="min-w-0 flex-1 truncate text-sm font-semibold text-[#1F1B17]">
-            {profile?.full_name ?? user?.email ?? 'Preview Admin'}
-          </p>
-        </div>
-        {user && (
-          <div className="mt-3">
-            <LogoutButton />
-          </div>
-        )}
       </aside>
 
-      {/* Main content — offset by the sidebar's width on desktop, with safe mobile bottom spacing */}
-      <main className="px-3.5 py-4 pb-mobile-nav sm:px-6 md:ml-72 md:pb-8 lg:px-10 lg:py-8">
-        <div className="page-shell">{children}</div>
-      </main>
+      {/* Main content column — offset by sidebar width on desktop */}
+      <div className="md:pl-72">
+        <header className="sticky top-0 z-30 hidden h-16 items-center justify-between border-b border-[#BEC9C1]/70 bg-[#F7F1E5]/95 px-6 backdrop-blur-md md:flex lg:px-10">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006044]/20 bg-[#D6F8DF] px-3 py-1 text-[11px] font-bold text-[#006044]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#006044]" />
+              Admin Operations
+            </span>
+          </div>
+
+          <AccountMenuPopover
+            fullName={fullName}
+            email={email}
+            avatarUrl={profile.avatar_url ?? null}
+            roles={ctx.roles}
+            currentPortal="admin"
+            showNameOnDesktop
+          />
+        </header>
+
+        <main className="px-3.5 py-4 pb-mobile-nav sm:px-6 md:pb-8 lg:px-10 lg:py-8">
+          <div className="page-shell">{children}</div>
+        </main>
+      </div>
     </div>
   );
 }

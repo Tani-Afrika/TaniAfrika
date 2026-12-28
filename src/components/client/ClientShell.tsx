@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
-import LogoutButton from '@/components/LogoutButton';
-import AuthenticatedPortalSwitcher from '@/components/auth/AuthenticatedPortalSwitcher';
+import AccountMenuPopover from '@/components/auth/AccountMenuPopover';
 import type { AppRole } from '@/lib/auth/roles';
 import { ClientIcon, type ClientIconName } from './ClientIcons';
 
@@ -21,24 +20,17 @@ export default function ClientShell({
   children,
   fullName,
   email,
+  avatarUrl,
   roles = [],
 }: {
   children: React.ReactNode;
   fullName: string;
   email: string;
+  avatarUrl?: string | null;
   roles?: readonly AppRole[];
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-
-  const initials =
-    fullName
-      .split(' ')
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0])
-      .join('')
-      .toUpperCase() || 'TA';
 
   const firstName = fullName.split(' ')[0] || 'there';
 
@@ -89,34 +81,6 @@ export default function ClientShell({
           );
         })}
       </nav>
-
-      <div className="mx-4 mb-2">
-        <AuthenticatedPortalSwitcher
-          roles={roles}
-          currentPortal="client"
-          onNavigate={() => setOpen(false)}
-        />
-      </div>
-
-      <div className="m-4 overflow-hidden rounded-2xl border border-[#BEC9C1]/80 bg-[#FDF8F0]">
-        <Link
-          href="/client/profile"
-          onClick={() => setOpen(false)}
-          className="flex items-center gap-3 border-b border-[#EAE1DA] p-3.5 transition hover:bg-white"
-        >
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#D6F8DF] text-xs font-bold text-[#006044]">
-            {initials}
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-[#1F1B17]">{fullName}</p>
-            <p className="truncate text-xs text-[#7A9080]">{email}</p>
-          </div>
-        </Link>
-
-        <div className="px-4 py-1.5 [&_button]:flex [&_button]:w-full [&_button]:items-center [&_button]:justify-start [&_button]:gap-2.5 [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-0 [&_button]:py-2.5 [&_button]:text-xs [&_button]:font-semibold [&_button]:text-[#3F4943] hover:[&_button]:text-[#006044]">
-          <LogoutButton />
-        </div>
-      </div>
     </div>
   );
 
@@ -175,6 +139,15 @@ export default function ClientShell({
               >
                 <ClientIcon name="bell" className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
               </Link>
+              <AccountMenuPopover
+                fullName={fullName}
+                email={email}
+                avatarUrl={avatarUrl}
+                roles={roles}
+                currentPortal="client"
+                profileHref="/client/profile"
+                profileLabel="Profile & Account"
+              />
             </div>
           </div>
         </header>

@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
-import LogoutButton from '@/components/LogoutButton';
-import AuthenticatedPortalSwitcher from '@/components/auth/AuthenticatedPortalSwitcher';
+import AccountMenuPopover from '@/components/auth/AccountMenuPopover';
 import type { AppRole } from '@/lib/auth/roles';
 import {
   BellIcon,
@@ -39,17 +38,6 @@ type DriverShellProps = {
     avatarUrl?: string | null;
   };
 };
-
-function initials(name: string) {
-  return (
-    name
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase())
-      .join('') || 'DR'
-  );
-}
 
 export default function DriverShell({ children, roles = [], profile }: DriverShellProps) {
   const pathname = usePathname();
@@ -99,32 +87,6 @@ export default function DriverShell({ children, roles = [], profile }: DriverShe
           );
         })}
       </nav>
-
-      <div className="space-y-3 p-4">
-        <AuthenticatedPortalSwitcher
-          roles={roles}
-          currentPortal="driver"
-          onNavigate={() => setMobileOpen(false)}
-        />
-        <div className="overflow-hidden rounded-2xl border border-[#BEC9C1] bg-white shadow-sm">
-          <Link href="/driver/profile" className="flex items-center gap-3 border-b border-[#BEC9C1]/60 px-4 py-3.5 transition hover:bg-[#D6F8DF]/40">
-            <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-[#006044]/25 bg-[#D6F8DF] font-bold text-[#006044] shadow-2xs">
-              {profile.avatarUrl ? (
-                <img src={profile.avatarUrl} alt="" className="h-full w-full object-cover" />
-              ) : (
-                initials(profile.fullName)
-              )}
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-bold text-[#014D36]">{profile.fullName}</span>
-              <span className="block truncate text-xs text-[#3F4943]">{profile.email}</span>
-            </span>
-          </Link>
-          <div className="px-4 py-2 [&_button]:w-full [&_button]:justify-start [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-0 [&_button]:py-1.5 [&_button]:text-xs [&_button]:font-semibold [&_button]:text-[#3F4943] [&_button]:shadow-none hover:[&_button]:text-[#006044]">
-            <LogoutButton />
-          </div>
-        </div>
-      </div>
     </div>
   );
 
@@ -207,19 +169,15 @@ export default function DriverShell({ children, roles = [], profile }: DriverShe
               <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full bg-[#D4A244] ring-1.5 ring-white" />
             </button>
 
-            <Link
-              href="/driver/profile"
-              className="flex items-center gap-1.5 rounded-lg border border-[#BEC9C1] bg-white p-1 transition hover:border-[#006044]/40"
-              aria-label="Go to driver profile"
-            >
-              <span className="grid h-6.5 w-6.5 shrink-0 place-items-center overflow-hidden rounded-md bg-[#D6F8DF] text-[11px] font-bold text-[#006044]">
-                {profile.avatarUrl ? (
-                  <img src={profile.avatarUrl} alt="" className="h-full w-full object-cover" />
-                ) : (
-                  initials(profile.fullName)
-                )}
-              </span>
-            </Link>
+            <AccountMenuPopover
+              fullName={profile.fullName}
+              email={profile.email}
+              avatarUrl={profile.avatarUrl}
+              roles={roles}
+              currentPortal="driver"
+              profileHref="/driver/profile"
+              profileLabel="Account & Vehicle"
+            />
           </div>
         </header>
 
