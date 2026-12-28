@@ -96,35 +96,35 @@ export default async function ClientHomePage() {
 
   const stats: Array<{ label: string; value: number; note: string; icon: ClientIconName }> = [
     { label: 'Total moves', value: total, note: 'All time', icon: 'package' },
-    { label: 'In transit', value: inTransit, note: 'Active now', icon: 'truck' },
+    { label: 'In transit', value: inTransit, note: 'Active', icon: 'truck' },
     { label: 'Delivered', value: delivered, note: 'Completed', icon: 'check' },
-    { label: 'Open for bids', value: pending, note: 'Awaiting selection', icon: 'clock' },
+    { label: 'Open bids', value: pending, note: 'Pending', icon: 'clock' },
   ];
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-6">
+    <div className="mx-auto max-w-[1440px] space-y-4 sm:space-y-6">
       {/* Figma "Where are you moving?" Quick Start Card */}
-      <section className="rounded-2xl border border-[#006044]/20 bg-white p-5 shadow-xs sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <section className="rounded-2xl border border-[#006044]/20 bg-white p-4 shadow-xs sm:p-6">
+        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-[#1F1B17]">
+            <h1 className="font-display text-xl font-bold tracking-tight text-[#1F1B17] sm:text-2xl">
               Where are you moving?
             </h1>
-            <p className="mt-1 text-sm text-[#3F4943]">
-              Start a new delivery request and compare verified driver bids in minutes.
+            <p className="mt-1 text-xs leading-5 text-[#3F4943] sm:text-sm">
+              Enter your route and compare verified driver bids.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
             <Link
               href="/client/orders/new"
-              className="flex min-h-12 items-center gap-3 rounded-full border border-[#BEC9C1] bg-[#FDF8F0] px-5 py-2.5 text-sm font-medium text-[#3F4943] transition hover:border-[#006044] sm:min-w-[260px]"
+              className="native-press flex min-h-11 items-center gap-2 rounded-full border border-[#BEC9C1] bg-[#FDF8F0] px-3.5 py-2 text-xs font-medium text-[#3F4943] transition hover:border-[#006044] sm:min-h-12 sm:min-w-[260px] sm:gap-3 sm:px-5 sm:text-sm"
             >
-              <ClientIcon name="pin" className="h-4 w-4 text-[#006044]" />
-              <span>Where to...</span>
+              <ClientIcon name="pin" className="h-4 w-4 shrink-0 text-[#006044]" />
+              <span className="truncate">Where to...</span>
             </Link>
             <Link
               href="/client/orders/new"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#006044] px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-[#014D36]"
+              className="native-press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[#006044] px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-[#014D36] sm:min-h-12 sm:px-6 sm:text-sm"
             >
               Get Started →
             </Link>
@@ -133,48 +133,48 @@ export default async function ClientHomePage() {
       </section>
 
       {/* KPI Cards */}
-      <section className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <section className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4">
         {stats.map((item) => (
           <article
             key={item.label}
-            className="flex items-center gap-4 rounded-2xl border border-[#006044]/15 bg-white p-4 shadow-2xs sm:p-5"
+            className="flex items-center gap-3 rounded-2xl border border-[#006044]/15 bg-white p-3.5 shadow-2xs sm:gap-4 sm:p-5"
           >
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#D6F8DF] text-[#006044]">
-              <ClientIcon name={item.icon} className="h-6 w-6" />
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#D6F8DF] text-[#006044] sm:h-12 sm:w-12">
+              <ClientIcon name={item.icon} className="h-5 w-5 sm:h-6 sm:w-6" />
             </span>
-            <div>
-              <p className="font-display text-2xl font-bold text-[#1F1B17]">{item.value}</p>
-              <p className="text-xs font-semibold text-[#2A2A28]">{item.label}</p>
-              <p className="text-[11px] text-[#7A9080]">{item.note}</p>
+            <div className="min-w-0">
+              <p className="font-display text-xl font-bold tabular-nums text-[#1F1B17] sm:text-2xl">{item.value}</p>
+              <p className="truncate text-xs font-semibold text-[#2A2A28]">{item.label}</p>
+              <p className="hidden truncate text-[11px] text-[#7A9080] sm:block">{item.note}</p>
             </div>
           </article>
         ))}
       </section>
 
       {/* Recent Bookings + Live Route Tracking */}
-      <section className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
+      <section className="grid gap-4 sm:gap-6 xl:grid-cols-[1.05fr_0.95fr]">
         <article className="overflow-hidden rounded-2xl border border-[#006044]/18 bg-white shadow-xs">
-          <div className="flex items-center justify-between border-b border-[#EAE1DA] px-5 py-4">
-            <h2 className="font-display text-lg font-bold text-[#1F1B17]">Recent bookings</h2>
-            <Link href="/client/orders" className="text-sm font-semibold text-[#006044] hover:underline">
+          <div className="flex items-center justify-between border-b border-[#EAE1DA] px-4 py-3.5 sm:px-5 sm:py-4">
+            <h2 className="font-display text-base font-bold text-[#1F1B17] sm:text-lg">Recent bookings</h2>
+            <Link href="/client/orders" className="text-xs font-semibold text-[#006044] hover:underline sm:text-sm">
               See all
             </Link>
           </div>
 
           {error ? (
-            <p className="p-6 text-sm text-[#BA1A1A]">Could not load your orders. Please refresh.</p>
+            <p className="p-5 text-xs text-[#BA1A1A] sm:p-6 sm:text-sm">Could not load orders. Please refresh.</p>
           ) : null}
 
           {!error && recentOrders.length === 0 ? (
-            <div className="p-10 text-center">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#D6F8DF] text-[#006044]">
-                <ClientIcon name="package" className="h-7 w-7" />
+            <div className="p-7 text-center sm:p-10">
+              <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#D6F8DF] text-[#006044] sm:h-14 sm:w-14">
+                <ClientIcon name="package" className="h-6 w-6 sm:h-7 sm:w-7" />
               </span>
-              <h3 className="mt-4 font-display font-bold text-[#1F1B17]">No bookings yet</h3>
-              <p className="mt-1 text-sm text-[#3F4943]">Post your first move or parcel request to receive driver bids.</p>
+              <h3 className="mt-3 font-display text-base font-bold text-[#1F1B17] sm:mt-4 sm:text-lg">No bookings yet</h3>
+              <p className="mt-1 text-xs text-[#3F4943] sm:text-sm">Post a move to receive driver bids.</p>
               <Link
                 href="/client/orders/new"
-                className="mt-5 inline-flex rounded-full bg-[#006044] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#014D36]"
+                className="native-press mt-4 inline-flex rounded-full bg-[#006044] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#014D36] sm:mt-5"
               >
                 Book a move →
               </Link>
@@ -187,7 +187,7 @@ export default async function ClientHomePage() {
                   <Link
                     key={order.id}
                     href={`/client/orders/${order.id}`}
-                    className="flex items-center justify-between gap-3 px-5 py-4 transition hover:bg-[#FDF8F0]"
+                    className="native-press flex items-center justify-between gap-3 px-4 py-3.5 transition hover:bg-[#FDF8F0] sm:px-5 sm:py-4"
                   >
                     <div className="flex min-w-0 items-center gap-3.5">
                       <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${style.iconBg} ${style.iconText}`}>
@@ -215,10 +215,10 @@ export default async function ClientHomePage() {
           )}
         </article>
 
-        <article className="overflow-hidden rounded-2xl border border-[#006044]/18 bg-white p-5 shadow-xs">
+        <article className="overflow-hidden rounded-2xl border border-[#006044]/18 bg-white p-4 shadow-xs sm:p-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold text-[#1F1B17]">Track your delivery</h2>
-            <Link href="/client/orders" className="text-sm font-semibold text-[#006044] hover:underline">
+            <h2 className="font-display text-base font-bold text-[#1F1B17] sm:text-lg">Track delivery</h2>
+            <Link href="/client/orders" className="text-xs font-semibold text-[#006044] hover:underline sm:text-sm">
               All trips
             </Link>
           </div>
@@ -250,19 +250,19 @@ export default async function ClientHomePage() {
 
               <Link
                 href={`/client/orders/${trackOrder.id}`}
-                className="mt-4 flex w-full items-center justify-center rounded-full bg-[#006044] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#014D36]"
+                className="native-press mt-4 flex w-full items-center justify-center rounded-full bg-[#006044] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#014D36] sm:py-3 sm:text-sm"
               >
                 View order details →
               </Link>
             </>
           ) : (
-            <div className="grid min-h-[280px] place-items-center text-center">
+            <div className="grid min-h-[200px] place-items-center text-center sm:min-h-[280px]">
               <div>
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#D6F8DF] text-[#006044]">
-                  <ClientIcon name="truck" className="h-7 w-7" />
+                <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#D6F8DF] text-[#006044] sm:h-14 sm:w-14">
+                  <ClientIcon name="truck" className="h-6 w-6 sm:h-7 sm:w-7" />
                 </span>
-                <h3 className="mt-4 font-display font-bold text-[#1F1B17]">No delivery to track</h3>
-                <p className="mt-1 text-sm text-[#3F4943]">Create a booking to see live tracking here.</p>
+                <h3 className="mt-3 font-display text-base font-bold text-[#1F1B17] sm:mt-4 sm:text-lg">No active delivery</h3>
+                <p className="mt-1 text-xs text-[#3F4943] sm:text-sm">Create a booking to track it live.</p>
               </div>
             </div>
           )}
@@ -270,19 +270,19 @@ export default async function ClientHomePage() {
       </section>
 
       {/* Figma 4-Step Guide Bento Grid */}
-      <section className="rounded-2xl border border-[#BEC9C1]/80 bg-white p-5 shadow-2xs sm:p-6">
-        <h2 className="font-display text-lg font-bold text-[#1F1B17]">How TaniAfrika works</h2>
-        <div className="mt-4 grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="rounded-2xl border border-[#BEC9C1]/80 bg-white p-4 shadow-2xs sm:p-6">
+        <h2 className="font-display text-base font-bold text-[#1F1B17] sm:text-lg">How TaniAfrika works</h2>
+        <div className="mt-3 grid gap-2.5 sm:mt-4 sm:grid-cols-2 sm:gap-3.5 xl:grid-cols-4">
           {[
-            { title: '1. Tell us where', desc: 'Place pickup and drop-off pins on the map.', href: '/client/orders/new', icon: 'pin' as ClientIconName },
-            { title: '2. Choose truck', desc: 'Pick the right vehicle size for your load.', href: '/client/orders/new', icon: 'truck' as ClientIconName },
-            { title: '3. Compare bids', desc: 'Select a verified driver by price & rating.', href: '/client/orders', icon: 'check' as ClientIconName },
-            { title: '4. Contact support', desc: 'Need help? Message our team anytime.', href: '/client/messages', icon: 'support' as ClientIconName },
+            { title: '1. Pin route', desc: 'Set pickup and drop-off pins.', href: '/client/orders/new', icon: 'pin' as ClientIconName },
+            { title: '2. Pick vehicle', desc: 'Match the truck to your load.', href: '/client/orders/new', icon: 'truck' as ClientIconName },
+            { title: '3. Compare bids', desc: 'Choose by price and rating.', href: '/client/orders', icon: 'check' as ClientIconName },
+            { title: '4. Message driver', desc: 'Coordinate pickup in-app.', href: '/client/messages', icon: 'support' as ClientIconName },
           ].map((step) => (
             <Link
               key={step.title}
               href={step.href}
-              className="group flex items-start gap-3.5 rounded-xl border border-[#BEC9C1]/70 bg-[#FDF8F0] p-4 transition hover:border-[#006044] hover:bg-white"
+              className="native-press group flex items-start gap-3 rounded-xl border border-[#BEC9C1]/70 bg-[#FDF8F0] p-3.5 transition hover:border-[#006044] hover:bg-white sm:gap-3.5 sm:p-4"
             >
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#EAE1DA] text-[#006044] transition group-hover:bg-[#D6F8DF]">
                 <ClientIcon name={step.icon} className="h-5 w-5" />

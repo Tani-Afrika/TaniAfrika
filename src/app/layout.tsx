@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, Inter } from 'next/font/google';
 import './globals.css';
 
@@ -17,6 +17,18 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'TaniAfrika — Move anything, anywhere',
   description: 'TaniAfrika moving and delivery marketplace across Kenya.',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'TaniAfrika',
+  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#006044',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

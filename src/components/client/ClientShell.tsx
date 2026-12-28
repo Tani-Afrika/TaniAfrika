@@ -121,7 +121,7 @@ export default function ClientShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F1E5] pb-mobile-nav text-[#1F1B17] lg:pb-0">
+    <div className="min-h-dvh bg-[#F7F1E5] pb-mobile-nav text-[#1F1B17] lg:pb-0">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[284px] lg:block">
         {sidebar}
       </aside>
@@ -141,45 +141,45 @@ export default function ClientShell({
 
       <div className="lg:pl-[284px]">
         <header className="sticky top-0 z-30 border-b border-[#BEC9C1]/60 bg-[#F7F1E5]/95 backdrop-blur-md">
-          <div className="flex h-20 items-center justify-between gap-4 px-4 sm:px-8">
-            <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-14 items-center justify-between gap-3 px-3.5 sm:h-20 sm:gap-4 sm:px-8">
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
               <button
                 onClick={() => setOpen(true)}
-                className="grid h-10 w-10 place-items-center rounded-xl border border-[#BEC9C1] bg-white text-[#1F1B17] shadow-2xs lg:hidden"
+                className="native-press grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#BEC9C1] bg-white text-[#1F1B17] shadow-2xs sm:h-10 sm:w-10 lg:hidden"
                 aria-label="Open navigation"
               >
-                <ClientIcon name="menu" className="h-5 w-5" />
+                <ClientIcon name="menu" className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
               </button>
               <div className="min-w-0">
-                <p className="truncate font-display text-xl font-bold tracking-tight text-[#006044]">
+                <p className="truncate font-display text-base font-bold tracking-tight text-[#006044] sm:text-xl">
                   Karibu, {firstName}
                 </p>
-                <p className="truncate text-xs text-[#3F4943]">
+                <p className="hidden truncate text-xs text-[#3F4943] sm:block">
                   Ready for your next move?
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3">
               <Link
                 href="/client/orders/new"
-                className="hidden items-center gap-2 rounded-full bg-[#006044] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#014D36] sm:inline-flex"
+                className="native-press hidden items-center gap-2 rounded-full bg-[#006044] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#014D36] sm:inline-flex"
               >
                 <ClientIcon name="plus" className="h-4 w-4" />
                 Book a move
               </Link>
               <Link
                 href="/client/messages"
-                className="relative grid h-10 w-10 place-items-center rounded-full border border-[#BEC9C1] bg-white text-[#1F1B17] shadow-2xs transition hover:border-[#006044]/40"
+                className="native-press relative grid h-9 w-9 place-items-center rounded-full border border-[#BEC9C1] bg-white text-[#1F1B17] shadow-2xs transition hover:border-[#006044]/40 sm:h-10 sm:w-10"
                 aria-label="Messages & notifications"
               >
-                <ClientIcon name="bell" className="h-5 w-5" />
+                <ClientIcon name="bell" className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
               </Link>
             </div>
           </div>
         </header>
 
-        <main className="px-4 py-6 sm:px-8">{children}</main>
+        <main className="px-3.5 py-4 sm:px-8 sm:py-6">{children}</main>
       </div>
 
       {/* Figma BottomNavBar for Mobile (Mint active tab + 2px top green bar) */}
@@ -193,7 +193,7 @@ export default function ClientShell({
             <Link
               key={tab.href}
               href={tab.href}
-              className={`flex flex-col items-center justify-center border-t-2 py-2.5 text-[11px] font-semibold transition ${
+              className={`native-press flex flex-col items-center justify-center border-t-2 py-2 text-[10px] font-semibold transition sm:py-2.5 sm:text-[11px] ${
                 active
                   ? 'border-[#006044] bg-[#D6F8DF] text-[#006044]'
                   : 'border-transparent text-[#3F4943] hover:text-[#006044]'

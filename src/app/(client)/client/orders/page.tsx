@@ -20,21 +20,21 @@ export default async function ClientOrdersPage() {
   const orders = (data ?? []) as ClientOrderRow[];
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div className="mx-auto max-w-[1440px] space-y-4 sm:space-y-6">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end sm:gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#006044]">Your Bookings</p>
-          <h1 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-[#1F1B17]">
+          <p className="hidden text-xs font-bold uppercase tracking-[0.18em] text-[#006044] sm:block">Your Bookings</p>
+          <h1 className="font-display text-xl font-bold tracking-tight text-[#1F1B17] sm:mt-1.5 sm:text-3xl">
             My trips &amp; orders
           </h1>
-          <p className="mt-1 text-sm text-[#3F4943]">
-            Review bids, track active drivers, and view completed deliveries.
+          <p className="mt-0.5 text-xs text-[#3F4943] sm:mt-1 sm:text-sm">
+            Bids, active trips, and past deliveries.
           </p>
         </div>
 
         <Link
           href="/client/orders/new"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#006044] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#014D36]"
+          className="native-press inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#006044] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#014D36] sm:text-sm"
         >
           <ClientIcon name="plus" className="h-4 w-4" /> Book a move
         </Link>

@@ -93,38 +93,38 @@ export default async function ClientMessagesPage() {
   }
 
   return (
-    <div className="mx-auto max-w-[1200px] space-y-6">
+    <div className="mx-auto max-w-[1200px] space-y-4 sm:space-y-6">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#006044]">Communication</p>
-        <h1 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-[#1F1B17]">Messages</h1>
-        <p className="mt-1 text-sm text-[#3F4943]">Driver bid threads and delivery coordination.</p>
+        <p className="hidden text-xs font-bold uppercase tracking-[0.18em] text-[#006044] sm:block">Communication</p>
+        <h1 className="font-display text-xl font-bold tracking-tight text-[#1F1B17] sm:mt-1.5 sm:text-3xl">Messages</h1>
+        <p className="mt-0.5 text-xs text-[#3F4943] sm:mt-1 sm:text-sm">Driver bid and delivery threads.</p>
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-[#006044]/18 bg-white shadow-xs">
-        <div className="border-b border-[#EAE1DA] bg-[#FDF8F0] px-5 py-4">
+        <div className="border-b border-[#EAE1DA] bg-[#FDF8F0] px-4 py-3 sm:px-5 sm:py-4">
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#006044] text-white">
-              <ClientIcon name="support" className="h-5 w-5" />
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#006044] text-white sm:h-10 sm:w-10">
+              <ClientIcon name="support" className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
             </span>
             <div>
-              <p className="text-sm font-bold text-[#1F1B17]">TaniAfrika Bid &amp; Delivery Threads</p>
-              <p className="text-xs text-[#3F4943]">Open any order conversation below to reply directly to a driver.</p>
+              <p className="text-xs font-bold text-[#1F1B17] sm:text-sm">TaniAfrika Bid &amp; Delivery Threads</p>
+              <p className="text-[11px] text-[#3F4943] sm:text-xs">Tap any thread to reply on the order page.</p>
             </div>
           </div>
         </div>
 
         {threads.length === 0 ? (
-          <div className="p-12 text-center">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#D6F8DF] text-[#006044]">
-              <ClientIcon name="message" className="h-7 w-7" />
+          <div className="p-8 text-center sm:p-12">
+            <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#D6F8DF] text-[#006044] sm:h-14 sm:w-14">
+              <ClientIcon name="message" className="h-6 w-6 sm:h-7 sm:w-7" />
             </span>
-            <h2 className="mt-4 font-display text-lg font-bold text-[#1F1B17]">No conversations yet</h2>
-            <p className="mt-1 text-sm text-[#3F4943]">
-              When drivers bid on your deliveries, you can message them from your order page.
+            <h2 className="mt-3 font-display text-base font-bold text-[#1F1B17] sm:mt-4 sm:text-lg">No conversations yet</h2>
+            <p className="mt-1 text-xs text-[#3F4943] sm:text-sm">
+              Message drivers directly from your order once bids arrive.
             </p>
             <Link
               href="/client/orders"
-              className="mt-5 inline-flex rounded-full bg-[#006044] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#014D36]"
+              className="native-press mt-4 inline-flex rounded-full bg-[#006044] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#014D36] sm:mt-5"
             >
               View my orders
             </Link>
@@ -135,7 +135,7 @@ export default async function ClientMessagesPage() {
               <Link
                 key={thread.bidId}
                 href={`/client/orders/${thread.orderId}`}
-                className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-[#FDF8F0]"
+                className="native-press flex items-center justify-between gap-3 px-4 py-3.5 transition hover:bg-[#FDF8F0] sm:gap-4 sm:px-5 sm:py-4"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#D6F8DF] text-[#006044]">

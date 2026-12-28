@@ -48,25 +48,25 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
   return (
     <div className="mx-auto max-w-[1500px]">
       <OrderLiveRefresh orderId={order.id} />
-      <header className="mb-6 flex items-center gap-4 sm:mb-8">
+      <header className="mb-4 flex items-center gap-3 sm:mb-8 sm:gap-4">
         <Link
           href="/client/orders"
           aria-label="Back to orders"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#BEC9C1] bg-white text-xl text-[#1F1B17] shadow-sm transition hover:border-[#006044] hover:text-[#006044]"
+          className="native-press grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#BEC9C1] bg-white text-lg text-[#1F1B17] shadow-sm transition hover:border-[#006044] hover:text-[#006044] sm:h-11 sm:w-11 sm:text-xl"
         >
           {String.fromCharCode(8592)}
         </Link>
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">TaniAfrika delivery</p>
-          <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#1F1B17] sm:text-4xl">
+          <p className="hidden text-xs font-bold uppercase tracking-[0.16em] text-[#006044] sm:block">TaniAfrika delivery</p>
+          <h1 className="font-display text-xl font-extrabold tracking-tight text-[#1F1B17] sm:mt-1 sm:text-3xl lg:text-4xl">
             {isAssigned ? 'Track Order' : 'Compare Bids & Track'}
           </h1>
         </div>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(440px,1.08fr)] lg:items-start">
-        <div className="space-y-6">
-          <section className="rounded-[24px] border border-[#BEC9C1] bg-white p-5 shadow-sm sm:p-6">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(440px,1.08fr)] lg:items-start">
+        <div className="space-y-4 sm:space-y-6">
+          <section className="rounded-[20px] border border-[#BEC9C1] bg-white p-4 shadow-sm sm:rounded-[24px] sm:p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">{orderLabel}</p>

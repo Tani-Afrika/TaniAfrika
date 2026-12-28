@@ -137,7 +137,7 @@ export default function DriverShell({ children, roles = [], profile }: DriverShe
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F1E5] text-[#1F1B17] pb-mobile-nav lg:pb-0">
+    <div className="min-h-dvh bg-[#F7F1E5] text-[#1F1B17] pb-mobile-nav lg:pb-0">
       {/* Desktop Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[286px] border-r border-[#BEC9C1] bg-[#F7F1E5] lg:block">
         {sidebar}

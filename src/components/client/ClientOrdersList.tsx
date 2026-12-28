@@ -73,14 +73,14 @@ export default function ClientOrdersList({ orders }: { orders: ClientOrderRow[] 
 
   return (
     <div className="rounded-2xl border border-[#006044]/18 bg-white shadow-xs">
-      <div className="flex flex-col gap-3 border-b border-[#EAE1DA] p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-col gap-3 border-b border-[#EAE1DA] p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div className="flex gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {FILTER_TABS.map((item) => (
             <button
               key={item.key}
               type="button"
               onClick={() => setTab(item.key)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`native-press shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 tab === item.key
                   ? 'bg-[#006044] text-white'
                   : 'bg-[#F7F1E5] text-[#3F4943] hover:bg-[#EAE1DA]'
@@ -123,7 +123,7 @@ export default function ClientOrdersList({ orders }: { orders: ClientOrderRow[] 
             <Link
               key={order.id}
               href={`/client/orders/${order.id}`}
-              className="grid gap-4 px-5 py-4 transition hover:bg-[#FDF8F0] sm:grid-cols-[minmax(0,1.25fr)_minmax(220px,0.85fr)_auto] sm:items-center sm:px-6"
+              className="native-press grid gap-3 px-4 py-3.5 transition hover:bg-[#FDF8F0] sm:grid-cols-[minmax(0,1.25fr)_minmax(220px,0.85fr)_auto] sm:items-center sm:gap-4 sm:px-6 sm:py-4"
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">

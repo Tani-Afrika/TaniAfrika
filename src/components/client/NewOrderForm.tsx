@@ -292,11 +292,11 @@ function NewOrderFormInner() {
 
       {/* STEP 1: Keep mounted so placed Leaflet pins persist when advancing between steps */}
       <div className={step === 1 ? 'grid gap-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(420px,1.12fr)] lg:items-start' : 'hidden'}>
-        <section className="rounded-[24px] border border-[#BEC9C1] bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-6">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">1 of 4 · Route</p>
-          <h2 className="mt-2 font-display text-2xl font-bold text-[#1F1B17]">Pickup &amp; Drop-off</h2>
-          <p className="mt-1.5 text-sm leading-6 text-[#3F4943]">
-            Enter both addresses and place exact pins on the maps so nearby drivers can calculate distance accurately.
+        <section className="rounded-[20px] border border-[#BEC9C1] bg-white p-4 shadow-sm sm:rounded-[24px] sm:p-6 lg:sticky lg:top-6">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#006044] sm:text-xs">1 of 4 · Route</p>
+          <h2 className="mt-1.5 font-display text-lg font-bold text-[#1F1B17] sm:mt-2 sm:text-2xl">Pickup &amp; Drop-off</h2>
+          <p className="mt-1 text-xs leading-5 text-[#3F4943] sm:mt-1.5 sm:text-sm sm:leading-6">
+            Add both addresses and drop pins so drivers quote accurately.
           </p>
 
           <div className="mt-6 space-y-5">
@@ -399,11 +399,11 @@ function NewOrderFormInner() {
 
       {/* STEP 2: Pick type of car */}
       {step === 2 ? (
-        <section className="rounded-[24px] border border-[#BEC9C1] bg-white p-5 shadow-sm sm:p-6">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">2 of 4 · Vehicle</p>
-          <h2 className="mt-2 font-display text-2xl font-bold text-[#1F1B17]">Pick type of vehicle</h2>
-          <p className="mt-1.5 text-sm leading-6 text-[#3F4943]">
-            Choose the vehicle size that matches your load, or leave open so all suitable verified drivers can bid.
+        <section className="rounded-[20px] border border-[#BEC9C1] bg-white p-4 shadow-sm sm:rounded-[24px] sm:p-6">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#006044] sm:text-xs">2 of 4 · Vehicle</p>
+          <h2 className="mt-1.5 font-display text-lg font-bold text-[#1F1B17] sm:mt-2 sm:text-2xl">Pick type of vehicle</h2>
+          <p className="mt-1 text-xs leading-5 text-[#3F4943] sm:mt-1.5 sm:text-sm sm:leading-6">
+            Choose a vehicle size, or leave open for all suitable drivers.
           </p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -473,11 +473,11 @@ function NewOrderFormInner() {
 
       {/* STEP 3: Item Details & Handling */}
       {step === 3 ? (
-        <section className="rounded-[24px] border border-[#BEC9C1] bg-white p-5 shadow-sm sm:p-6">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">3 of 4 · Cargo details</p>
-          <h2 className="mt-2 font-display text-2xl font-bold text-[#1F1B17]">Item details & handling</h2>
-          <p className="mt-1.5 text-sm leading-6 text-[#3F4943]">
-            Select helpful load tags and describe what you are moving so drivers quote accurately with no surprises.
+        <section className="rounded-[20px] border border-[#BEC9C1] bg-white p-4 shadow-sm sm:rounded-[24px] sm:p-6">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#006044] sm:text-xs">3 of 4 · Cargo details</p>
+          <h2 className="mt-1.5 font-display text-lg font-bold text-[#1F1B17] sm:mt-2 sm:text-2xl">Item details &amp; handling</h2>
+          <p className="mt-1 text-xs leading-5 text-[#3F4943] sm:mt-1.5 sm:text-sm sm:leading-6">
+            Add tags, pickup timing, and a short description of your load.
           </p>
 
           <div className="mt-5">
@@ -601,11 +601,11 @@ function NewOrderFormInner() {
 
       {/* STEP 4: Review & Post */}
       {step === 4 ? (
-        <section className="rounded-[24px] border border-[#BEC9C1] bg-white p-5 shadow-sm sm:p-6">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">4 of 4 · Summary</p>
-          <h2 className="mt-2 font-display text-2xl font-bold text-[#1F1B17]">Review your booking request</h2>
-          <p className="mt-1.5 text-sm leading-6 text-[#3F4943]">
-            Verify route, vehicle class, and cargo details before posting to verified drivers.
+        <section className="rounded-[20px] border border-[#BEC9C1] bg-white p-4 shadow-sm sm:rounded-[24px] sm:p-6">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#006044] sm:text-xs">4 of 4 · Summary</p>
+          <h2 className="mt-1.5 font-display text-lg font-bold text-[#1F1B17] sm:mt-2 sm:text-2xl">Review your booking</h2>
+          <p className="mt-1 text-xs leading-5 text-[#3F4943] sm:mt-1.5 sm:text-sm sm:leading-6">
+            Confirm route, vehicle, and cargo details before posting.
           </p>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
