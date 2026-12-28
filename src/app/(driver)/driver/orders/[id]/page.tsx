@@ -16,7 +16,7 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
   const { id } = await params;
   const detail = await getDriverOrderDetail(id);
   if (!detail) notFound();
-  const { order, ownBid, client, history, messages, currentUserId } = detail;
+  const { order, ownBid, client, history, messages, currentUserId, canBid, vehicles } = detail;
   const assignedToMe = order.driver_id === currentUserId;
   const active = assignedToMe && ['assigned', 'driver_en_route', 'arrived', 'loading', 'picked_up', 'in_transit'].includes(order.status);
 
@@ -173,15 +173,24 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
         </div>
 
         <aside className="space-y-4 xl:sticky xl:top-[88px] xl:self-start">
-          {order.status === 'pending' && !ownBid ? (
+          {order.status === 'pending' && !ownBid && canBid ? (
             <section className="native-card rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs sm:p-5">
               <h2 className="text-base font-bold text-[#1F1B17]">Place your bid</h2>
               <p className="mt-1 text-xs text-[#3F4943]">
                 Choose a fair delivery fee and tell the customer when you can collect the parcel.
               </p>
               <div className="mt-3.5">
-                <BidForm orderId={order.id} />
+                <BidForm orderId={order.id} vehicles={vehicles} />
               </div>
+            </section>
+          ) : null}
+
+          {order.status === 'pending' && !ownBid && !canBid ? (
+            <section className="native-card rounded-2xl border border-amber-200 bg-amber-50 p-4 shadow-xs sm:p-5">
+              <h2 className="text-base font-bold text-slate-950">Waiting for approval</h2>
+              <p className="mt-1 text-xs leading-5 text-slate-600">
+                You can see this delivery. Bidding stays closed until an admin approves your driver account.
+              </p>
             </section>
           ) : null}
 
@@ -193,6 +202,11 @@ export default async function DriverOrderDetailPage({ params }: { params: Promis
               <p className="mt-1.5 font-display text-2xl font-extrabold text-[#1F1B17]">
                 {formatCurrency(Number(ownBid.amount))}
               </p>
+              {ownBid.estimated_pickup_at ? (
+                <p className="mt-1.5 text-xs text-slate-500">
+                  ETA pickup {formatDate(ownBid.estimated_pickup_at)}
+                </p>
+              ) : null}
               {ownBid.message ? (
                 <p className="mt-2 text-xs leading-5 text-[#3F4943]">{ownBid.message}</p>
               ) : null}

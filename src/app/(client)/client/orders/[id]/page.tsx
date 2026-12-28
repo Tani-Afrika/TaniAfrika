@@ -9,8 +9,15 @@ import type { VehicleType } from '@/types/supabase';
 
 import BidsList from '@/components/client/BidsList';
 import CancelOrderControl from '@/components/client/CancelOrderControl';
+import DeliveryConfirmNotice from '@/components/client/DeliveryConfirmNotice';
+import DisputeControl from '@/components/client/DisputeControl';
+import OrderLiveRefresh from '@/components/client/OrderLiveRefresh';
+import OrderReceipt from '@/components/client/OrderReceipt';
+import PaymentHoldPanel from '@/components/client/PaymentHoldPanel';
 import OrderStatusTimeline from '@/components/client/OrderStatusTimeline';
 import OrderTrackingMap from '@/components/client/OrderTrackingMap';
+import ReviewForm from '@/components/client/ReviewForm';
+import TripStatusLine from '@/components/client/TripStatusLine';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,12 +37,17 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
   const detail = await getClientOrderDetail(id);
   if (!detail) notFound();
 
-  const { order, bids, history, driver, driverLocation } = detail;
+  const { order, orderNumber, bids, history, driver, driverLocation, paymentHold, mpesaPaymentsEnabled, review } =
+    detail;
   const isAssigned = Boolean(order.driver_id);
   const canCancel = CANCELLABLE_STATUSES.has(order.status);
+  const isPostTrip = order.status === 'delivered' || order.status === 'completed' || order.status === 'disputed';
+  const canRate = order.status === 'delivered' || order.status === 'completed';
+  const orderLabel = orderNumber != null ? `Order #${orderNumber}` : `Order #${order.id.slice(0, 8)}`;
 
   return (
     <div className="mx-auto max-w-[1500px]">
+      <OrderLiveRefresh orderId={order.id} />
       <header className="mb-6 flex items-center gap-4 sm:mb-8">
         <Link
           href="/client/orders"
@@ -57,15 +69,15 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
           <section className="rounded-[24px] border border-[#BEC9C1] bg-white p-5 shadow-sm sm:p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">
-                  Order #{order.id.slice(0, 8)}
-                </p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">{orderLabel}</p>
                 <p className="mt-1 text-xs text-[#7A9080]">Placed {formatDate(order.created_at)}</p>
               </div>
               <StatusBadge kind="order" status={order.status} />
             </div>
 
-            <dl className="space-y-3 text-sm">
+            <TripStatusLine status={order.status} driverName={driver?.full_name} />
+
+            <dl className="mt-4 space-y-3 text-sm">
               <div className="flex gap-3">
                 <span className="mt-0.5 text-[#006044]">{String.fromCharCode(9679)}</span>
                 <div>
@@ -108,13 +120,49 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
             ) : null}
           </section>
 
+          {order.status === 'payment_pending' ? (
+            <PaymentHoldPanel orderId={order.id} hold={paymentHold} mpesaEnabled={mpesaPaymentsEnabled} />
+          ) : null}
+
+          {order.status === 'delivered' ? <DeliveryConfirmNotice driverName={driver?.full_name ?? null} /> : null}
+
+          {isPostTrip ? (
+            <OrderReceipt
+              orderNumber={orderNumber}
+              pickupAddress={order.pickup_address}
+              dropoffAddress={order.dropoff_address}
+              hold={paymentHold}
+              driverName={driver?.full_name ?? null}
+            />
+          ) : null}
+
+          {canRate ? (
+            <ReviewForm
+              orderId={order.id}
+              existingReview={review}
+              orderCompleted={order.status === 'completed'}
+            />
+          ) : null}
+
+          {order.status === 'delivered' ? (
+            <section className="rounded-[24px] border border-[#BEC9C1] bg-white p-5 shadow-sm sm:p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">Something wrong?</p>
+              <p className="mt-2 text-sm leading-6 text-[#3F4943]">
+                Dispute only if the delivery is not what you agreed. This does not complete the trip.
+              </p>
+              <div className="mt-3">
+                <DisputeControl orderId={order.id} />
+              </div>
+            </section>
+          ) : null}
+
           {isAssigned && driver ? (
             <section className="rounded-[24px] border border-[#BEC9C1] bg-white p-5 shadow-sm sm:p-6">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">Your driver</p>
               <div className="mt-3 flex items-center gap-3">
                 <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#D6F8DF] text-base font-bold text-[#006044]">
                   {driver.avatar_url ? (
-                    <img src={driver.avatar_url} alt="" className="h-full w-full object-cover" />
+                    <img src={driver.avatar_url} alt={driver.full_name} className="h-full w-full object-cover" />
                   ) : (
                     driver.full_name.slice(0, 1).toUpperCase()
                   )}
@@ -130,13 +178,18 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               {driver.phone ? (
                 <a
                   href={`tel:${driver.phone}`}
+                  aria-label={`Call ${driver.full_name} at ${driver.phone}`}
                   className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#006044]/30 bg-[#FDF8F0] px-4 py-2 text-xs font-semibold text-[#006044] transition hover:bg-[#D6F8DF]"
                 >
                   Call {driver.phone}
                 </a>
-              ) : null}
+              ) : (
+                <p className="mt-4 text-xs text-[#7A9080]">Phone number is not on file yet.</p>
+              )}
             </section>
-          ) : (
+          ) : null}
+
+          {order.status === 'pending' ? (
             <section>
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="font-display text-lg font-bold text-[#1F1B17]">Bid Comparison</h2>
@@ -146,7 +199,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               </div>
               <BidsList orderId={order.id} currentUserId={user.id} bids={bids} />
             </section>
-          )}
+          ) : null}
 
           <section className="rounded-[24px] border border-[#BEC9C1] bg-white p-5 shadow-sm sm:p-6">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">Status timeline</p>

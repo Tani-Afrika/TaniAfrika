@@ -1,10 +1,20 @@
 import Link from 'next/link';
 
 import { ClientIcon } from '@/components/client/ClientIcons';
-import { formatRelativeTime } from '@/lib/format';
 import { getAuthenticatedContext } from '@/lib/auth/session';
+import { formatRelativeTime } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
+
+type MessageThread = {
+  bidId: string;
+  orderId: string;
+  pickup: string;
+  dropoff: string;
+  driverName: string;
+  preview: string;
+  updatedAt: string;
+};
 
 export default async function ClientMessagesPage() {
   const auth = await getAuthenticatedContext();
@@ -13,38 +23,74 @@ export default async function ClientMessagesPage() {
 
   const { data: orders } = await supabase
     .from('orders')
-    .select('id, pickup_address, dropoff_address, status, updated_at')
+    .select('id, pickup_address, dropoff_address, driver_id, status')
     .eq('client_id', user.id)
     .order('updated_at', { ascending: false })
     .limit(20);
 
-  const orderIds = (orders ?? []).map((o) => o.id);
-  const { data: bids } = orderIds.length > 0
-    ? await supabase
-        .from('bids')
-        .select('id, order_id, driver_id, amount, status, updated_at')
-        .in('order_id', orderIds)
-        .order('updated_at', { ascending: false })
-    : { data: [] as Array<{ id: string; order_id: string; driver_id: string; amount: number; status: string; updated_at: string }> };
+  const orderRows = orders ?? [];
+  const orderIds = orderRows.map((order) => order.id);
+  const orderById = new Map(orderRows.map((order) => [order.id, order]));
 
-  const bidIds = (bids ?? []).map((b) => b.id);
-  const { data: messages } = bidIds.length > 0
-    ? await supabase
-        .from('bid_messages')
-        .select('id, bid_id, message, created_at')
-        .in('bid_id', bidIds)
-        .order('created_at', { ascending: false })
-    : { data: [] as Array<{ id: string; bid_id: string; message: string; created_at: string }> };
+  let threads: MessageThread[] = [];
 
-  const orderMap = new Map((orders ?? []).map((o) => [o.id, o]));
-  const latestMsgByBid = new Map<string, { message: string; created_at: string }>();
-  (messages ?? []).forEach((m) => {
-    if (!latestMsgByBid.has(m.bid_id)) {
-      latestMsgByBid.set(m.bid_id, { message: m.message, created_at: m.created_at });
+  if (orderIds.length > 0) {
+    const { data: bids } = await supabase
+      .from('bids')
+      .select('id, order_id, driver_id, message, status, updated_at, created_at')
+      .in('order_id', orderIds)
+      .in('status', ['pending', 'accepted'])
+      .order('updated_at', { ascending: false });
+
+    const bidRows = bids ?? [];
+    const bidIds = bidRows.map((bid) => bid.id);
+    const driverIds = [...new Set(bidRows.map((bid) => bid.driver_id).filter(Boolean))];
+
+    const [{ data: messages }, { data: drivers }] = await Promise.all([
+      bidIds.length > 0
+        ? supabase
+            .from('bid_messages')
+            .select('id, bid_id, message, created_at')
+            .in('bid_id', bidIds)
+            .order('created_at', { ascending: false })
+        : Promise.resolve({ data: [] as Array<{ id: string; bid_id: string; message: string; created_at: string }> }),
+      driverIds.length > 0
+        ? supabase.from('profiles_public').select('id, full_name').in('id', driverIds)
+        : Promise.resolve({ data: [] as Array<{ id: string; full_name: string }> }),
+    ]);
+
+    const latestByBid = new Map<string, { message: string; created_at: string }>();
+    for (const message of messages ?? []) {
+      if (!latestByBid.has(message.bid_id)) {
+        latestByBid.set(message.bid_id, {
+          message: message.message,
+          created_at: message.created_at,
+        });
+      }
     }
-  });
 
-  const threads = (bids ?? []).filter((b) => latestMsgByBid.has(b.id) || b.status === 'accepted');
+    const driverNameById = new Map((drivers ?? []).map((driver) => [driver.id, driver.full_name]));
+
+    threads = bidRows
+      .map((bid) => {
+        const order = orderById.get(bid.order_id);
+        if (!order) return null;
+        const latest = latestByBid.get(bid.id);
+        // Keep threads that have chat activity, an opening bid note, or an accepted driver.
+        if (!latest && !bid.message && bid.status !== 'accepted') return null;
+        return {
+          bidId: bid.id,
+          orderId: bid.order_id,
+          pickup: order.pickup_address,
+          dropoff: order.dropoff_address,
+          driverName: driverNameById.get(bid.driver_id) ?? 'Driver',
+          preview: latest?.message ?? bid.message ?? 'Driver assigned — open order to coordinate pickup',
+          updatedAt: latest?.created_at ?? bid.updated_at ?? bid.created_at,
+        } satisfies MessageThread;
+      })
+      .filter((thread): thread is MessageThread => Boolean(thread))
+      .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
+  }
 
   return (
     <div className="mx-auto max-w-[1200px] space-y-6">
@@ -85,34 +131,28 @@ export default async function ClientMessagesPage() {
           </div>
         ) : (
           <div className="divide-y divide-[#EAE1DA]">
-            {threads.map((bid) => {
-              const order = orderMap.get(bid.order_id);
-              const latest = latestMsgByBid.get(bid.id);
-              return (
-                <Link
-                  key={bid.id}
-                  href={`/client/orders/${bid.order_id}`}
-                  className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-[#FDF8F0]"
-                >
-                  <div className="flex min-w-0 items-center gap-3.5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#D6F8DF] text-[#006044]">
-                      <ClientIcon name="message" className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-[#1F1B17]">
-                        {order ? `${order.pickup_address} → ${order.dropoff_address}` : `Order #${bid.order_id.slice(0, 8)}`}
-                      </p>
-                      <p className="mt-0.5 truncate text-xs text-[#3F4943]">
-                        {latest ? latest.message : 'Driver assigned — open order to coordinate pickup'}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="shrink-0 text-xs text-[#7A9080]">
-                    {formatRelativeTime(latest?.created_at ?? bid.updated_at)}
+            {threads.map((thread) => (
+              <Link
+                key={thread.bidId}
+                href={`/client/orders/${thread.orderId}`}
+                className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-[#FDF8F0]"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#D6F8DF] text-[#006044]">
+                    <ClientIcon name="message" className="h-5 w-5" />
                   </span>
-                </Link>
-              );
-            })}
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-[#1F1B17]">
+                      {thread.driverName} · {thread.pickup} → {thread.dropoff}
+                    </p>
+                    <p className="mt-0.5 truncate text-xs text-[#3F4943]">{thread.preview}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 text-xs text-[#7A9080]">
+                  {formatRelativeTime(thread.updatedAt)}
+                </span>
+              </Link>
+            ))}
           </div>
         )}
       </div>

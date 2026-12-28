@@ -97,6 +97,7 @@ export default function ClientOrdersList({ orders }: { orders: ClientOrderRow[] 
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search route, parcel, or ID..."
+            aria-label="Search orders"
             className="w-full rounded-full border border-[#BEC9C1] bg-[#FDF8F0] py-2 pl-10 pr-4 text-sm text-[#1F1B17] outline-none transition placeholder:text-[#7A9080] focus:border-[#006044] focus:bg-white sm:w-64"
           />
         </div>

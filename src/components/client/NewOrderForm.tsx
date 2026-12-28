@@ -4,15 +4,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { Suspense, useMemo, useState, useTransition } from 'react';
 import { useSearchParams } from 'next/navigation';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  MapPin,
-  Package,
-  ShieldCheck,
-  Truck,
-} from 'lucide-react';
+import { ClientIcon } from './ClientIcons';
 
 import {
   createClientOrder,
@@ -34,8 +26,18 @@ const LocationPicker = dynamic(
   },
 );
 
+type ScheduleMode = 'asap' | 'scheduled';
 type FieldErrors = Partial<
-  Record<'pickupAddress' | 'dropoffAddress' | 'goodsDescription' | 'pickupPin' | 'dropoffPin', string>
+  Record<
+    | 'pickupAddress'
+    | 'dropoffAddress'
+    | 'goodsDescription'
+    | 'pickupPin'
+    | 'dropoffPin'
+    | 'scheduledFor'
+    | 'photo',
+    string
+  >
 >;
 
 type WizardStep = 1 | 2 | 3 | 4;
@@ -43,7 +45,7 @@ type WizardStep = 1 | 2 | 3 | 4;
 const STEPS: { id: WizardStep; title: string; subtitle: string }[] = [
   { id: 1, title: 'Pickup & Drop-off', subtitle: 'Route & map pins' },
   { id: 2, title: 'Vehicle Class', subtitle: 'Pick type of vehicle' },
-  { id: 3, title: 'Item Details', subtitle: 'Load & handling notes' },
+  { id: 3, title: 'Item Details', subtitle: 'Load, schedule & photo' },
   { id: 4, title: 'Review & Post', subtitle: 'Confirm before bidding' },
 ];
 
@@ -66,6 +68,14 @@ const LOAD_TAGS = [
   'Stairs / No Elevator',
 ];
 
+const PHOTO_ACCEPT = 'image/jpeg,image/png,image/webp';
+const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
+
+const padDatePart = (value: number) => String(value).padStart(2, '0');
+
+const localDateTimeValue = (date: Date) =>
+  `${date.getFullYear()}-${padDatePart(date.getMonth() + 1)}-${padDatePart(date.getDate())}T${padDatePart(date.getHours())}:${padDatePart(date.getMinutes())}`;
+
 export function NewOrderForm() {
   return (
     <Suspense fallback={null}>
@@ -80,9 +90,14 @@ function NewOrderFormInner() {
   const [step, setStep] = useState<WizardStep>(1);
   const [pickupAddress, setPickupAddress] = useState(searchParams.get('pickup') ?? '');
   const [dropoffAddress, setDropoffAddress] = useState(searchParams.get('dropoff') ?? '');
+  const [pickupAccessNotes, setPickupAccessNotes] = useState('');
   const [goodsDescription, setGoodsDescription] = useState(searchParams.get('goods') ?? '');
   const [vehicleTypeRequired, setVehicleTypeRequired] = useState(searchParams.get('vehicle') ?? '');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [scheduleMode, setScheduleMode] = useState<ScheduleMode>('asap');
+  const [scheduledFor, setScheduledFor] = useState('');
+  const [fragile, setFragile] = useState(false);
+  const [photo, setPhoto] = useState<File | null>(null);
   const arrivedFromQuote = Boolean(
     searchParams.get('pickup') || searchParams.get('dropoff'),
   );
@@ -91,13 +106,14 @@ function NewOrderFormInner() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const minSchedule = localDateTimeValue(new Date());
 
   const isRouteComplete = Boolean(
     pickupAddress.trim() && dropoffAddress.trim() && pickupLocation && dropoffLocation,
   );
   const isFormComplete = useMemo(
-    () => Boolean(isRouteComplete && goodsDescription.trim()),
-    [goodsDescription, isRouteComplete],
+    () => Boolean(isRouteComplete && goodsDescription.trim() && (scheduleMode === 'asap' || scheduledFor)),
+    [goodsDescription, isRouteComplete, scheduleMode, scheduledFor],
   );
 
   function validateStep(targetStep: WizardStep): FieldErrors {
@@ -109,7 +125,20 @@ function NewOrderFormInner() {
       if (!dropoffLocation) nextErrors.dropoffPin = 'Place the drop-off pin on the map.';
     }
     if (targetStep === 3 || targetStep === 4) {
-      if (!goodsDescription.trim()) nextErrors.goodsDescription = 'Describe the parcel or goods.';
+      if (!goodsDescription.trim()) nextErrors.goodsDescription = 'Describe what you are moving.';
+      if (scheduleMode === 'scheduled') {
+        if (!scheduledFor) {
+          nextErrors.scheduledFor = 'Choose a pickup date and time, or switch to as soon as possible.';
+        } else if (new Date(scheduledFor).getTime() < Date.now() - 60_000) {
+          nextErrors.scheduledFor = 'Scheduled pickup must be in the future.';
+        }
+      }
+      if (photo && !PHOTO_ACCEPT.split(',').includes(photo.type)) {
+        nextErrors.photo = 'Photos must be JPEG, PNG, or WebP.';
+      }
+      if (photo && photo.size > MAX_PHOTO_BYTES) {
+        nextErrors.photo = 'Photos must be 15 MB or smaller.';
+      }
     }
     return nextErrors;
   }
@@ -139,6 +168,22 @@ function NewOrderFormInner() {
     return `${trimmed}\n[Tags: ${selectedTags.join(', ')}]`;
   }
 
+  const handleScheduleAsap = () => {
+    setScheduleMode('asap');
+    setScheduledFor('');
+    setErrors((current) => ({ ...current, scheduledFor: undefined }));
+  };
+
+  const handleScheduleLater = () => {
+    setScheduleMode('scheduled');
+  };
+
+  const handlePhotoChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] ?? null;
+    setPhoto(file);
+    setErrors((current) => ({ ...current, photo: undefined }));
+  };
+
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setServerError(null);
@@ -148,7 +193,7 @@ function NewOrderFormInner() {
     if (Object.keys(nextErrors).length > 0 || !pickupLocation || !dropoffLocation) {
       if (nextErrors.pickupAddress || nextErrors.dropoffAddress || nextErrors.pickupPin || nextErrors.dropoffPin) {
         setStep(1);
-      } else if (nextErrors.goodsDescription) {
+      } else if (nextErrors.goodsDescription || nextErrors.scheduledFor || nextErrors.photo) {
         setStep(3);
       }
       return;
@@ -158,15 +203,18 @@ function NewOrderFormInner() {
       pickupAddress: pickupAddress.trim(),
       pickupLat: pickupLocation.lat,
       pickupLng: pickupLocation.lng,
+      pickupAccessNotes: pickupAccessNotes.trim() || null,
       dropoffAddress: dropoffAddress.trim(),
       dropoffLat: dropoffLocation.lat,
       dropoffLng: dropoffLocation.lng,
       goodsDescription: buildGoodsPayload(),
       vehicleTypeRequired: vehicleTypeRequired || null,
+      scheduledForIso: scheduleMode === 'scheduled' ? new Date(scheduledFor).toISOString() : null,
+      fragile,
     };
 
     startTransition(async () => {
-      const result = await createClientOrder(input);
+      const result = await createClientOrder(input, photo);
       if (!result.ok) setServerError(result.error);
     });
   }
@@ -209,7 +257,13 @@ function NewOrderFormInner() {
                       : 'bg-[#EAE1DA] text-[#3F4943]'
                   }`}
                 >
-                  {completed ? <Check className="h-3.5 w-3.5" /> : item.id}
+                  {completed ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} className="h-3.5 w-3.5" aria-hidden>
+                      <path d="m5 12 5 5L20 7" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  ) : (
+                    item.id
+                  )}
                 </span>
                 <span className="min-w-0 truncate text-xs font-semibold">{item.title}</span>
               </button>
@@ -240,7 +294,7 @@ function NewOrderFormInner() {
       <div className={step === 1 ? 'grid gap-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(420px,1.12fr)] lg:items-start' : 'hidden'}>
         <section className="rounded-[24px] border border-[#BEC9C1] bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-6">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">1 of 4 · Route</p>
-          <h2 className="mt-2 font-display text-2xl font-bold text-[#1F1B17]">Pickup & Drop-off</h2>
+          <h2 className="mt-2 font-display text-2xl font-bold text-[#1F1B17]">Pickup &amp; Drop-off</h2>
           <p className="mt-1.5 text-sm leading-6 text-[#3F4943]">
             Enter both addresses and place exact pins on the maps so nearby drivers can calculate distance accurately.
           </p>
@@ -249,7 +303,7 @@ function NewOrderFormInner() {
             <label className="block">
               <span className="mb-2 block text-sm font-semibold text-[#1F1B17]">Pickup address</span>
               <div className="relative">
-                <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#006044]" />
+                <ClientIcon name="pin" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#006044]" />
                 <input
                   value={pickupAddress}
                   onChange={(event) => {
@@ -267,9 +321,23 @@ function NewOrderFormInner() {
             </label>
 
             <label className="block">
+              <span className="mb-2 block text-sm font-semibold text-[#1F1B17]">
+                Landmark note <span className="font-normal text-[#7A9080]">(optional)</span>
+              </span>
+              <textarea
+                value={pickupAccessNotes}
+                onChange={(event) => setPickupAccessNotes(event.target.value)}
+                className={`${inputClassName} min-h-20 resize-y`}
+                maxLength={500}
+                placeholder="e.g. Blue gate next to the chemist, call on arrival"
+                aria-label="Pickup landmark note"
+              />
+            </label>
+
+            <label className="block">
               <span className="mb-2 block text-sm font-semibold text-[#1F1B17]">Drop-off address</span>
               <div className="relative">
-                <MapPin className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D4A244]" />
+                <ClientIcon name="pin" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D4A244]" />
                 <input
                   value={dropoffAddress}
                   onChange={(event) => {
@@ -350,7 +418,7 @@ function NewOrderFormInner() {
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="grid h-10 w-10 place-items-center rounded-[12px] bg-white text-[#006044] shadow-2xs">
-                  <Truck className="h-5 w-5" />
+                  <ClientIcon name="truck" className="h-5 w-5" />
                 </div>
                 {vehicleTypeRequired === '' ? (
                   <span className="rounded-full bg-[#006044] px-2.5 py-0.5 text-[10px] font-bold text-white">
@@ -380,7 +448,7 @@ function NewOrderFormInner() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="grid h-10 w-10 place-items-center rounded-[12px] bg-[#F7F1E5] text-[#006044]">
-                      <Truck className="h-5 w-5" />
+                      <ClientIcon name="truck" className="h-5 w-5" />
                     </div>
                     {selected ? (
                       <span className="rounded-full bg-[#006044] px-2.5 py-0.5 text-[10px] font-bold text-white">
@@ -451,6 +519,83 @@ function NewOrderFormInner() {
               <p className="mt-1.5 text-xs font-medium text-[#BA1A1A]">{errors.goodsDescription}</p>
             ) : null}
           </label>
+
+          <div className="mt-5 space-y-5">
+            <label className="flex items-start gap-3 rounded-[14px] border border-[#BEC9C1] bg-[#FDF8F0] px-4 py-3">
+              <input
+                type="checkbox"
+                checked={fragile}
+                onChange={(event) => setFragile(event.target.checked)}
+                className="mt-1 h-4 w-4 rounded border-[#BEC9C1] text-[#006044] focus:ring-[#D6F8DF]"
+              />
+              <span>
+                <span className="block text-sm font-semibold text-[#1F1B17]">Fragile items</span>
+                <span className="mt-0.5 block text-xs text-[#3F4943]">
+                  Tick this if anything can break (glass, electronics, crockery).
+                </span>
+              </span>
+            </label>
+
+            <fieldset className="space-y-3 rounded-[14px] border border-[#BEC9C1] bg-white p-4">
+              <legend className="px-1 text-sm font-semibold text-[#1F1B17]">When do you need the truck?</legend>
+              <label className="flex items-center gap-3 text-sm text-[#1F1B17]">
+                <input
+                  type="radio"
+                  name="schedule-mode"
+                  checked={scheduleMode === 'asap'}
+                  onChange={handleScheduleAsap}
+                  className="h-4 w-4 border-[#BEC9C1] text-[#006044] focus:ring-[#D6F8DF]"
+                />
+                As soon as possible
+              </label>
+              <label className="flex items-center gap-3 text-sm text-[#1F1B17]">
+                <input
+                  type="radio"
+                  name="schedule-mode"
+                  checked={scheduleMode === 'scheduled'}
+                  onChange={handleScheduleLater}
+                  className="h-4 w-4 border-[#BEC9C1] text-[#006044] focus:ring-[#D6F8DF]"
+                />
+                Schedule for later
+              </label>
+              {scheduleMode === 'scheduled' ? (
+                <label className="block pt-1">
+                  <span className="mb-2 block text-xs font-semibold text-[#3F4943]">Pickup date and time</span>
+                  <input
+                    type="datetime-local"
+                    value={scheduledFor}
+                    min={minSchedule}
+                    onChange={(event) => {
+                      setScheduledFor(event.target.value);
+                      setErrors((current) => ({ ...current, scheduledFor: undefined }));
+                    }}
+                    className={inputClassName}
+                    aria-label="Scheduled pickup date and time"
+                  />
+                  {errors.scheduledFor ? (
+                    <p className="mt-1.5 text-xs font-medium text-[#BA1A1A]">{errors.scheduledFor}</p>
+                  ) : null}
+                </label>
+              ) : null}
+            </fieldset>
+
+            <label className="block">
+              <span className="mb-2 block text-sm font-semibold text-[#1F1B17]">
+                Photo of items <span className="font-normal text-[#7A9080]">(optional)</span>
+              </span>
+              <input
+                type="file"
+                accept={PHOTO_ACCEPT}
+                onChange={handlePhotoChange}
+                className="block w-full text-sm text-[#3F4943] file:mr-3 file:rounded-full file:border-0 file:bg-[#D6F8DF] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#006044]"
+                aria-label="Photo of items to move"
+              />
+              {photo ? <p className="mt-1.5 text-xs text-[#3F4943]">{photo.name}</p> : null}
+              {errors.photo ? (
+                <p className="mt-1.5 text-xs font-medium text-[#BA1A1A]">{errors.photo}</p>
+              ) : null}
+            </label>
+          </div>
         </section>
       ) : null}
 
@@ -516,13 +661,13 @@ function NewOrderFormInner() {
               </div>
               <div className="mt-3 space-y-3 text-sm">
                 <div className="flex items-center gap-2 font-semibold text-[#1F1B17]">
-                  <Truck className="h-4 w-4 text-[#006044]" />
+                  <ClientIcon name="truck" className="h-4 w-4 text-[#006044]" />
                   {vehicleTypeRequired
                     ? VEHICLE_TYPE_LABELS[vehicleTypeRequired as keyof typeof VEHICLE_TYPE_LABELS] ?? vehicleTypeRequired
                     : 'Any suitable vehicle'}
                 </div>
                 <div className="flex items-start gap-2 text-[#3F4943]">
-                  <Package className="mt-0.5 h-4 w-4 shrink-0 text-[#006044]" />
+                  <ClientIcon name="package" className="mt-0.5 h-4 w-4 shrink-0 text-[#006044]" />
                   <p className="whitespace-pre-line text-sm text-[#1F1B17]">
                     {goodsDescription.trim() || 'No description entered yet.'}
                   </p>
@@ -544,7 +689,10 @@ function NewOrderFormInner() {
           </div>
 
           <div className="mt-5 flex items-start gap-3 rounded-[18px] border border-[#006044]/20 bg-[#D6F8DF]/50 p-4">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#006044]" />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="mt-0.5 h-5 w-5 shrink-0 text-[#006044]" aria-hidden>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="m9 12 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             <div>
               <p className="text-sm font-semibold text-[#006044]">Transparent bidding guarantee</p>
               <p className="mt-1 text-xs leading-5 text-[#3F4943]">
@@ -569,7 +717,6 @@ function NewOrderFormInner() {
                 : 'Complete the details below before posting your request.'}
           </p>
         </div>
-
         <div className="flex flex-wrap items-center gap-2.5">
           {step === 1 ? (
             <Link
@@ -584,7 +731,7 @@ function NewOrderFormInner() {
               onClick={handleBackStep}
               className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#BEC9C1] px-5 py-2.5 text-sm font-semibold text-[#1F1B17] transition hover:bg-[#F7F1E5]"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ClientIcon name="arrow" className="h-4 w-4 rotate-180" />
               Back
             </button>
           )}
@@ -596,7 +743,7 @@ function NewOrderFormInner() {
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#006044] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#014D36] sm:flex-none"
             >
               Continue
-              <ArrowRight className="h-4 w-4" />
+              <ClientIcon name="arrow" className="h-4 w-4" />
             </button>
           ) : (
             <button

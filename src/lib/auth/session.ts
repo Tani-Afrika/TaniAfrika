@@ -104,6 +104,9 @@ export async function getAuthenticatedContext(): Promise<AuthResult> {
 
   const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
 
+  const toAalLevel = (level: string | null | undefined): 'aal1' | 'aal2' | null =>
+    level === 'aal1' || level === 'aal2' ? level : null;
+
   return {
     ok: true,
     ctx: {
@@ -122,8 +125,8 @@ export async function getAuthenticatedContext(): Promise<AuthResult> {
       roles,
       primaryRole,
       aal: {
-        currentLevel: aalData?.currentLevel ?? null,
-        nextLevel: aalData?.nextLevel ?? null,
+        currentLevel: toAalLevel(aalData?.currentLevel),
+        nextLevel: toAalLevel(aalData?.nextLevel),
       },
     },
   };
