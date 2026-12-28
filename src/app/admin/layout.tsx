@@ -29,7 +29,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
       {/* Desktop sidebar — fixed to the viewport, does not scroll with content */}
       <aside
-        className="hidden md:fixed md:inset-y-0 md:left-0 md:z-40 md:flex md:w-72 md:flex-col md:overflow-y-auto md:border-r md:border-[#BEC9C1] md:bg-[#F7F1E5] md:p-6"
+        className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-72 lg:flex-col lg:overflow-y-auto lg:border-r lg:border-[#BEC9C1] lg:bg-[#F7F1E5] lg:p-6"
         style={{ boxShadow: 'var(--shadow-sidebar)' }}
       >
         <div className="mb-8 flex items-center gap-3 px-1">
@@ -68,10 +68,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
       </aside>
 
       {/* Main content column — offset by sidebar width on desktop */}
-      <div className="md:pl-72">
-        <header className="sticky top-0 z-30 hidden h-16 items-center justify-between border-b border-[#BEC9C1]/70 bg-[#F7F1E5]/95 px-6 backdrop-blur-md md:flex lg:px-10">
+      <div className="lg:pl-72">
+        <header className="sticky top-0 z-30 hidden h-16 items-center justify-between border-b border-[#BEC9C1]/70 bg-[#F7F1E5]/95 px-6 backdrop-blur-md lg:flex lg:px-10">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006044]/20 bg-[#D6F8DF] px-3 py-1 text-[11px] font-bold text-[#006044]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006044]/20 bg-[#D6F8DF] px-3 py-1 text-xs font-bold text-[#006044]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#006044]" />
               Admin Operations
             </span>
@@ -87,7 +87,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           />
         </header>
 
-        <main className="px-3.5 py-4 pb-mobile-nav sm:px-6 md:pb-8 lg:px-10 lg:py-8">
+        <main className="px-4 py-5 pb-mobile-nav sm:px-6 lg:px-10 lg:py-8 lg:pb-8">
           <div className="page-shell">{children}</div>
         </main>
       </div>

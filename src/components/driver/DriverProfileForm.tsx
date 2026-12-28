@@ -117,16 +117,16 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
 
   return (
     <div className="space-y-4">
-      {/* 1. Reliable Neighbour Light Driver Identity Banner */}
-      <section className="relative overflow-hidden rounded-[26px] border border-[#006044]/20 bg-white bg-gradient-to-br from-white via-[#FDF8F0] to-[#EAF9EE] p-5 shadow-xs">
-        <div className="pointer-events-none absolute -right-8 -top-12 h-44 w-44 rounded-full border-[14px] border-[#D6F8DF]/80" />
+      {/* 1. Bright Green-Yellow Driver Identity & Status Banner */}
+      <section className="relative overflow-hidden rounded-[22px] border border-[#1A7A5A]/25 bg-[#D8F782] bg-gradient-to-br from-[#A2EA74] via-[#D8F782] to-[#F4FA9E] p-5 shadow-xs sm:rounded-[26px] sm:p-6">
+        <div className="pointer-events-none absolute -right-8 -top-12 h-44 w-44 rounded-full border-[14px] border-white/45" />
         <div className="pointer-events-none absolute -right-4 -bottom-16 h-40 w-40 rounded-full border-[10px] border-[#006044]/10" />
 
         <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           {/* Driver identity */}
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-4">
             <div className="relative">
-              <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-[#006044]/25 bg-white text-base font-bold text-[#006044] shadow-sm">
+              <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-white bg-white text-base font-bold text-[#006044] shadow-sm">
                 {profile.avatar_url ? (
                   <img src={profile.avatar_url} alt="" className="h-full w-full object-cover" />
                 ) : (
@@ -135,7 +135,7 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
               </span>
               <label
                 htmlFor="profile_photo_input"
-                className="absolute -bottom-1 -right-1 cursor-pointer rounded-full border border-[#006044]/20 bg-[#D6F8DF] px-2 py-0.5 text-[9px] font-bold text-[#006044] shadow-sm transition hover:bg-[#006044] hover:text-white"
+                className="absolute -bottom-1 -right-1 cursor-pointer rounded-full border border-[#006044]/25 bg-white px-2 py-0.5 text-[10px] font-bold text-[#006044] shadow-sm transition hover:bg-[#006044] hover:text-white"
                 title="Change photo"
               >
                 {uploadingDocType === 'profile_photo' ? '…' : 'Edit'}
@@ -154,35 +154,35 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
             </div>
 
             <div className="min-w-0">
-              <h1 className="truncate font-display text-lg font-extrabold tracking-tight text-[#1F1B17] sm:text-xl">
+              <h1 className="truncate font-display text-lg font-extrabold tracking-tight text-[#12261C] sm:text-2xl">
                 {profile.full_name}
               </h1>
-              <p className="text-xs font-semibold text-[#006044]">
+              <p className="mt-0.5 text-xs font-semibold text-[#014D36] sm:text-sm">
                 {profile.phone ?? 'No phone recorded'}
               </p>
             </div>
           </div>
 
           {/* Status Capsule */}
-          <div className="flex flex-col gap-1 sm:items-end">
+          <div className="flex flex-col gap-1.5 sm:items-end">
             {isApproved ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006044]/20 bg-[#D6F8DF] px-3 py-1 text-xs font-bold text-[#006044] shadow-2xs">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#006044]/20 bg-white/85 px-3 py-1 text-xs font-bold text-[#006044] shadow-2xs backdrop-blur-xs">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#006044]" />
                 Approved Driver
               </span>
             ) : isRejected ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BA1A1A]/20 bg-[#FFDAD6] px-3 py-1 text-xs font-bold text-[#BA1A1A] shadow-2xs">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#BA1A1A]/20 bg-[#FFDAD6] px-3 py-1 text-xs font-bold text-[#BA1A1A] shadow-2xs">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#BA1A1A]" />
                 Action Required
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A244]/35 bg-[#FEF3C7] px-3 py-1 text-xs font-bold text-[#705100] shadow-2xs">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#D4A244]/40 bg-[#FEF3C7] px-3 py-1 text-xs font-bold text-[#705100] shadow-2xs">
                 <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#B88628]" />
                 Pending Verification
               </span>
             )}
 
-            <p className="text-[11px] font-medium text-[#3F4943]">
+            <p className="text-xs font-medium text-[#1F3A2C]">
               {isApproved
                 ? 'Active for bidding across marketplace'
                 : isRejected
@@ -193,8 +193,8 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
         </div>
 
         {/* Verification Checklist Pills */}
-        <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 border-t border-[#006044]/12 pt-3">
-          <span className="mr-1 text-[10px] font-bold uppercase tracking-wider text-[#006044]">
+        <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 border-t border-[#006044]/15 pt-3.5">
+          <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-[#014D36]">
             Checklist:
           </span>
           <ChecklistChip label="National ID" status={idStatus} />
@@ -233,18 +233,18 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
       )}
 
       {/* 2. Personal Identity & KYC Documents (Side-by-Side Row) */}
-      <section className="rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs sm:p-5">
-        <div className="mb-3 flex items-center justify-between border-b border-[#BEC9C1]/60 pb-2.5">
+      <section className="rounded-[22px] border border-[#BEC9C1] bg-white p-5 shadow-xs sm:p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#BEC9C1]/60 pb-3">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[#006044]" />
-            <h2 className="font-display text-sm font-bold text-[#1F1B17]">
+            <h2 className="font-display text-sm font-bold text-[#1F1B17] sm:text-base">
               1. Identity &amp; KYC
             </h2>
           </div>
-          <span className="text-[11px] font-semibold text-[#006044]">Encrypted Private Storage</span>
+          <span className="text-xs font-semibold text-[#006044]">Encrypted Private Storage</span>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
           <DocumentRow
             title="National ID"
             subtitle="Kenyan National ID"
@@ -265,25 +265,25 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
       </section>
 
       {/* 3. Vehicle Registration (Balanced 2-Column Layout to make form shorter) */}
-      <section className="rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs sm:p-5">
-        <div className="mb-4 flex items-center justify-between border-b border-[#BEC9C1]/60 pb-2.5">
-          <div className="flex items-center gap-2">
+      <section className="rounded-[22px] border border-[#BEC9C1] bg-white p-5 shadow-xs sm:p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#BEC9C1]/60 pb-3">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-[#006044]" />
-            <h2 className="font-display text-sm font-bold text-[#1F1B17]">
+            <h2 className="font-display text-sm font-bold text-[#1F1B17] sm:text-base">
               2. Vehicle Registration
             </h2>
             {vehicle && (
               <StatusBadge status={vehicle.is_verified ? 'verified' : 'pending'} />
             )}
           </div>
-          <span className="text-[11px] font-semibold text-[#006044]">Attached to your marketplace bids</span>
+          <span className="text-xs font-semibold text-[#006044]">Attached to your marketplace bids</span>
         </div>
 
         {/* 2-Column Form Layout: Specs on Left, Compliance Docs on Right */}
-        <form onSubmit={handleVehicleSubmit} className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+        <form onSubmit={handleVehicleSubmit} className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 lg:grid-cols-12">
           {/* Column 1: Vehicle Specifications (7 cols on desktop) */}
-          <div className="space-y-3 lg:col-span-7">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#3F4943]">
+          <div className="space-y-3.5 lg:col-span-7">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#3F4943]">
               Vehicle Specifications
             </p>
 
@@ -421,34 +421,36 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
           </div>
 
           {/* Column 2: Compliance Documents & Save (5 cols on desktop) */}
-          <div className="flex flex-col justify-between space-y-3 lg:col-span-5">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#3F4943]">
-              Verification Files
-            </p>
+          <div className="flex h-full flex-col justify-between gap-4 lg:col-span-5">
+            <div className="space-y-3.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#3F4943]">
+                Verification Files
+              </p>
 
-            <div className="space-y-2.5">
-              <VehicleFileBox
-                label="Logbook"
-                status={logbookStatus}
-                name="vehicle_logbook"
-              />
-              <VehicleFileBox
-                label="Insurance Certificate"
-                status={insuranceStatus}
-                name="vehicle_insurance"
-              />
-              <VehicleFileBox
-                label="Exterior Photo"
-                status={vehicle?.photo_url ? 'verified' : 'not_submitted'}
-                name="vehicle_photo"
-              />
+              <div className="space-y-2.5">
+                <VehicleFileBox
+                  label="Logbook"
+                  status={logbookStatus}
+                  name="vehicle_logbook"
+                />
+                <VehicleFileBox
+                  label="Insurance Certificate"
+                  status={insuranceStatus}
+                  name="vehicle_insurance"
+                />
+                <VehicleFileBox
+                  label="Exterior Photo"
+                  status={vehicle?.photo_url ? 'verified' : 'not_submitted'}
+                  name="vehicle_photo"
+                />
+              </div>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 type="submit"
                 disabled={isPending}
-                className="flex w-full cursor-pointer items-center justify-center rounded-full bg-[#006044] py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#014D36] active:scale-[0.98] disabled:opacity-50"
+                className="flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#006044] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#014D36] active:scale-[0.98] disabled:opacity-50"
               >
                 {isPending ? 'Saving Vehicle...' : 'Save Vehicle Info →'}
               </button>
@@ -467,7 +469,7 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
 function StatusBadge({ status }: { status: string }) {
   if (status === 'verified') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#D6F8DF] px-2.5 py-0.5 text-[10px] font-bold text-[#006044]">
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#D6F8DF] px-2.5 py-0.5 text-xs font-bold text-[#006044]">
         <CheckIcon className="h-3 w-3 text-[#006044]" /> Verified
       </span>
     );

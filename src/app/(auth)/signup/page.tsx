@@ -137,8 +137,8 @@ function SignupPageInner() {
         </p>
       </section>
 
-      <section className="relative flex min-h-dvh items-center justify-center px-4 py-4 sm:px-6 lg:min-h-0 lg:overflow-y-auto lg:py-4">
-        <div className="w-full max-w-lg">
+      <section className="relative flex min-h-dvh flex-col items-center px-4 py-5 sm:px-6 lg:min-h-0 lg:overflow-y-auto lg:py-6">
+        <div className="my-auto w-full max-w-lg">
           <div className="mb-4 lg:hidden">
             <Brand />
           </div>
@@ -389,8 +389,8 @@ function Brand({ light = false }: { light?: boolean }) {
       <span
         className={`grid h-11 w-11 place-items-center rounded-xl text-lg font-black shadow-lg ${
           light
-            ? 'bg-white text-[#1F5F3F]'
-            : 'bg-[#1F5F3F] text-white'
+            ? 'bg-white text-[#006044]'
+            : 'bg-[#006044] text-white'
         }`}
       >
         T
@@ -398,16 +398,16 @@ function Brand({ light = false }: { light?: boolean }) {
 
       <span>
         <span
-          className={`block text-xl font-bold tracking-tight ${
-            light ? 'text-white' : 'text-slate-950'
+          className={`font-display block text-xl font-bold tracking-tight ${
+            light ? 'text-white' : 'text-[#1F1B17]'
           }`}
         >
           TaniAfrika
         </span>
 
         <span
-          className={`block text-[9px] font-semibold uppercase tracking-[0.2em] ${
-            light ? 'text-emerald-100' : 'text-slate-400'
+          className={`block text-[10px] font-semibold uppercase tracking-[0.18em] ${
+            light ? 'text-emerald-100' : 'text-[#7A9080]'
           }`}
         >
           Delivering what matters

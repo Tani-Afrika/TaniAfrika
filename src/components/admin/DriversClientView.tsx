@@ -53,19 +53,19 @@ export default function DriversClientView({
   return (
     <div className="space-y-6">
       {/* 1. Header & Quick KPIs */}
-      <div className="grid grid-cols-2 gap-2.5 sm:max-w-2xl sm:grid-cols-3">
-        <div className="native-card surface p-3.5 sm:p-4 border border-slate-200/80 rounded-2xl">
-          <p className="text-[11px] font-semibold text-slate-500 sm:text-xs">Active drivers</p>
-          <p className="mt-1 font-display text-xl font-bold text-slate-900 sm:text-2xl">{activeDrivers}</p>
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="native-card surface p-3.5 sm:p-5 border border-[#BEC9C1]/80 rounded-2xl">
+          <p className="text-[11px] font-semibold text-ink-400 sm:text-xs">Active drivers</p>
+          <p className="mt-1 font-display text-xl font-bold text-ink-900 sm:text-2xl">{activeDrivers}</p>
         </div>
 
-        <div className="native-card surface p-3.5 sm:p-4 border border-slate-200/80 rounded-2xl">
-          <p className="text-[11px] font-semibold text-slate-500 sm:text-xs">Online now</p>
+        <div className="native-card surface p-3.5 sm:p-5 border border-[#BEC9C1]/80 rounded-2xl">
+          <p className="text-[11px] font-semibold text-ink-400 sm:text-xs">Online now</p>
           <p className="mt-1 font-display text-xl font-bold text-trust sm:text-2xl">{onlineDrivers}</p>
         </div>
 
-        <div className="native-card surface p-3.5 sm:p-4 border border-slate-200/80 rounded-2xl col-span-2 sm:col-span-1">
-          <p className="text-[11px] font-semibold text-slate-500 sm:text-xs">Pending approval</p>
+        <div className="native-card surface p-3.5 sm:p-5 border border-[#BEC9C1]/80 rounded-2xl">
+          <p className="text-[11px] font-semibold text-ink-400 sm:text-xs">Pending approval</p>
           <p className="mt-1 font-display text-xl font-bold text-amber-700 sm:text-2xl">{pendingCount}</p>
         </div>
       </div>
@@ -88,7 +88,7 @@ export default function DriversClientView({
       </div>
 
       {/* 3. Driver Cards Grid */}
-      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {drivers.map((driver) => {
           const initial = driver.full_name.trim().charAt(0).toUpperCase();
           const primaryVehicle = driver.vehicles[0];

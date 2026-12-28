@@ -263,8 +263,8 @@ export default function DriverVerificationModal({
 
           {/* 1. KYC Documents Section */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#1F5F3F] mb-3">
-              1. Driver Identification & Credentials
+            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#1F5F3F] mb-3">
+              1. Driver Identification &amp; Credentials
             </h3>
             {driver.driverDocuments.length ? (
               <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white overflow-hidden">
@@ -331,8 +331,8 @@ export default function DriverVerificationModal({
 
           {/* 2. Registered Vehicles Section */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#1F5F3F] mb-3">
-              2. Fleet & Vehicle Verification (Required for Bidding)
+            <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#1F5F3F] mb-3">
+              2. Fleet &amp; Vehicle Verification (Required for Bidding)
             </h3>
             {driver.vehicles.length ? (
               <div className="space-y-4">
@@ -399,14 +399,14 @@ export default function DriverVerificationModal({
                         {vDocs.length ? (
                           <div className="divide-y divide-slate-200/60 rounded-xl border border-slate-200 bg-white">
                             {vDocs.map((doc) => (
-                              <div key={doc.id} className="flex items-center justify-between p-3 text-xs">
+                              <div key={doc.id} className="flex flex-wrap items-center justify-between gap-2.5 p-3 text-xs">
                                 <div>
                                   <span className="font-semibold text-slate-800 capitalize">
                                     {doc.document_type.replace('_', ' ')}
                                   </span>
                                   <DocStatusBadge status={doc.verification_status} />
                                 </div>
-                                <div className="flex items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
                                   <button
                                     onClick={() => handleViewDocument('vehicle-documents', doc.storage_path)}
                                     className="rounded-lg border border-slate-200 px-2 py-1 font-semibold text-slate-700 hover:bg-slate-50"
@@ -459,11 +459,11 @@ export default function DriverVerificationModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-slate-50 px-5 py-4 sm:px-6">
           <div className="text-xs text-slate-500">
             Bid Acceptance requires: <strong className="text-slate-800">Approved Driver + Active Verified Vehicle</strong>.
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {driver.approval_status !== 'approved' && (
               <button
                 disabled={isPending}
@@ -503,13 +503,13 @@ export default function DriverVerificationModal({
 
 function DocStatusBadge({ status }: { status: string }) {
   if (status === 'verified') {
-    return <span className="ml-1.5 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">Verified</span>;
+    return <span className="ml-1.5 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">Verified</span>;
   }
   if (status === 'pending') {
-    return <span className="ml-1.5 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">Pending Review</span>;
+    return <span className="ml-1.5 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">Pending Review</span>;
   }
   if (status === 'rejected') {
-    return <span className="ml-1.5 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-800">Rejected</span>;
+    return <span className="ml-1.5 rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-bold text-red-800">Rejected</span>;
   }
-  return <span className="ml-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">{status}</span>;
+  return <span className="ml-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">{status}</span>;
 }

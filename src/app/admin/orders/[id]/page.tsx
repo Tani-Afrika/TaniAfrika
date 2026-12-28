@@ -64,7 +64,7 @@ export default async function OrderDetailPage({
             Back to orders
           </Link>
 
-          <h1 className="mt-2 font-display text-2xl font-semibold text-ink-900">
+          <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
             Order details
           </h1>
 
@@ -89,9 +89,9 @@ export default async function OrderDetailPage({
 
       <div className="grid gap-5 xl:grid-cols-3">
         <section className="space-y-5 xl:col-span-2">
-          <article className="surface p-4 sm:p-5">
+          <article className="surface p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-display font-semibold text-ink-900">
+              <h2 className="font-display text-base font-semibold text-ink-900 sm:text-lg">
                 Route and shipment
               </h2>
 
@@ -173,8 +173,8 @@ export default async function OrderDetailPage({
             driver={driverMapLocation}
           />
 
-          <article className="surface p-4 sm:p-5">
-            <h2 className="font-display font-semibold text-ink-900">
+          <article className="surface p-5 sm:p-6">
+            <h2 className="font-display text-base font-semibold text-ink-900 sm:text-lg">
               Status history
             </h2>
 
@@ -229,9 +229,9 @@ export default async function OrderDetailPage({
           </article>
         </section>
 
-        <aside className="space-y-5 xl:sticky xl:top-6 xl:self-start">
-          <article className="surface p-4 sm:p-5">
-            <h2 className="font-display font-semibold text-ink-900">
+        <aside className="space-y-5 xl:sticky xl:top-20 xl:self-start">
+          <article className="surface p-5 sm:p-6">
+            <h2 className="font-display text-base font-semibold text-ink-900 sm:text-lg">
               Client and driver
             </h2>
 
@@ -294,9 +294,9 @@ export default async function OrderDetailPage({
             </div>
           </article>
 
-          <article className="surface p-4 sm:p-5">
+          <article className="surface p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display font-semibold text-ink-900">
+              <h2 className="font-display text-base font-semibold text-ink-900 sm:text-lg">
                 Driver bids
               </h2>
 

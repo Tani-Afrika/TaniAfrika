@@ -53,39 +53,39 @@ export default async function DriverDashboardPage() {
         </div>
       )}
 
-      {/* Reliable Neighbour Light Driver Workspace Hero */}
-      <section className="relative overflow-hidden rounded-[22px] border border-[#006044]/20 bg-white bg-gradient-to-br from-white via-[#FDF8F0] to-[#EAF9EE] p-4 shadow-xs sm:rounded-[26px] sm:p-7">
-        <div className="pointer-events-none absolute -right-10 -top-12 h-52 w-52 rounded-full border-[18px] border-[#D6F8DF]/80" />
+      {/* Bright Green-Yellow Driver Workspace Hero */}
+      <section className="relative overflow-hidden rounded-[22px] border border-[#1A7A5A]/25 bg-[#D8F782] bg-gradient-to-br from-[#A2EA74] via-[#D8F782] to-[#F4FA9E] p-5 shadow-xs sm:rounded-[26px] sm:p-7">
+        <div className="pointer-events-none absolute -right-10 -top-12 h-52 w-52 rounded-full border-[18px] border-white/45" />
         <div className="pointer-events-none absolute -right-4 -bottom-16 h-44 w-44 rounded-full border-[12px] border-[#006044]/10" />
 
-        <div className="relative z-10 flex items-center justify-between gap-2">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#006044] sm:text-xs">
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-[#014D36]">
             Driver Workspace
           </p>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006044]/15 bg-[#D6F8DF] px-2.5 py-0.5 text-[10px] font-bold text-[#006044] shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006044]/20 bg-white/85 px-3 py-1 text-xs font-bold text-[#006044] shadow-2xs backdrop-blur-xs">
             <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#006044]" /> Live Feed
           </span>
         </div>
-        <div className="relative z-10 mt-3 flex flex-col gap-3.5 sm:mt-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="relative z-10 mt-3.5 flex flex-col gap-4 sm:mt-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-xl font-extrabold tracking-tight text-[#1F1B17] sm:text-3xl">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#12261C] sm:text-3xl">
               Ready for your next delivery?
             </h1>
-            <p className="mt-1.5 max-w-xl text-xs leading-5 text-[#3F4943] sm:text-sm">
+            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#1F3A2C]">
               Find open requests, submit bids, and update trips live.
             </p>
           </div>
           <Link
             href="/driver/orders"
-            className="native-press inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#006044] px-5 text-xs font-bold text-white shadow-sm transition hover:bg-[#014D36] sm:px-6 sm:text-sm"
+            className="native-press inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#006044] px-6 text-sm font-bold text-white shadow-sm transition hover:bg-[#014D36]"
           >
-            <SearchIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> Find deliveries
+            <SearchIcon className="h-4 w-4" /> Find deliveries
           </Link>
         </div>
       </section>
 
       {/* KPI Stats Grid — 2 columns on mobile, 4 columns on desktop */}
-      <section className="grid grid-cols-2 gap-2 sm:gap-3.5 lg:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard icon={BoxIcon} value={data.availableCount} label="Available" helper="Open for bids" />
         <StatCard icon={GavelIcon} value={data.pendingBidCount} label="Pending Bids" helper="Awaiting client" />
         <StatCard icon={TruckIcon} value={data.activeCount} label="Active" helper="In transit" />
@@ -94,10 +94,10 @@ export default async function DriverDashboardPage() {
 
       {/* Quick Actions Micro-Grid — 2 columns on mobile, 4 on desktop */}
       <section>
-        <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[#3F4943] sm:text-sm">Quick actions</h2>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-display text-xs font-bold uppercase tracking-wider text-[#3F4943] sm:text-sm">Quick actions</h2>
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           <ActionCard icon={SearchIcon} title="Find loads" href="/driver/orders" />
           <ActionCard icon={GavelIcon} title="My bids" href="/driver/bids" />
           <ActionCard icon={MapPinIcon} title="Active trip" href="/driver/active" />
@@ -106,13 +106,13 @@ export default async function DriverDashboardPage() {
       </section>
 
       {/* Main Content Layout */}
-      <section className="grid gap-3.5 xl:grid-cols-[minmax(0,1.05fr)_minmax(360px,.95fr)]">
+      <section className="grid gap-4 sm:gap-5 xl:grid-cols-2">
         {/* Available Opportunities */}
         <article className="native-card overflow-hidden rounded-[22px] border border-[#BEC9C1] bg-white">
-          <div className="flex items-center justify-between border-b border-[#BEC9C1]/60 px-3.5 py-3 sm:px-5 sm:py-4">
+          <div className="flex items-center justify-between gap-3 border-b border-[#BEC9C1]/60 px-4 py-3.5 sm:px-5 sm:py-4">
             <div>
-              <h2 className="text-xs font-bold text-[#1F1B17] sm:text-sm">New opportunities</h2>
-              <p className="text-[10px] text-[#7A9080] sm:text-xs">Open requests ready for bids.</p>
+              <h2 className="font-display text-sm font-bold text-[#1F1B17] sm:text-base">New opportunities</h2>
+              <p className="mt-0.5 text-xs text-[#3F4943]">Open requests ready for bids.</p>
             </div>
             <Link
               href="/driver/orders"
@@ -171,11 +171,11 @@ export default async function DriverDashboardPage() {
         </article>
 
         {/* Active Delivery Card */}
-        <article className="native-card rounded-[22px] border border-[#BEC9C1] bg-white p-3.5 sm:p-5">
-          <div className="flex items-center justify-between">
+        <article className="native-card overflow-hidden rounded-[22px] border border-[#BEC9C1] bg-white">
+          <div className="flex items-center justify-between gap-3 border-b border-[#BEC9C1]/60 px-4 py-3.5 sm:px-5 sm:py-4">
             <div>
-              <h2 className="text-xs font-bold text-[#1F1B17] sm:text-sm">Active delivery</h2>
-              <p className="text-[10px] text-[#7A9080] sm:text-xs">Your current trip.</p>
+              <h2 className="font-display text-sm font-bold text-[#1F1B17] sm:text-base">Active delivery</h2>
+              <p className="mt-0.5 text-xs text-[#3F4943]">Your current trip.</p>
             </div>
             <span className="grid h-7 w-7 place-items-center rounded-full bg-[#D6F8DF] text-[#006044] sm:h-8 sm:w-8">
               <TruckIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
