@@ -138,7 +138,7 @@ export default function DriverShell({ children, roles = [], profile }: DriverShe
               <MenuIcon className="h-4.5 w-4.5" />
             </button>
 
-            <Link href="/driver" className="flex items-center gap-1.5">
+            <Link href="/driver" className="flex items-center gap-1.5 lg:hidden">
               <span className="grid h-7 w-7 place-items-center rounded-lg bg-[#006044] text-xs font-bold text-white shadow-xs">
                 T
               </span>
@@ -147,7 +147,7 @@ export default function DriverShell({ children, roles = [], profile }: DriverShe
               </span>
             </Link>
 
-            <span className="hidden items-center gap-1.5 rounded-full border border-[#006044]/25 bg-[#D6F8DF] px-2.5 py-0.5 text-[10px] font-bold text-[#006044] shadow-2xs sm:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-[#006044]/25 bg-[#D6F8DF] px-3 py-1 text-xs font-bold text-[#006044] shadow-2xs sm:inline-flex">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#006044]" />
               Online
             </span>
@@ -182,7 +182,7 @@ export default function DriverShell({ children, roles = [], profile }: DriverShe
         </header>
 
         {/* Page Content */}
-        <main className="px-3 py-4 sm:px-6 sm:py-6 xl:px-8">{children}</main>
+        <main className="mx-auto w-full max-w-[1440px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8">{children}</main>
       </div>
 
       {/* Figma BottomNavBar (Mobile Only) */}

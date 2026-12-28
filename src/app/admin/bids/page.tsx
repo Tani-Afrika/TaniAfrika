@@ -25,21 +25,24 @@ export default async function BidsPage() {
   ).length;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <header>
-        <h1 className="font-display text-2xl font-semibold text-ink-900">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-trust">
+          Marketplace Offers
+        </p>
+        <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
           Bids
         </h1>
 
-        <p className="text-sm text-ink-600">
+        <p className="mt-1 text-sm text-ink-600">
           Review driver price offers submitted against
           delivery orders.
         </p>
       </header>
 
-      <div className="grid grid-cols-2 gap-2.5 sm:max-w-lg">
-        <div className="native-card surface p-3.5 sm:p-4 rounded-2xl">
-          <p className="text-[11px] font-medium text-ink-400 sm:text-xs">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <div className="native-card surface p-4 sm:p-5 rounded-2xl">
+          <p className="text-xs font-medium text-ink-400">
             Pending bids
           </p>
 
@@ -48,8 +51,8 @@ export default async function BidsPage() {
           </p>
         </div>
 
-        <div className="native-card surface p-3.5 sm:p-4 rounded-2xl">
-          <p className="text-[11px] font-medium text-ink-400 sm:text-xs">
+        <div className="native-card surface p-4 sm:p-5 rounded-2xl">
+          <p className="text-xs font-medium text-ink-400">
             Accepted bids
           </p>
 
@@ -59,7 +62,7 @@ export default async function BidsPage() {
         </div>
       </div>
 
-      <section className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3.5">
+      <section className="grid grid-cols-1 gap-3.5 md:grid-cols-2 xl:grid-cols-3 sm:gap-4">
         {bids.map((bid) => {
           const driverInitial = (bid.driver?.full_name ?? '?').trim().charAt(0).toUpperCase();
           const orderStatusLabel = bid.order?.status
@@ -69,20 +72,20 @@ export default async function BidsPage() {
           return (
             <article
               key={bid.id}
-              className="native-card surface flex flex-col justify-between gap-3 p-3.5 sm:p-4 rounded-2xl"
+              className="native-card surface flex flex-col justify-between gap-3.5 p-4 sm:p-5 rounded-2xl"
             >
               <div>
                 {/* Driver identity + bid status */}
                 <div className="flex items-start justify-between gap-2.5">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-trust-light/60 text-xs font-semibold text-trust sm:h-9 sm:w-9 sm:text-sm">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-trust-light/60 text-sm font-semibold text-trust">
                       {driverInitial}
                     </div>
                     <div className="min-w-0">
-                      <h2 className="truncate font-display text-xs font-semibold text-ink-900 sm:text-sm">
+                      <h2 className="truncate font-display text-sm font-semibold text-ink-900">
                         {bid.driver?.full_name ?? 'Unknown driver'}
                       </h2>
-                      <p className="truncate text-[11px] text-ink-600">
+                      <p className="truncate text-xs text-ink-600">
                         {bid.driver?.phone ?? 'No phone provided'}
                       </p>
                     </div>
@@ -92,14 +95,14 @@ export default async function BidsPage() {
                 </div>
 
                 {/* Offer amount + submitted date, inline */}
-                <div className="mt-3 flex items-center justify-between gap-2.5 rounded-xl bg-ink-900/[0.02] px-3 py-2">
+                <div className="mt-3.5 flex items-center justify-between gap-2.5 rounded-xl bg-ink-900/[0.02] px-3.5 py-2.5">
                   <div>
-                    <p className="text-[10px] text-ink-400">Driver offer</p>
+                    <p className="text-[11px] text-ink-400">Driver offer</p>
                     <p className="font-display text-base font-bold text-trust sm:text-lg">
                       {formatCurrency(bid.amount)}
                     </p>
                   </div>
-                  <p className="text-[11px] text-ink-500">
+                  <p className="text-xs text-ink-500">
                     {formatDate(bid.created_at)}
                   </p>
                 </div>
@@ -107,7 +110,7 @@ export default async function BidsPage() {
                 {/* Related order, condensed to one row */}
                 <Link
                   href={`/admin/orders/${bid.order_id}`}
-                  className="group mt-2.5 flex items-center justify-between gap-2.5 rounded-xl border border-ink-200/80 px-3 py-2 transition hover:border-trust/30 hover:bg-trust-light/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-trust/20 native-press"
+                  className="group mt-3 flex items-center justify-between gap-2.5 rounded-xl border border-ink-200/80 px-3.5 py-2.5 transition hover:border-trust/30 hover:bg-trust-light/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-trust/20 native-press"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-xs font-medium text-ink-900">
@@ -115,12 +118,12 @@ export default async function BidsPage() {
                       <span className="text-ink-400"> → </span>
                       {bid.order?.dropoff_address ?? 'Unknown drop-off'}
                     </p>
-                    <p className="mt-0.5 text-[10px] capitalize text-ink-500">
+                    <p className="mt-0.5 text-[11px] capitalize text-ink-500">
                       {orderStatusLabel}
                     </p>
                   </div>
 
-                  <span className="shrink-0 text-xs font-semibold text-trust opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="shrink-0 text-xs font-semibold text-trust transition sm:opacity-70 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
                     View →
                   </span>
                 </Link>

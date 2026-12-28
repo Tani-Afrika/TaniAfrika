@@ -25,8 +25,13 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-semibold text-ink-900">Dashboard</h1>
-        <p className="text-sm text-ink-600">Overview of TaniAfrika operations</p>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-trust">
+          Operations Overview
+        </p>
+        <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
+          Dashboard
+        </h1>
+        <p className="mt-1 text-sm text-ink-600">Overview of TaniAfrika operations</p>
       </div>
 
       {stats.pendingDriverApprovals > 0 && (
@@ -47,10 +52,10 @@ export default async function DashboardPage() {
         </Link>
       )}
 
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {statCards.map((card) => (
-          <div key={card.label} className="native-card surface p-3.5 sm:p-5">
-            <p className="text-[11px] font-medium text-ink-400 sm:text-xs">{card.label}</p>
+          <div key={card.label} className="native-card surface p-4 sm:p-5">
+            <p className="text-xs font-medium text-ink-400">{card.label}</p>
             <p className="font-display mt-1 text-xl font-bold text-ink-900 sm:text-3xl">
               {card.value}
             </p>
@@ -58,15 +63,15 @@ export default async function DashboardPage() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-5">
-        <div className="native-card surface p-3.5 sm:p-5 lg:col-span-2">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-12">
+        <div className="native-card surface p-4 sm:p-5 xl:col-span-5">
           <h2 className="mb-3 font-display text-xs font-bold uppercase tracking-[0.06em] text-ink-700 sm:text-sm">
             Recent order statuses
           </h2>
           <OrdersChart data={statusCounts} />
         </div>
 
-        <div className="native-card surface p-3.5 sm:p-5 lg:col-span-3">
+        <div className="native-card surface p-4 sm:p-5 xl:col-span-7">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-display text-xs font-bold uppercase tracking-[0.06em] text-ink-700 sm:text-sm">Recent orders</h2>
             <Link href="/admin/orders" className="text-xs font-semibold text-trust hover:underline">

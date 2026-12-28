@@ -16,18 +16,18 @@ export function PageHeading({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="mb-4 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-5 flex flex-col gap-3 sm:mb-7 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {eyebrow ? (
-          <p className="hidden text-[10px] font-bold uppercase tracking-[0.18em] text-[#006044] sm:block sm:text-xs">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="font-display text-xl font-extrabold tracking-tight text-[#1F1B17] sm:mt-0.5 sm:text-3xl">
+        <h1 className="font-display mt-0.5 text-2xl font-extrabold tracking-tight text-[#1F1B17] sm:mt-1 sm:text-3xl">
           {title}
         </h1>
         {description ? (
-          <p className="mt-1 text-xs text-[#3F4943] sm:text-sm">
+          <p className="mt-1.5 text-sm text-[#3F4943]">
             {description}
           </p>
         ) : null}
@@ -49,20 +49,20 @@ export function StatCard({
   helper: string;
 }) {
   return (
-    <article className="native-card native-press rounded-[22px] border border-[#BEC9C1] bg-white p-3.5 transition hover:border-[#006044]/40 sm:p-4">
-      <div className="flex items-center justify-between">
-        <span className="grid h-8 w-8 place-items-center rounded-[12px] bg-[#D6F8DF] text-[#006044] sm:h-9 sm:w-9">
+    <article className="native-card native-press rounded-[22px] border border-[#BEC9C1] bg-white p-4 transition hover:border-[#006044]/40 sm:p-5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[12px] bg-[#D6F8DF] text-[#006044] sm:h-10 sm:w-10">
           <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
         </span>
-        <span className="max-w-[90px] truncate text-right text-[10px] font-medium text-[#7A9080] sm:max-w-none sm:text-xs">
+        <span className="truncate text-right text-xs font-medium text-[#7A9080]">
           {helper}
         </span>
       </div>
-      <div className="mt-2.5">
-        <p className="font-display text-lg font-extrabold tracking-tight tabular-nums text-[#1F1B17] sm:text-2xl">
+      <div className="mt-3">
+        <p className="font-display text-xl font-extrabold tracking-tight tabular-nums text-[#1F1B17] sm:text-2xl">
           {value}
         </p>
-        <p className="truncate text-[11px] font-semibold text-[#3F4943] sm:text-xs">
+        <p className="mt-0.5 truncate text-xs font-semibold text-[#3F4943]">
           {label}
         </p>
       </div>
@@ -84,12 +84,12 @@ export function EmptyState({
   actionLabel?: string;
 }) {
   return (
-    <div className="native-card rounded-[22px] border border-dashed border-[#BEC9C1] bg-[#FDF8F0] p-6 text-center sm:p-10">
-      <span className="mx-auto grid h-10 w-10 place-items-center rounded-full bg-[#D6F8DF] text-[#006044] sm:h-12 sm:w-12">
+    <div className="native-card rounded-[22px] border border-dashed border-[#BEC9C1] bg-[#FDF8F0] p-7 text-center sm:p-10">
+      <span className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-[#D6F8DF] text-[#006044] sm:h-12 sm:w-12">
         <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
       </span>
-      <h3 className="mt-3 text-sm font-bold text-[#1F1B17] sm:text-base">{title}</h3>
-      <p className="mx-auto mt-1 max-w-sm text-xs text-[#3F4943] sm:text-sm">{description}</p>
+      <h3 className="font-display mt-3.5 text-base font-bold text-[#1F1B17] sm:text-lg">{title}</h3>
+      <p className="mx-auto mt-1.5 max-w-sm text-sm text-[#3F4943]">{description}</p>
       {href && actionLabel ? (
         <Link
           href={href}

@@ -17,13 +17,13 @@ export default async function DriversPage({ searchParams }: DriversPageProps) {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#1F5F3F]">
-          Fleet & Driver Operations
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-trust">
+          Fleet &amp; Driver Operations
         </p>
-        <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-          Driver Approvals & Fleet Compliance
+        <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink-900">
+          Driver Approvals &amp; Fleet Compliance
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-ink-600">
           Review KYC identification, verify driver vehicles, inspect compliance documents, and manage approval status.
         </p>
       </header>

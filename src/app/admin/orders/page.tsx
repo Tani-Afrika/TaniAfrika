@@ -61,13 +61,16 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
   const hasActiveFilters = Boolean(search || dateFrom || dateTo);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <header>
-        <h1 className="font-display text-2xl font-semibold text-ink-900">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-trust">
+          Dispatch &amp; Tracking
+        </p>
+        <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
           Orders
         </h1>
 
-        <p className="text-sm text-ink-600">
+        <p className="mt-1 text-sm text-ink-600">
           Track and review all TaniAfrika delivery requests.
         </p>
       </header>
@@ -109,7 +112,7 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
           <input type="hidden" name="status" value={selectedStatus} />
         )}
 
-        <div className="min-w-[200px] flex-1">
+        <div className="w-full min-w-[200px] sm:w-auto sm:flex-1">
           <label
             htmlFor="search"
             className="mb-1 block text-xs font-medium text-ink-600"
@@ -126,42 +129,44 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
           />
         </div>
 
-        <div>
-          <label
-            htmlFor="dateFrom"
-            className="mb-1 block text-xs font-medium text-ink-600"
-          >
-            From
-          </label>
-          <input
-            id="dateFrom"
-            type="date"
-            name="dateFrom"
-            defaultValue={dateFrom ?? ''}
-            className="rounded-xl border border-ink-400/25 px-3 py-2 text-xs sm:text-sm text-ink-900 focus:border-trust focus:outline-none focus:ring-2 focus:ring-trust/20"
-          />
+        <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto sm:items-end">
+          <div>
+            <label
+              htmlFor="dateFrom"
+              className="mb-1 block text-xs font-medium text-ink-600"
+            >
+              From
+            </label>
+            <input
+              id="dateFrom"
+              type="date"
+              name="dateFrom"
+              defaultValue={dateFrom ?? ''}
+              className="w-full rounded-xl border border-ink-400/25 px-3 py-2 text-xs sm:text-sm text-ink-900 focus:border-trust focus:outline-none focus:ring-2 focus:ring-trust/20"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="dateTo"
+              className="mb-1 block text-xs font-medium text-ink-600"
+            >
+              To
+            </label>
+            <input
+              id="dateTo"
+              type="date"
+              name="dateTo"
+              defaultValue={dateTo ?? ''}
+              className="w-full rounded-xl border border-ink-400/25 px-3 py-2 text-xs sm:text-sm text-ink-900 focus:border-trust focus:outline-none focus:ring-2 focus:ring-trust/20"
+            />
+          </div>
         </div>
 
-        <div>
-          <label
-            htmlFor="dateTo"
-            className="mb-1 block text-xs font-medium text-ink-600"
-          >
-            To
-          </label>
-          <input
-            id="dateTo"
-            type="date"
-            name="dateTo"
-            defaultValue={dateTo ?? ''}
-            className="rounded-xl border border-ink-400/25 px-3 py-2 text-xs sm:text-sm text-ink-900 focus:border-trust focus:outline-none focus:ring-2 focus:ring-trust/20"
-          />
-        </div>
-
-        <div className="flex gap-2">
+        <div className="flex w-full gap-2 sm:w-auto">
           <button
             type="submit"
-            className="rounded-xl bg-trust px-4 py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-trust-deep native-press shadow-xs"
+            className="flex-1 rounded-xl bg-trust px-4 py-2 text-xs sm:flex-initial sm:text-sm font-semibold text-white transition hover:bg-trust-deep native-press shadow-xs"
           >
             Apply
           </button>
@@ -178,8 +183,8 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
       </form>
 
       <section className="overflow-hidden surface rounded-2xl">
-        {/* Desktop and tablet table */}
-        <div className="hidden overflow-x-auto md:block">
+        {/* Desktop table */}
+        <div className="hidden overflow-x-auto xl:block">
           <table className="w-full min-w-[960px] text-left">
             <thead className="bg-ink-900/[0.02] text-xs uppercase tracking-wide text-ink-400">
               <tr>
@@ -242,17 +247,17 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
           </table>
         </div>
 
-        {/* Mobile 2-column card grid */}
-        <div className="grid grid-cols-1 gap-2.5 p-3 sm:grid-cols-2 md:hidden">
+        {/* Mobile and tablet card grid */}
+        <div className="grid grid-cols-1 gap-3.5 p-4 sm:grid-cols-2 xl:hidden">
           {orders.map((order) => (
             <Link
               key={order.id}
               href={`/admin/orders/${order.id}`}
-              className="native-card flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-xs transition hover:border-trust/40 hover:bg-trust-light/10 native-press"
+              className="native-card flex flex-col justify-between rounded-2xl border border-[#BEC9C1]/80 bg-white p-4 shadow-xs transition hover:border-trust/40 hover:bg-trust-light/10 native-press"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-slate-400">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-400">
                     #{order.id.slice(0, 8).toUpperCase()}
                   </span>
                   <StatusBadge kind="order" status={order.status} />
@@ -273,15 +278,15 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
                   </div>
                 </div>
 
-                <div className="mt-3 grid grid-cols-2 gap-2 border-t border-ink-400/10 pt-2.5 text-[11px]">
+                <div className="mt-3 grid grid-cols-2 gap-2 border-t border-ink-400/10 pt-2.5 text-xs">
                   <div>
-                    <p className="text-[10px] text-ink-400">Client</p>
+                    <p className="text-[11px] text-ink-400">Client</p>
                     <p className="mt-0.5 truncate font-medium text-ink-900">
                       {order.client?.full_name ?? 'Unknown'}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] text-ink-400">Price</p>
+                    <p className="text-[11px] text-ink-400">Price</p>
                     <p className="mt-0.5 font-bold text-trust">
                       {formatCurrency(order.price_agreed)}
                     </p>
@@ -289,7 +294,7 @@ export default async function OrdersPage({ searchParams }: OrdersPageProps) {
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center justify-between border-t border-ink-400/10 pt-2 text-[10px] text-ink-400">
+              <div className="mt-3 flex items-center justify-between border-t border-ink-400/10 pt-2 text-[11px] text-ink-400">
                 <span>
                   {order.vehicle_type_required ? VEHICLE_TYPE_LABELS[order.vehicle_type_required] : 'Any vehicle'}
                 </span>

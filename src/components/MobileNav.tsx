@@ -90,7 +90,7 @@ export default function MobileNav({
   };
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       {/* Compact Native Top Header */}
       <header className="sticky top-0 z-20 flex h-13 items-center justify-between border-b border-[#BEC9C1] bg-[#F7F1E5]/95 px-3.5 backdrop-blur-md">
         <div className="flex items-center gap-2">

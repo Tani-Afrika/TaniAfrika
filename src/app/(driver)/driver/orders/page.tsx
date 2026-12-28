@@ -58,14 +58,14 @@ export default async function AvailableOrdersPage({ searchParams }: AvailableOrd
           >
             ✓ Matches vehicle ({matchingOrders.length})
           </Link>
-          <span className="text-[11px] text-[#7A9080]">
+          <span className="text-xs text-[#7A9080]">
             Vehicle: <strong className="font-semibold text-[#1F1B17]">{VEHICLE_TYPE_LABELS[driverVehicle]}</strong>
           </span>
         </div>
       )}
 
       {displayedOrders.length ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 sm:gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 sm:gap-5">
           {displayedOrders.map((order) => {
             const isVehicleMatch =
               driverVehicle &&
@@ -74,7 +74,7 @@ export default async function AvailableOrdersPage({ searchParams }: AvailableOrd
             return (
               <article
                 key={order.id}
-                className="native-card group flex flex-col justify-between rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs transition hover:border-[#006044]/40 hover:shadow-sm"
+                className="native-card group flex flex-col justify-between rounded-[22px] border border-[#BEC9C1] bg-white p-4 shadow-xs transition hover:border-[#006044]/40 hover:shadow-sm sm:p-5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -82,17 +82,17 @@ export default async function AvailableOrdersPage({ searchParams }: AvailableOrd
                       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-[#D6F8DF] text-[#006044]">
                         <TruckIcon className="h-4 w-4" />
                       </span>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#7A9080]">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#7A9080]">
                         #{order.id.slice(0, 8).toUpperCase()}
                       </p>
                     </div>
 
-                    <span className="shrink-0 rounded-full bg-[#D6F8DF] px-2.5 py-0.5 text-[10px] font-bold text-[#006044]">
+                    <span className="shrink-0 rounded-full bg-[#D6F8DF] px-2.5 py-0.5 text-[11px] font-bold text-[#006044]">
                       Open for bids
                     </span>
                   </div>
 
-                  <div className="mt-3 space-y-1.5 border-t border-[#BEC9C1]/60 pt-2.5 text-xs">
+                  <div className="mt-3 space-y-1.5 border-t border-[#BEC9C1]/60 pt-3 text-xs sm:text-sm">
                     <div className="flex items-center gap-2">
                       <span className="h-2 w-2 shrink-0 rounded-full bg-[#006044]" />
                       <p className="min-w-0 truncate font-medium text-[#1F1B17]">
@@ -107,8 +107,8 @@ export default async function AvailableOrdersPage({ searchParams }: AvailableOrd
                     </div>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[10px]">
-                    <span className="rounded-full bg-[#EAE1DA] px-2.5 py-0.5 font-medium text-[#1F1B17]">
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span className="max-w-full truncate rounded-full bg-[#EAE1DA] px-2.5 py-0.5 font-medium text-[#1F1B17]">
                       {order.goods_description}
                     </span>
                     <span className="rounded-full bg-[#FDF8F0] border border-[#BEC9C1]/70 px-2.5 py-0.5 font-medium text-[#3F4943]">
@@ -124,8 +124,8 @@ export default async function AvailableOrdersPage({ searchParams }: AvailableOrd
                   </div>
                 </div>
 
-                <div className="mt-3.5 flex items-center justify-between border-t border-[#BEC9C1]/60 pt-3">
-                  <span className="text-[11px] text-[#7A9080]">
+                <div className="mt-4 flex items-center justify-between border-t border-[#BEC9C1]/60 pt-3">
+                  <span className="text-xs text-[#7A9080]">
                     {formatDate(order.created_at)}
                   </span>
 
