@@ -98,10 +98,10 @@ export default async function DriverDashboardPage() {
           <h2 className="text-xs font-bold uppercase tracking-wider text-[#3F4943] sm:text-sm">Quick actions</h2>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
-          <ActionCard icon={SearchIcon} title="Find loads" description="Browse marketplace" href="/driver/orders" />
-          <ActionCard icon={GavelIcon} title="My bids" description="Pending offers" href="/driver/bids" />
-          <ActionCard icon={MapPinIcon} title="Active trip" description="Current delivery" href="/driver/active" />
-          <ActionCard icon={CheckIcon} title="Earnings" description="Income summary" href="/driver/earnings" />
+          <ActionCard icon={SearchIcon} title="Find loads" href="/driver/orders" />
+          <ActionCard icon={GavelIcon} title="My bids" href="/driver/bids" />
+          <ActionCard icon={MapPinIcon} title="Active trip" href="/driver/active" />
+          <ActionCard icon={CheckIcon} title="Earnings" href="/driver/earnings" />
         </div>
       </section>
 
