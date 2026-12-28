@@ -64,6 +64,17 @@ export default async function DriverDashboardPage() {
           </p>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006044]/15 bg-[#D6F8DF] px-2.5 py-0.5 text-[10px] font-bold text-[#006044] shadow-2xs">
             <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#006044]" /> Live Feed
+      {/* Figma Deep-Green / Mint Accent Driver Workspace Hero */}
+      <section className="relative overflow-hidden rounded-[22px] border border-[#006044]/25 bg-[#012D1D] p-4 text-white shadow-sm sm:rounded-[26px] sm:p-7">
+        <div className="pointer-events-none absolute -right-10 -top-12 h-52 w-52 rounded-full border-[18px] border-[#006044]/40" />
+        <div className="pointer-events-none absolute -right-4 -bottom-16 h-44 w-44 rounded-full border-[12px] border-[#D6F8DF]/15" />
+
+        <div className="relative z-10 flex items-center justify-between gap-2">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D6F8DF] sm:text-xs">
+            Driver Workspace
+          </p>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D6F8DF] px-2.5 py-0.5 text-[10px] font-bold text-[#006044] shadow-2xs">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#006044]" /> Live Feed
           </span>
         </div>
         <div className="relative z-10 mt-3 flex flex-col gap-3.5 sm:mt-4 sm:flex-row sm:items-end sm:justify-between">
@@ -72,12 +83,17 @@ export default async function DriverDashboardPage() {
               Ready for your next delivery?
             </h1>
             <p className="mt-1.5 max-w-xl text-xs leading-5 text-[#3F4943] sm:text-sm">
+            <h1 className="font-display text-xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Ready for your next delivery?
+            </h1>
+            <p className="mt-1.5 max-w-xl text-xs leading-5 text-white/80 sm:text-sm">
               Find open requests, submit bids, and update trips live.
             </p>
           </div>
           <Link
             href="/driver/orders"
             className="native-press inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#006044] px-5 text-xs font-bold text-white shadow-sm transition hover:bg-[#014D36] sm:px-6 sm:text-sm"
+            className="native-press inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#D6F8DF] px-5 text-xs font-bold text-[#006044] shadow-sm transition hover:bg-white sm:px-6 sm:text-sm"
           >
             <SearchIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> Find deliveries
           </Link>
