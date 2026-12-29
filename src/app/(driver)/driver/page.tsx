@@ -53,31 +53,31 @@ export default async function DriverDashboardPage() {
         </div>
       )}
 
-      {/* Bright Green-Yellow Driver Workspace Hero */}
-      <section className="relative overflow-hidden rounded-[22px] border border-[#1A7A5A]/25 bg-[#D8F782] bg-gradient-to-br from-[#A2EA74] via-[#D8F782] to-[#F4FA9E] p-5 shadow-xs sm:rounded-[26px] sm:p-7">
-        <div className="pointer-events-none absolute -right-10 -top-12 h-52 w-52 rounded-full border-[18px] border-white/45" />
+      {/* Figma Home Hero Card — Clean White Surface on Warm Paper (#F7F1E5) */}
+      <section className="relative overflow-hidden rounded-[22px] border border-[#006044]/20 bg-white p-5 shadow-xs sm:rounded-[24px] sm:p-7">
+        <div className="pointer-events-none absolute -right-10 -top-12 h-52 w-52 rounded-full border-[18px] border-[#D6F8DF]/75" />
         <div className="pointer-events-none absolute -right-4 -bottom-16 h-44 w-44 rounded-full border-[12px] border-[#006044]/10" />
 
         <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-          <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-[#014D36]">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-[#006044]">
             Driver Workspace
           </p>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006044]/20 bg-white/85 px-3 py-1 text-xs font-bold text-[#006044] shadow-2xs backdrop-blur-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#006044]/15 bg-[#D6F8DF] px-3 py-1 text-xs font-bold text-[#006044] shadow-2xs">
             <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-[#006044]" /> Live Feed
           </span>
         </div>
         <div className="relative z-10 mt-3.5 flex flex-col gap-4 sm:mt-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#12261C] sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-[#1F1B17] sm:text-3xl">
               Ready for your next delivery?
             </h1>
-            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#1F3A2C]">
+            <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#3F4943]">
               Find open requests, submit bids, and update trips live.
             </p>
           </div>
           <Link
             href="/driver/orders"
-            className="native-press inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#006044] px-6 text-sm font-bold text-white shadow-sm transition hover:bg-[#014D36]"
+            className="native-press inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#006044] px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-[#014D36]"
           >
             <SearchIcon className="h-4 w-4" /> Find deliveries
           </Link>
