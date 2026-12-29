@@ -117,16 +117,16 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
 
   return (
     <div className="space-y-4">
-      {/* 1. Bright Green-Yellow Driver Identity & Status Banner */}
-      <section className="relative overflow-hidden rounded-[22px] border border-[#1A7A5A]/25 bg-[#D8F782] bg-gradient-to-br from-[#A2EA74] via-[#D8F782] to-[#F4FA9E] p-5 shadow-xs sm:rounded-[26px] sm:p-6">
-        <div className="pointer-events-none absolute -right-8 -top-12 h-44 w-44 rounded-full border-[14px] border-white/45" />
+      {/* 1. Figma Driver Profile Identity Card (#FFFFFF Surface on #F7F1E5 Canvas) */}
+      <section className="relative overflow-hidden rounded-[22px] border border-[#006044]/20 bg-white p-5 shadow-xs sm:rounded-[24px] sm:p-6">
+        <div className="pointer-events-none absolute -right-8 -top-12 h-44 w-44 rounded-full border-[14px] border-[#D6F8DF]/75" />
         <div className="pointer-events-none absolute -right-4 -bottom-16 h-40 w-40 rounded-full border-[10px] border-[#006044]/10" />
 
         <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           {/* Driver identity */}
           <div className="flex items-center gap-4">
             <div className="relative">
-              <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-white bg-white text-base font-bold text-[#006044] shadow-sm">
+              <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-[#006044]/25 bg-[#FDF8F0] text-base font-bold text-[#006044] shadow-sm">
                 {profile.avatar_url ? (
                   <img src={profile.avatar_url} alt="" className="h-full w-full object-cover" />
                 ) : (
@@ -135,7 +135,7 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
               </span>
               <label
                 htmlFor="profile_photo_input"
-                className="absolute -bottom-1 -right-1 cursor-pointer rounded-full border border-[#006044]/25 bg-white px-2 py-0.5 text-[10px] font-bold text-[#006044] shadow-sm transition hover:bg-[#006044] hover:text-white"
+                className="absolute -bottom-1 -right-1 cursor-pointer rounded-full border border-[#006044]/20 bg-[#D6F8DF] px-2 py-0.5 text-[10px] font-bold text-[#006044] shadow-sm transition hover:bg-[#006044] hover:text-white"
                 title="Change photo"
               >
                 {uploadingDocType === 'profile_photo' ? '…' : 'Edit'}
@@ -154,10 +154,10 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
             </div>
 
             <div className="min-w-0">
-              <h1 className="truncate font-display text-lg font-extrabold tracking-tight text-[#12261C] sm:text-2xl">
+              <h1 className="truncate font-display text-lg font-bold tracking-tight text-[#1F1B17] sm:text-2xl">
                 {profile.full_name}
               </h1>
-              <p className="mt-0.5 text-xs font-semibold text-[#014D36] sm:text-sm">
+              <p className="mt-0.5 text-xs font-semibold text-[#006044] sm:text-sm">
                 {profile.phone ?? 'No phone recorded'}
               </p>
             </div>
@@ -166,7 +166,7 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
           {/* Status Capsule */}
           <div className="flex flex-col gap-1.5 sm:items-end">
             {isApproved ? (
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#006044]/20 bg-white/85 px-3 py-1 text-xs font-bold text-[#006044] shadow-2xs backdrop-blur-xs">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#006044]/20 bg-[#D6F8DF] px-3 py-1 text-xs font-bold text-[#006044] shadow-2xs">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#006044]" />
                 Approved Driver
               </span>
@@ -182,7 +182,7 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
               </span>
             )}
 
-            <p className="text-xs font-medium text-[#1F3A2C]">
+            <p className="text-xs font-medium text-[#3F4943]">
               {isApproved
                 ? 'Active for bidding across marketplace'
                 : isRejected
@@ -193,8 +193,8 @@ export default function DriverProfileForm({ initialData }: DriverProfileFormProp
         </div>
 
         {/* Verification Checklist Pills */}
-        <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 border-t border-[#006044]/15 pt-3.5">
-          <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-[#014D36]">
+        <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 border-t border-[#BEC9C1]/60 pt-3.5">
+          <span className="mr-1 text-[11px] font-bold uppercase tracking-wider text-[#006044]">
             Checklist:
           </span>
           <ChecklistChip label="National ID" status={idStatus} />
